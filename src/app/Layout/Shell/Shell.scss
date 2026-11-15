@@ -19,8 +19,8 @@
 
 .Rail {
   display: none;
-  // el borde va en el aside para que llegue hasta abajo aunque el nav sea sticky
-  border-right: 1px solid var(--Rule);
+  // fondo en el aside para que llegue hasta abajo aunque el nav sea sticky
+  background: var(--Surface);
 
   @include Above($Desktop) {
     display: block;
@@ -30,7 +30,7 @@
 .Page {
   // columna de lectura alineada a la izquierda, no centrada
   width: 100%;
-  max-width: calc(var(--Measure) + 14rem + var(--Gutter) * 2);
+  max-width: calc(var(--PageMax) + var(--Gutter) * 2);
   padding-inline: var(--Gutter);
 
   @include Above($Desktop) {

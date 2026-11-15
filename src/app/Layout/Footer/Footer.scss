@@ -4,8 +4,7 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: var(--Space4);
-  padding-block: var(--Space8);
-  border-top: 1px solid var(--Rule);
+  padding-block: var(--Space12) var(--Space8);
   color: var(--InkMuted);
   font-family: var(--FontMono);
   font-size: var(--StepMinus1);

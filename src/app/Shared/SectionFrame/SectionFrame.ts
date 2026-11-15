@@ -9,5 +9,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export class SectionFrame {
   readonly SectionId = input.required<string>();
   readonly Title = input.required<string>();
+  readonly Lede = input<string>('');
   protected readonly HeadingId = computed(() => `${this.SectionId()}-title`);
 }

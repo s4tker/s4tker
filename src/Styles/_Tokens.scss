@@ -10,6 +10,14 @@
   --Accent: #2e44d6;
   --AccentInk: #ffffff;
   --Focus: #2e44d6;
+  --AccentSoft: color-mix(in srgb, var(--Accent) 11%, transparent);
+  --Live: #138a52;
+  // terminal del hero: siempre oscura, en los dos temas
+  --TermBg: #16212c;
+  --TermInk: #d9dfe6;
+  --TermMuted: #7d8b98;
+  --TermAccent: #9fb0ff;
+  --TermUser: #7fd8a8;
 
   // tipografia
   --FontSans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -41,10 +49,12 @@
   // layout
   --RailWidth: 16rem;
   --Measure: 42rem;
+  --PageMax: 74rem;
   --Gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
   --TopBarHeight: 3.5rem;
 
-  --Radius: 2px;
+  --Radius: 4px;
+  --RadiusLarge: 10px;
   --Ease: cubic-bezier(0.2, 0, 0, 1);
   --Duration: 180ms;
 
@@ -60,6 +70,8 @@
   --Accent: #96a4ff;
   --AccentInk: #10151b;
   --Focus: #96a4ff;
+  --Live: #4cc38a;
+  --TermBg: #11171e;
   color-scheme: dark;
 }
 

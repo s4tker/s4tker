@@ -8,8 +8,8 @@
   justify-content: space-between;
   height: var(--TopBarHeight);
   padding-inline: var(--Gutter);
-  background: var(--Ground);
-  border-bottom: 1px solid var(--Rule);
+  background: color-mix(in srgb, var(--Ground) 88%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .MenuButton {

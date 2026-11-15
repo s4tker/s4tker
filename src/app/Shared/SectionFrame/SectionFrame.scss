@@ -1,15 +1,29 @@
+@use 'Mixins' as *;
+
 .SectionFrame {
   padding-block: var(--Space16);
-  border-top: 1px solid var(--Rule);
-  // provisional: hasta que cada seccion tenga contenido real
-  min-height: 40vh;
+
+  @include Above($Desktop) {
+    padding-block: var(--Space24) var(--Space16);
+  }
 }
 
-.SectionTitle {
-  margin-bottom: var(--Space8);
-}
-
-.SectionBody {
+.SectionHead {
   display: grid;
-  gap: var(--Space6);
+  gap: var(--Space3);
+  margin-bottom: var(--Space12);
+}
+
+// el ~/ conecta cada titulo con el prompt del rail
+.Path {
+  margin-right: 0.1em;
+  color: var(--Accent);
+  font-family: var(--FontMono);
+  font-weight: 400;
+  font-size: 0.8em;
+}
+
+.SectionLede {
+  color: var(--InkMuted);
+  max-width: 40rem;
 }
