@@ -1,0 +1,102 @@
+.Terminal {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--RadiusLarge);
+  background: var(--TermBg);
+  color: var(--TermInk);
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--Accent) 45%, transparent);
+}
+
+.Bar {
+  display: flex;
+  align-items: center;
+  gap: var(--Space4);
+  padding: var(--Space3) var(--Space4);
+  background: color-mix(in srgb, var(--TermInk) 6%, transparent);
+}
+
+.Dots {
+  display: flex;
+  gap: 6px;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--TermInk) 22%, transparent);
+  }
+}
+
+.BarTitle {
+  color: var(--TermMuted);
+  font-family: var(--FontMono);
+  font-size: 0.75rem;
+}
+
+.Screen {
+  margin: 0;
+  padding: var(--Space6) var(--Space6) var(--Space8);
+  overflow-x: auto;
+  font-family: var(--FontMono);
+  font-size: 0.875rem;
+  line-height: 1.75;
+
+  code {
+    font-size: inherit;
+  }
+}
+
+// entrada escalonada al cargar, es el unico momento animado del hero
+.Line {
+  display: block;
+  animation: LineIn 260ms var(--Ease) both;
+  animation-delay: calc(var(--Index) * 110ms + 200ms);
+}
+
+.U {
+  color: var(--TermUser);
+}
+
+.M {
+  color: var(--TermAccent);
+}
+
+.Out {
+  color: var(--TermInk);
+}
+
+.Ps1 + * {
+  color: var(--TermInk);
+}
+
+.Cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--TermAccent);
+  animation: Blink 1.1s steps(1) infinite;
+}
+
+@keyframes LineIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes Blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Line {
+    animation: none;
+  }
+
+  .Cursor {
+    animation: none;
+  }
+}

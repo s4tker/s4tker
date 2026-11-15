@@ -1,0 +1,48 @@
+@use 'Mixins' as *;
+
+.Columns {
+  display: grid;
+  gap: var(--Space12);
+
+  @include Above($Tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ColumnTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--Space2);
+  margin-bottom: var(--Space6);
+  font-size: var(--Step0);
+
+  svg {
+    color: var(--Accent);
+  }
+}
+
+.List {
+  display: grid;
+  gap: var(--Space6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ItemName {
+  font-size: var(--Step1);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ItemMeta,
+.Empty {
+  margin-top: var(--Space1);
+  color: var(--InkMuted);
+}
+
+.Empty {
+  padding: var(--Space6);
+  border: 1px dashed var(--Rule);
+  border-radius: var(--RadiusLarge);
+}

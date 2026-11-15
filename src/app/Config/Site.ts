@@ -4,7 +4,7 @@ import { SiteIdentity } from '../Models';
 export const Site: SiteIdentity = {
   User: 's4tker',
   Host: 'v0rt3x',
-  Role: 'Software Developer',
+  Role: 'Backend & Full-Stack Developer',
   Focus: ['Backend Development', 'Full-Stack Development', 'Cybersecurity'],
   Description:
     'Software developer focused on backend and full-stack development, with a growing interest in application security.',

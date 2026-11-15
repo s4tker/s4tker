@@ -1,0 +1,128 @@
+@use 'Mixins' as *;
+
+.Projects {
+  display: grid;
+  gap: var(--Space6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include Above($Tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.Project {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border-radius: var(--RadiusLarge);
+  background: var(--Surface);
+
+  // el primero (stack4x) ocupa todo el ancho
+  &.IsFeatured {
+    @include Above($Tablet) {
+      grid-column: 1 / -1;
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .Media {
+      background: var(--Accent);
+      color: var(--AccentInk);
+    }
+
+    .Monogram {
+      font-size: var(--StepDisplay);
+    }
+  }
+}
+
+.Media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--AccentSoft);
+  color: var(--Accent);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.Monogram {
+  font-family: var(--FontMono);
+  font-size: var(--Step4);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.Body {
+  display: grid;
+  gap: var(--Space4);
+  align-content: start;
+  padding: var(--Space6);
+
+  @include Above($Tablet) {
+    padding: var(--Space8);
+  }
+}
+
+.Head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--Space3);
+
+  h3 {
+    margin-right: auto;
+  }
+}
+
+.Badge {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--Radius);
+  background: var(--AccentSoft);
+  color: var(--Accent);
+  font-family: var(--FontMono);
+  font-weight: 500;
+}
+
+.Status {
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+
+  &[data-status='ComingSoon'],
+  &[data-status='InProgress'] {
+    color: var(--Accent);
+  }
+}
+
+.Description {
+  color: var(--InkMuted);
+}
+
+.Links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space6);
+  margin-top: var(--Space2);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--Space2);
+    min-height: 2.75rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--Accent);
+    }
+  }
+}

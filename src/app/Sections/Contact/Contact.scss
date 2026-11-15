@@ -1,0 +1,77 @@
+@use 'Mixins' as *;
+
+// el unico bloque a color completo de la pagina, cierra el recorrido
+.Panel {
+  display: grid;
+  gap: var(--Space12);
+  padding: var(--Space8) var(--Space6);
+  border-radius: var(--RadiusLarge);
+  background: var(--Accent);
+  color: var(--AccentInk);
+
+  @include Above($Desktop) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: end;
+    padding: var(--Space16) var(--Space12);
+  }
+}
+
+.Main {
+  display: grid;
+  gap: var(--Space4);
+}
+
+.Invite {
+  font-size: var(--Step1);
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.Email {
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+
+  &:focus-visible {
+    outline-color: var(--AccentInk);
+  }
+}
+
+.Networks {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--Space3);
+    min-height: 2.75rem;
+    padding-block: var(--Space2);
+    border-bottom: 1px solid color-mix(in srgb, var(--AccentInk) 22%, transparent);
+    text-decoration: none;
+
+    &:hover .Network {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: var(--AccentInk);
+    }
+  }
+}
+
+.Network {
+  font-weight: 500;
+}
+
+.Handle {
+  opacity: 0.75;
+  font-size: var(--StepMinus1);
+}

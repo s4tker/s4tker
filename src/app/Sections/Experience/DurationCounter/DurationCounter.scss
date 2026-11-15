@@ -1,0 +1,43 @@
+@use 'Mixins' as *;
+
+.Units {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--Space4) var(--Space2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include Above($Tablet) {
+    grid-template-columns: repeat(6, auto);
+    justify-content: start;
+    gap: var(--Space6);
+  }
+}
+
+.Unit {
+  display: grid;
+  gap: var(--Space1);
+}
+
+.Value {
+  font-family: var(--FontMono);
+  font-size: var(--Step3);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--Ink);
+}
+
+// los segundos en acento, es lo unico que se mueve
+.Unit:last-child .Value {
+  color: var(--Accent);
+}
+
+.IsStopped .Unit:last-child .Value {
+  color: var(--Ink);
+}
+
+.Label {
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+}

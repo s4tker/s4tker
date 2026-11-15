@@ -1,3 +1,21 @@
 <app-section-frame SectionId="contact" Title="Contact">
-  <!-- contenido en la siguiente etapa -->
+  <div class="Panel">
+    <div class="Main">
+      <p class="Invite">Have a project, an internship opportunity or a question? Write to me.</p>
+      @if (Email) {
+        <a class="Email" [href]="Email.Url">{{ Email.Handle }}</a>
+      }
+    </div>
+    <ul class="Networks">
+      @for (Link of Networks; track Link.Network) {
+        <li>
+          <a [href]="Link.Url" target="_blank" rel="noopener">
+            <app-brand-icon [Network]="Link.Network" [Size]="18" />
+            <span class="Network">{{ Link.Network }}</span>
+            <span class="Handle">{{ Link.Handle }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
 </app-section-frame>

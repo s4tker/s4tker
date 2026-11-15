@@ -1,6 +1,42 @@
-<!-- base minima, la composicion del hero va en la siguiente etapa -->
 <section id="home" class="Home" aria-labelledby="home-title">
-  <h1 id="home-title">{{ Site.User }}</h1>
-  <p class="Role">{{ Site.Role }}</p>
-  <p class="Lede">{{ Site.Description }}</p>
+  <div class="Intro">
+    @if (Current) {
+      <p class="Now">
+        <span class="Dot" aria-hidden="true"></span>
+        {{ Current.Role }} at {{ Current.Company }}
+      </p>
+    }
+
+    <h1 id="home-title" class="Name">{{ Site.User }}</h1>
+    <p class="Role">{{ Site.Role }}</p>
+    <p class="Lede">{{ Site.Description }}</p>
+
+    <ul class="TagList" aria-label="Focus areas">
+      @for (Item of Site.Focus; track Item) {
+        <li class="Tag">{{ Item }}</li>
+      }
+    </ul>
+
+    <div class="Actions">
+      @if (GitHub) {
+        <a class="Button IsPrimary" [href]="GitHub.Url" target="_blank" rel="noopener">
+          <app-brand-icon Network="GitHub" [Size]="16" />
+          View GitHub
+        </a>
+      }
+      <a class="Button" routerLink="/" fragment="projects">See projects</a>
+    </div>
+
+    <ul class="Socials" aria-label="Social profiles">
+      @for (Link of Social; track Link.Network) {
+        <li>
+          <a [href]="Link.Url" target="_blank" rel="noopener" [attr.aria-label]="Link.Network" [title]="Link.Network">
+            <app-brand-icon [Network]="Link.Network" [Size]="18" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <app-terminal class="Visual" />
 </section>

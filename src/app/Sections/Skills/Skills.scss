@@ -1,0 +1,27 @@
+@use 'Mixins' as *;
+
+.Groups {
+  display: grid;
+  gap: var(--Space8) var(--Space12);
+
+  @include Above($Tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.Group {
+  display: grid;
+  gap: var(--Space4);
+  align-content: start;
+}
+
+.GroupName {
+  display: flex;
+  align-items: center;
+  gap: var(--Space2);
+  font-size: var(--Step0);
+
+  svg {
+    color: var(--Accent);
+  }
+}

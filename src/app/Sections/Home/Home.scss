@@ -1,15 +1,121 @@
+@use 'Mixins' as *;
+
 .Home {
   display: grid;
+  gap: var(--Space12);
+  align-items: center;
+  padding-block: var(--Space12) var(--Space16);
+
+  @include Above($Desktop) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--Space16);
+    min-height: calc(100dvh - 10rem);
+    padding-block: var(--Space16);
+  }
+}
+
+.Intro {
+  display: grid;
   gap: var(--Space4);
-  padding-block: var(--Space16) var(--Space24);
+  justify-items: start;
+}
+
+.Now {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Space2);
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--Surface);
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+}
+
+.Dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--Live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--Live) 25%, transparent);
+}
+
+.Name {
+  margin-top: var(--Space2);
 }
 
 .Role {
-  font-size: var(--Step1);
+  font-size: var(--Step2);
   font-weight: 500;
+  line-height: 1.25;
+  color: var(--Accent);
 }
 
 .Lede {
   max-width: 34rem;
   color: var(--InkMuted);
+  font-size: calc(var(--Step0) * 1.05);
+}
+
+.Actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space3);
+  margin-top: var(--Space4);
+}
+
+.Button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Space2);
+  min-height: 2.75rem;
+  padding: 0 var(--Space6);
+  border: 1px solid var(--Rule);
+  border-radius: var(--Radius);
+  color: var(--Ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--Duration) var(--Ease),
+    border-color var(--Duration) var(--Ease);
+
+  &:hover {
+    border-color: var(--Ink);
+  }
+
+  &.IsPrimary {
+    border-color: var(--Accent);
+    background: var(--Accent);
+    color: var(--AccentInk);
+
+    &:hover {
+      background: color-mix(in srgb, var(--Accent) 85%, var(--Ink));
+    }
+  }
+}
+
+.Socials {
+  display: flex;
+  gap: var(--Space1);
+  margin: var(--Space2) 0 0 calc(var(--Space3) * -1);
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--Radius);
+    color: var(--InkMuted);
+    transition: color var(--Duration) var(--Ease);
+
+    &:hover {
+      color: var(--Accent);
+    }
+  }
+}
+
+.Visual {
+  display: block;
+  min-width: 0;
 }

@@ -1,0 +1,89 @@
+@use 'Mixins' as *;
+
+.Timeline {
+  display: grid;
+  gap: var(--Space8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Entry {
+  display: grid;
+  gap: var(--Space6);
+  padding: var(--Space8) var(--Space6);
+  border-radius: var(--RadiusLarge);
+  background: var(--Surface);
+  // franja de acento a la izquierda, marca la entrada de la linea de tiempo
+  box-shadow: inset 3px 0 0 var(--Accent);
+
+  @include Above($Tablet) {
+    padding: var(--Space8) var(--Space12);
+  }
+}
+
+.EntryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--Space4);
+}
+
+.Role {
+  font-size: var(--Step2);
+}
+
+.Company {
+  margin-top: var(--Space1);
+  color: var(--InkMuted);
+}
+
+.Status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Space2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--Ground);
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+  font-weight: 500;
+
+  &.IsActive {
+    color: var(--Live);
+    background: color-mix(in srgb, var(--Live) 12%, transparent);
+  }
+}
+
+.Dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.Dates {
+  color: var(--InkMuted);
+  margin-top: calc(var(--Space4) * -1);
+}
+
+.Activities {
+  padding-top: var(--Space6);
+  border-top: 1px dashed var(--Rule);
+
+  h4 {
+    margin-bottom: var(--Space2);
+    font-size: var(--Step0);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+}
+
+.Empty {
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+}

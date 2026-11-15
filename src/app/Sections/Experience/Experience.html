@@ -1,3 +1,45 @@
 <app-section-frame SectionId="experience" Title="Experience">
-  <!-- contenido en la siguiente etapa -->
+  <ol class="Timeline">
+    @for (Entry of Entries; track Entry.Start) {
+      <li class="Entry">
+        <div class="EntryHead">
+          <div>
+            <h3 class="Role">{{ Entry.Role }}</h3>
+            <p class="Company">{{ Entry.CompanyFull }}</p>
+          </div>
+          @if (Entry.Status === 'active') {
+            <span class="Status IsActive"><span class="Dot" aria-hidden="true"></span>Active</span>
+          } @else {
+            <span class="Status">Finished</span>
+          }
+        </div>
+
+        <p class="Dates">
+          <time [attr.datetime]="Entry.Start">{{ FormatDate(Entry.Start) }}</time>
+          <span aria-hidden="true">&nbsp;–&nbsp;</span>
+          <span class="VisuallyHidden">to</span>
+          @if (Entry.Status === 'active' || !Entry.End) {
+            Present
+          } @else {
+            <time [attr.datetime]="Entry.End">{{ FormatDate(Entry.End) }}</time>
+          }
+        </p>
+
+        <app-duration-counter [Entry]="Entry" />
+
+        <div class="Activities">
+          <h4>Activities</h4>
+          @if (Entry.Activities.length) {
+            <ul>
+              @for (Activity of Entry.Activities; track Activity) {
+                <li>{{ Activity }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="Empty">Activities and projects from this internship will be listed here as they happen.</p>
+          }
+        </div>
+      </li>
+    }
+  </ol>
 </app-section-frame>
