@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Site } from '../../Config';
 import { Footer } from '../Footer/Footer';
 import { SideNav } from '../SideNav/SideNav';
 import { TopBar } from '../TopBar/TopBar';
@@ -12,6 +11,4 @@ import { TopBar } from '../TopBar/TopBar';
   styleUrl: './Shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Shell {
-  protected readonly Site = Site;
-}
+export class Shell {}

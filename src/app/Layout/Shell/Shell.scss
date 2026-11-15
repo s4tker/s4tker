@@ -20,7 +20,7 @@
 .Rail {
   display: none;
   // fondo en el aside para que llegue hasta abajo aunque el nav sea sticky
-  background: var(--Surface);
+  background: var(--RailBg);
 
   @include Above($Desktop) {
     display: block;
@@ -28,7 +28,6 @@
 }
 
 .Page {
-  // columna de lectura alineada a la izquierda, no centrada
   width: 100%;
   max-width: calc(var(--PageMax) + var(--Gutter) * 2);
   padding-inline: var(--Gutter);
@@ -36,32 +35,6 @@
   @include Above($Desktop) {
     padding-inline: var(--Space16) var(--Gutter);
   }
-}
-
-.RunningHead {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--Space4);
-  padding-block: var(--Space6);
-  color: var(--InkMuted);
-  font-family: var(--FontMono);
-  font-size: var(--StepMinus1);
-
-  @include Above($Tablet) {
-    grid-template-columns: 1fr auto 1fr;
-  }
-}
-
-.Center {
-  display: none;
-
-  @include Above($Tablet) {
-    display: block;
-  }
-}
-
-.End {
-  text-align: right;
 }
 
 main:focus {

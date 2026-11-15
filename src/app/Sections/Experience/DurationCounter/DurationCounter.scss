@@ -9,15 +9,18 @@
   list-style: none;
 
   @include Above($Tablet) {
-    grid-template-columns: repeat(6, auto);
-    justify-content: start;
-    gap: var(--Space6);
+    grid-template-columns: repeat(6, minmax(0, 6.5rem));
+    gap: var(--Space3);
   }
 }
 
 .Unit {
   display: grid;
   gap: var(--Space1);
+  padding: var(--Space3) var(--Space4);
+  border-radius: var(--Radius);
+  background: var(--SurfaceAlt);
+  border: 1px solid var(--Rule);
 }
 
 .Value {
@@ -29,8 +32,13 @@
 }
 
 // los segundos en acento, es lo unico que se mueve
-.Unit:last-child .Value {
-  color: var(--Accent);
+.Unit:last-child {
+  background: var(--AccentSoft);
+  border-color: color-mix(in srgb, var(--Accent) 25%, transparent);
+
+  .Value {
+    color: var(--Accent);
+  }
 }
 
 .IsStopped .Unit:last-child .Value {

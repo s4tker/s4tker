@@ -1,27 +1,9 @@
-@use 'Mixins' as *;
-
 .Footer {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--Space4);
   padding-block: var(--Space12) var(--Space8);
   color: var(--InkMuted);
-  font-family: var(--FontMono);
   font-size: var(--StepMinus1);
-
-  @include Above($Tablet) {
-    grid-template-columns: 1fr auto 1fr;
-  }
-}
-
-.Center {
-  display: none;
-
-  @include Above($Tablet) {
-    display: block;
-  }
-}
-
-.End {
-  text-align: right;
 }

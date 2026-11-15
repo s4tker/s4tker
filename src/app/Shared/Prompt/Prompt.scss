@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: baseline;
   font-family: var(--FontMono);
-  font-size: var(--Step0);
+  font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -12,12 +12,11 @@
   color: var(--Ink);
 }
 
-.Host,
-.Cursor {
-  color: var(--InkMuted);
+.Host {
+  color: var(--PromptHost, var(--InkMuted));
 }
 
 .Cursor {
   margin-left: 0.15em;
-  color: var(--Accent);
+  color: var(--PromptMark, var(--Accent));
 }

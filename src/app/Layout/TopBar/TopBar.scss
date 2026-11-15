@@ -10,6 +10,7 @@
   padding-inline: var(--Gutter);
   background: color-mix(in srgb, var(--Ground) 88%, transparent);
   backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--Rule);
 }
 
 .MenuButton {
@@ -37,7 +38,7 @@
   color: var(--Ink);
 
   &::backdrop {
-    background: color-mix(in srgb, var(--Ink) 35%, transparent);
+    background: rgb(15 23 42 / 45%);
   }
 
   &[open] {
@@ -55,7 +56,6 @@
 
   nav {
     width: 100%;
-    margin-left: calc(var(--Space4) * -1);
   }
 }
 

@@ -6,16 +6,36 @@
 }
 
 .SideNav {
+  // los componentes de adentro leen estas variables
+  --Ink: var(--RailInk);
+  --InkMuted: var(--RailMuted);
+  --Rule: var(--RailRule);
+  --NavInk: var(--RailBody);
+  --NavInkStrong: var(--RailInk);
+  --NavIcon: var(--RailMuted);
+  --NavHover: var(--RailHover);
+  --NavActiveBg: var(--RailActiveBg);
+  --NavAccent: var(--RailAccent);
+  --PromptHost: var(--RailMuted);
+  --PromptMark: var(--RailAccent);
+
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: var(--Space12);
+  gap: var(--Space8);
   height: 100dvh;
-  padding: var(--Space8) var(--Space6);
-  justify-items: start;
+  padding: 0 var(--Space4) var(--Space6);
+  color: var(--RailBody);
+}
+
+.Brand {
+  display: flex;
+  align-items: center;
+  height: var(--TopBarHeight);
+  margin-inline: calc(var(--Space4) * -1);
+  padding-inline: var(--Space6);
+  border-bottom: 1px solid var(--RailRule);
 }
 
 .SideNavLinks {
   width: 100%;
-  // alinea la barra activa con el borde izquierdo del rail
-  margin-left: calc(var(--Space6) * -1);
 }

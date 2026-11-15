@@ -16,8 +16,15 @@
   display: grid;
   align-content: start;
   overflow: hidden;
+  border: 1px solid var(--Rule);
   border-radius: var(--RadiusLarge);
   background: var(--Surface);
+  box-shadow: var(--Shadow);
+  transition: border-color var(--Duration) var(--Ease);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--Accent) 35%, transparent);
+  }
 
   // el primero (stack4x) ocupa todo el ancho
   &.IsFeatured {
@@ -28,8 +35,8 @@
     }
 
     .Media {
-      background: var(--Accent);
-      color: var(--AccentInk);
+      background: var(--Gradient);
+      color: #ffffff;
     }
 
     .Monogram {

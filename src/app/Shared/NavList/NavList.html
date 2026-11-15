@@ -8,7 +8,10 @@
         [class.IsActive]="Item.Id === ActiveId()"
         [attr.aria-current]="Item.Id === ActiveId() ? 'location' : null"
         (click)="Navigate.emit(Item.Id)"
-      >{{ Item.Label }}</a>
+      >
+        <svg class="NavIcon" [lucideIcon]="Icons[Item.Icon]" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
+        {{ Item.Label }}
+      </a>
     </li>
   }
 </ul>

@@ -1,40 +1,44 @@
+// los colores vienen de variables para que sirva en el rail oscuro y en el drawer
 .NavList {
   display: grid;
-  gap: var(--Space1);
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .NavLink {
-  position: relative;
-  display: block;
-  padding: var(--Space2) 0 var(--Space2) var(--Space4);
-  color: var(--InkMuted);
+  display: flex;
+  align-items: center;
+  gap: var(--Space3);
+  min-height: 2.75rem;
+  padding: 0 var(--Space3);
+  border-radius: var(--Radius);
+  color: var(--NavInk, var(--InkMuted));
+  font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
-  transition: color var(--Duration) var(--Ease);
-
-  // barra de la seccion activa, misma regla que el borde del rail
-  &::before {
-    content: '';
-    position: absolute;
-    inset: var(--Space2) auto var(--Space2) 0;
-    width: 2px;
-    background: var(--Accent);
-    transform: scaleY(0);
-    transition: transform var(--Duration) var(--Ease);
-  }
+  transition:
+    color var(--Duration) var(--Ease),
+    background-color var(--Duration) var(--Ease);
 
   &:hover {
-    color: var(--Ink);
+    background: var(--NavHover, var(--SurfaceAlt));
+    color: var(--NavInkStrong, var(--Ink));
   }
 
   &.IsActive {
-    color: var(--Ink);
-    font-weight: 500;
+    background: var(--NavActiveBg, var(--AccentSoft));
+    color: var(--NavInkStrong, var(--Ink));
 
-    &::before {
-      transform: scaleY(1);
+    .NavIcon {
+      color: var(--NavAccent, var(--Accent));
     }
   }
+}
+
+.NavIcon {
+  flex: none;
+  color: var(--NavIcon, var(--InkMuted));
+  transition: color var(--Duration) var(--Ease);
 }

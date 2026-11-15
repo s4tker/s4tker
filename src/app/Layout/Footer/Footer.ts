@@ -9,7 +9,5 @@ import { Site } from '../../Config';
 })
 export class Footer {
   protected readonly Site = Site;
-  protected readonly Updated = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(
-    new Date(),
-  );
+  protected readonly Year = new Date().getFullYear();
 }

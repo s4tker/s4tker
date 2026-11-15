@@ -22,10 +22,14 @@
 }
 
 .List {
+  padding: var(--Space6);
+  border: 1px solid var(--Rule);
+  border-radius: var(--RadiusLarge);
+  background: var(--Surface);
+  box-shadow: var(--Shadow);
   display: grid;
   gap: var(--Space6);
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 

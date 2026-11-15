@@ -6,8 +6,9 @@
   gap: var(--Space12);
   padding: var(--Space8) var(--Space6);
   border-radius: var(--RadiusLarge);
-  background: var(--Accent);
-  color: var(--AccentInk);
+  background: var(--Gradient);
+  color: #ffffff;
+  box-shadow: var(--ShadowLarge);
 
   @include Above($Desktop) {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -37,7 +38,7 @@
   text-underline-offset: 0.18em;
 
   &:focus-visible {
-    outline-color: var(--AccentInk);
+    outline-color: #ffffff;
   }
 }
 
@@ -54,7 +55,7 @@
     gap: var(--Space3);
     min-height: 2.75rem;
     padding-block: var(--Space2);
-    border-bottom: 1px solid color-mix(in srgb, var(--AccentInk) 22%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, #ffffff 22%, transparent);
     text-decoration: none;
 
     &:hover .Network {
@@ -62,7 +63,7 @@
     }
 
     &:focus-visible {
-      outline-color: var(--AccentInk);
+      outline-color: #ffffff;
     }
   }
 }

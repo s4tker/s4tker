@@ -1,7 +1,7 @@
 <figure class="Terminal" aria-label="Terminal session introducing s4tker">
   <div class="Bar" aria-hidden="true">
-    <span class="Dots"><i></i><i></i><i></i></span>
-    <span class="BarTitle">{{ Site.User }}&#64;{{ Site.Host }}: ~</span>
+    <span class="Dots"><i class="Red"></i><i class="Amber"></i><i class="Green"></i></span>
+    <span class="BarTitle"><span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">: ~</span></span>
   </div>
-  <pre class="Screen"><code>@for (Line of Lines; track $index) {<span class="Line" [style.--Index]="$index">@if (Line.Command) {<span class="Ps1"><span class="U">{{ Site.User }}&#64;{{ Site.Host }}</span><span class="M">:~$</span></span> {{ Line.Command }}} @else {<span class="Out">{{ Line.Output }}</span>}</span>}<span class="Line" [style.--Index]="Lines.length"><span class="Ps1"><span class="U">{{ Site.User }}&#64;{{ Site.Host }}</span><span class="M">:~$</span></span> <span class="Cursor" aria-hidden="true"></span></span></code></pre>
+  <pre class="Screen"><code>@for (Line of Lines; track $index) {<span class="Line" [style.--Index]="$index">@if (Line.Command) {<span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cmd">{{ Line.Command }}</span>} @else {<span class="Out">{{ Line.Output }}</span>}</span>}<span class="Line" [style.--Index]="Lines.length"><span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cursor" aria-hidden="true"></span></span></code></pre>
 </figure>

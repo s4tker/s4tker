@@ -12,10 +12,21 @@
   display: grid;
   gap: var(--Space6);
   padding: var(--Space8) var(--Space6);
+  border: 1px solid var(--Rule);
   border-radius: var(--RadiusLarge);
   background: var(--Surface);
-  // franja de acento a la izquierda, marca la entrada de la linea de tiempo
-  box-shadow: inset 3px 0 0 var(--Accent);
+  box-shadow: var(--Shadow);
+  position: relative;
+  overflow: hidden;
+
+  // franja con el degradado arriba, marca la entrada de la linea de tiempo
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--Gradient);
+  }
 
   @include Above($Tablet) {
     padding: var(--Space8) var(--Space12);
@@ -45,14 +56,14 @@
   gap: var(--Space2);
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  background: var(--Ground);
+  background: var(--SurfaceAlt);
   color: var(--InkMuted);
   font-size: var(--StepMinus1);
   font-weight: 500;
 
   &.IsActive {
     color: var(--Live);
-    background: color-mix(in srgb, var(--Live) 12%, transparent);
+    background: var(--LiveSoft);
   }
 }
 

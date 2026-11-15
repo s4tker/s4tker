@@ -1,23 +1,99 @@
 // sistema de diseño: todo lo visual sale de aqui
+// paletas basadas en kainet4x: claro con rail azul noche, oscuro carbon con degradado indigo-violeta
+
+@mixin LightPalette {
+  --Ground: #f6f7fb;
+  --Surface: #ffffff;
+  --SurfaceAlt: #f8fafc;
+  --Ink: #0f172a;
+  --InkBody: #334155;
+  --InkMuted: #64748b;
+  --Rule: #e5e7eb;
+  --Accent: #4f46e5;
+  --AccentStrong: #4338ca;
+  --AccentSoft: #eef2ff;
+  --AccentInk: #ffffff;
+  --Gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+  --Focus: #6366f1;
+  --Live: #15803d;
+  --LiveSoft: #f0fdf4;
+
+  // boton principal: azul noche como en kainet4x
+  --ButtonBg: #0f172a;
+  --ButtonBgHover: #1e293b;
+  --ButtonInk: #ffffff;
+
+  --Shadow: 0 1px 2px rgb(15 23 42 / 5%), 0 1px 3px rgb(15 23 42 / 4%);
+  --ShadowLarge: 0 24px 60px rgb(79 70 229 / 12%), 0 2px 6px rgb(15 23 42 / 5%);
+
+  // rail oscuro tambien en el tema claro
+  --RailBg: #0b1120;
+  --RailInk: #ffffff;
+  --RailBody: #cbd5e1;
+  --RailMuted: #7c8aa5;
+  --RailRule: rgb(255 255 255 / 8%);
+  --RailHover: rgb(255 255 255 / 6%);
+  --RailActiveBg: rgb(99 102 241 / 18%);
+  --RailAccent: #a5b4fc;
+
+  // terminal del hero
+  --TermBg: #0b1120;
+  --TermBar: #111a2e;
+  --TermInk: #e2e8f0;
+  --TermMuted: #7c8aa5;
+  --TermUser: #4ade80;
+  --TermHost: #a5b4fc;
+  --TermPath: #c4b5fd;
+
+  color-scheme: light;
+}
+
+@mixin DarkPalette {
+  --Ground: #1e1e1e;
+  --Surface: #242525;
+  --SurfaceAlt: #2a2b2b;
+  --Ink: #f4f4f5;
+  --InkBody: #d4d4d8;
+  --InkMuted: #9ca3af;
+  --Rule: rgb(255 255 255 / 7%);
+  --Accent: #8b9cf4;
+  --AccentStrong: #a5b1f7;
+  --AccentSoft: rgb(102 126 234 / 12%);
+  --AccentInk: #ffffff;
+  --Gradient: linear-gradient(135deg, #667eea, #764ba2);
+  --Focus: #8b9cf4;
+  --Live: #4ade80;
+  --LiveSoft: rgb(34 197 94 / 10%);
+
+  --ButtonBg: linear-gradient(135deg, #667eea, #764ba2);
+  --ButtonBgHover: linear-gradient(135deg, #7487ee, #8457b0);
+  --ButtonInk: #ffffff;
+
+  --Shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --ShadowLarge: 0 24px 60px rgb(0 0 0 / 45%), 0 0 40px rgb(102 126 234 / 8%);
+
+  --RailBg: #242525;
+  --RailInk: #f4f4f5;
+  --RailBody: #d4d4d8;
+  --RailMuted: #9ca3af;
+  --RailRule: rgb(255 255 255 / 8%);
+  --RailHover: rgb(255 255 255 / 5%);
+  --RailActiveBg: rgb(102 126 234 / 18%);
+  --RailAccent: #a5b1f7;
+
+  --TermBg: #1a1b1e;
+  --TermBar: #232427;
+  --TermInk: #e4e4e7;
+  --TermMuted: #6b7280;
+  --TermUser: #4ade80;
+  --TermHost: #a5b1f7;
+  --TermPath: #c4b5fd;
+
+  color-scheme: dark;
+}
 
 :root {
-  // paleta clara: gris mineral frio + tinta azul + cobalto como unica señal
-  --Ground: #e7eaed;
-  --Surface: #f3f5f6;
-  --Ink: #16212c;
-  --InkMuted: #55626d;
-  --Rule: #c3cad1;
-  --Accent: #2e44d6;
-  --AccentInk: #ffffff;
-  --Focus: #2e44d6;
-  --AccentSoft: color-mix(in srgb, var(--Accent) 11%, transparent);
-  --Live: #138a52;
-  // terminal del hero: siempre oscura, en los dos temas
-  --TermBg: #16212c;
-  --TermInk: #d9dfe6;
-  --TermMuted: #7d8b98;
-  --TermAccent: #9fb0ff;
-  --TermUser: #7fd8a8;
+  @include LightPalette;
 
   // tipografia
   --FontSans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -47,32 +123,16 @@
   --Space24: 6rem;
 
   // layout
-  --RailWidth: 16rem;
-  --Measure: 42rem;
+  --RailWidth: 16.25rem;
   --PageMax: 74rem;
   --Gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --TopBarHeight: 3.5rem;
+  --TopBarHeight: 3.75rem;
 
-  --Radius: 4px;
-  --RadiusLarge: 10px;
+  --Radius: 8px;
+  --RadiusMid: 10px;
+  --RadiusLarge: 14px;
   --Ease: cubic-bezier(0.2, 0, 0, 1);
   --Duration: 180ms;
-
-  color-scheme: light;
-}
-
-@mixin DarkPalette {
-  --Ground: #1b2129;
-  --Surface: #222932;
-  --Ink: #e2e6ea;
-  --InkMuted: #9aa4ae;
-  --Rule: #36404b;
-  --Accent: #96a4ff;
-  --AccentInk: #10151b;
-  --Focus: #96a4ff;
-  --Live: #4cc38a;
-  --TermBg: #11171e;
-  color-scheme: dark;
 }
 
 // sin eleccion guardada se respeta el sistema

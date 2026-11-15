@@ -1,25 +1,28 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
 .ThemeToggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--Space2);
+  gap: var(--Space3);
+  width: 100%;
   min-height: 2.75rem;
   padding: 0 var(--Space3);
   border: 1px solid var(--Rule);
   border-radius: var(--Radius);
   background: transparent;
-  color: var(--InkMuted);
-  font-size: var(--StepMinus1);
+  color: var(--NavInk, var(--InkMuted));
+  font-size: 0.9rem;
+  font-weight: 500;
   cursor: pointer;
   transition:
     color var(--Duration) var(--Ease),
-    border-color var(--Duration) var(--Ease);
+    background-color var(--Duration) var(--Ease);
 
   &:hover {
-    color: var(--Ink);
-    border-color: var(--InkMuted);
-  }
-
-  &[aria-pressed='true'] {
+    background: var(--NavHover, var(--SurfaceAlt));
     color: var(--Ink);
   }
 }
