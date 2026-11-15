@@ -1,0 +1,21 @@
+:host {
+  // sticky en el host, si va en el div interno no tiene recorrido
+  position: sticky;
+  top: 0;
+  display: block;
+}
+
+.SideNav {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--Space12);
+  height: 100dvh;
+  padding: var(--Space8) var(--Space6);
+  justify-items: start;
+}
+
+.SideNavLinks {
+  width: 100%;
+  // alinea la barra activa con el borde izquierdo del rail
+  margin-left: calc(var(--Space6) * -1);
+}

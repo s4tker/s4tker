@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="ThemeToggle"
+  [attr.aria-pressed]="IsDark()"
+  (click)="Theme.Toggle()"
+>
+  @if (IsDark()) {
+    <svg lucideMoon [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+  } @else {
+    <svg lucideSun [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+  }
+  <span>Dark theme</span>
+</button>

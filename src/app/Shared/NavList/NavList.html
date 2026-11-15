@@ -1,0 +1,14 @@
+<ul class="NavList">
+  @for (Item of Items(); track Item.Id) {
+    <li>
+      <a
+        class="NavLink"
+        [routerLink]="[]"
+        [fragment]="Item.Id"
+        [class.IsActive]="Item.Id === ActiveId()"
+        [attr.aria-current]="Item.Id === ActiveId() ? 'location' : null"
+        (click)="Navigate.emit(Item.Id)"
+      >{{ Item.Label }}</a>
+    </li>
+  }
+</ul>

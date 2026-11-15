@@ -1,0 +1,75 @@
+// sistema de diseño: todo lo visual sale de aqui
+
+:root {
+  // paleta clara: gris mineral frio + tinta azul + cobalto como unica señal
+  --Ground: #e7eaed;
+  --Surface: #f3f5f6;
+  --Ink: #16212c;
+  --InkMuted: #55626d;
+  --Rule: #c3cad1;
+  --Accent: #2e44d6;
+  --AccentInk: #ffffff;
+  --Focus: #2e44d6;
+
+  // tipografia
+  --FontSans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --FontMono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  // escala 1.25 sobre 17px
+  --StepMinus1: 0.85rem;
+  --Step0: 1.0625rem;
+  --Step1: 1.328rem;
+  --Step2: 1.66rem;
+  --Step3: 2.075rem;
+  --Step4: 2.594rem;
+  --StepDisplay: clamp(2.75rem, 2rem + 4vw, 5rem);
+
+  --LeadingTight: 1.1;
+  --LeadingBody: 1.6;
+
+  // espacios en base 4
+  --Space1: 0.25rem;
+  --Space2: 0.5rem;
+  --Space3: 0.75rem;
+  --Space4: 1rem;
+  --Space6: 1.5rem;
+  --Space8: 2rem;
+  --Space12: 3rem;
+  --Space16: 4rem;
+  --Space24: 6rem;
+
+  // layout
+  --RailWidth: 16rem;
+  --Measure: 42rem;
+  --Gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --TopBarHeight: 3.5rem;
+
+  --Radius: 2px;
+  --Ease: cubic-bezier(0.2, 0, 0, 1);
+  --Duration: 180ms;
+
+  color-scheme: light;
+}
+
+@mixin DarkPalette {
+  --Ground: #1b2129;
+  --Surface: #222932;
+  --Ink: #e2e6ea;
+  --InkMuted: #9aa4ae;
+  --Rule: #36404b;
+  --Accent: #96a4ff;
+  --AccentInk: #10151b;
+  --Focus: #96a4ff;
+  color-scheme: dark;
+}
+
+// sin eleccion guardada se respeta el sistema
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='Light']) {
+    @include DarkPalette;
+  }
+}
+
+:root[data-theme='Dark'] {
+  @include DarkPalette;
+}

@@ -1,0 +1,40 @@
+.NavList {
+  display: grid;
+  gap: var(--Space1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.NavLink {
+  position: relative;
+  display: block;
+  padding: var(--Space2) 0 var(--Space2) var(--Space4);
+  color: var(--InkMuted);
+  text-decoration: none;
+  transition: color var(--Duration) var(--Ease);
+
+  // barra de la seccion activa, misma regla que el borde del rail
+  &::before {
+    content: '';
+    position: absolute;
+    inset: var(--Space2) auto var(--Space2) 0;
+    width: 2px;
+    background: var(--Accent);
+    transform: scaleY(0);
+    transition: transform var(--Duration) var(--Ease);
+  }
+
+  &:hover {
+    color: var(--Ink);
+  }
+
+  &.IsActive {
+    color: var(--Ink);
+    font-weight: 500;
+
+    &::before {
+      transform: scaleY(1);
+    }
+  }
+}

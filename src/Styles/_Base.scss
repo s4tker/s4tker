@@ -1,0 +1,95 @@
+@use 'Mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  // que los anchors no queden tapados por la topbar en movil
+  scroll-padding-top: calc(var(--TopBarHeight) + var(--Space4));
+
+  @include Above($Desktop) {
+    scroll-padding-top: var(--Space8);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--Ground);
+  color: var(--Ink);
+  font-family: var(--FontSans);
+  font-size: var(--Step0);
+  line-height: var(--LeadingBody);
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--Duration) var(--Ease),
+    color var(--Duration) var(--Ease);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  @include FocusRing;
+}
+
+::selection {
+  background: var(--Accent);
+  color: var(--AccentInk);
+}
+
+.VisuallyHidden {
+  @include VisuallyHidden;
+}
+
+.SkipLink {
+  position: fixed;
+  top: var(--Space2);
+  left: var(--Space2);
+  z-index: 100;
+  padding: var(--Space2) var(--Space4);
+  background: var(--Ink);
+  color: var(--Ground);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

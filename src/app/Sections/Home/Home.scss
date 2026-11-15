@@ -1,0 +1,15 @@
+.Home {
+  display: grid;
+  gap: var(--Space4);
+  padding-block: var(--Space16) var(--Space24);
+}
+
+.Role {
+  font-size: var(--Step1);
+  font-weight: 500;
+}
+
+.Lede {
+  max-width: 34rem;
+  color: var(--InkMuted);
+}

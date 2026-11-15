@@ -1,0 +1,76 @@
+:host {
+  display: contents;
+}
+
+.TopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--TopBarHeight);
+  padding-inline: var(--Gutter);
+  background: var(--Ground);
+  border-bottom: 1px solid var(--Rule);
+}
+
+.MenuButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: calc(var(--Space3) * -1);
+  border: 0;
+  background: transparent;
+  color: var(--Ink);
+  cursor: pointer;
+}
+
+.Drawer {
+  width: 100%;
+  max-width: 22rem;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--Rule);
+  background: var(--Ground);
+  color: var(--Ink);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--Ink) 35%, transparent);
+  }
+
+  &[open] {
+    animation: SlideIn var(--Duration) var(--Ease);
+  }
+}
+
+.DrawerPanel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--Space8);
+  height: 100%;
+  padding: 0 var(--Gutter) var(--Space8);
+  justify-items: start;
+
+  nav {
+    width: 100%;
+    margin-left: calc(var(--Space4) * -1);
+  }
+}
+
+.DrawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--TopBarHeight);
+  border-bottom: 1px solid var(--Rule);
+}
+
+@keyframes SlideIn {
+  from {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+}

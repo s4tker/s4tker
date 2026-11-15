@@ -1,0 +1,28 @@
+@use 'Mixins' as *;
+
+.Footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--Space4);
+  padding-block: var(--Space8);
+  border-top: 1px solid var(--Rule);
+  color: var(--InkMuted);
+  font-family: var(--FontMono);
+  font-size: var(--StepMinus1);
+
+  @include Above($Tablet) {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.Center {
+  display: none;
+
+  @include Above($Tablet) {
+    display: block;
+  }
+}
+
+.End {
+  text-align: right;
+}

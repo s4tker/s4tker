@@ -1,0 +1,25 @@
+.ThemeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Space2);
+  min-height: 2.75rem;
+  padding: 0 var(--Space3);
+  border: 1px solid var(--Rule);
+  border-radius: var(--Radius);
+  background: transparent;
+  color: var(--InkMuted);
+  font-size: var(--StepMinus1);
+  cursor: pointer;
+  transition:
+    color var(--Duration) var(--Ease),
+    border-color var(--Duration) var(--Ease);
+
+  &:hover {
+    color: var(--Ink);
+    border-color: var(--InkMuted);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--Ink);
+  }
+}

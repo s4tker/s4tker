@@ -1,0 +1,26 @@
+<a class="SkipLink" href="#main">Skip to content</a>
+
+<div class="Shell">
+  <div class="MobileOnly">
+    <app-top-bar />
+  </div>
+
+  <aside class="Rail">
+    <app-side-nav />
+  </aside>
+
+  <div class="Page">
+    <!-- cabecera corrida tipo man page, puramente decorativa -->
+    <div class="RunningHead" aria-hidden="true">
+      <span>{{ Site.User.toUpperCase() }}(1)</span>
+      <span class="Center">{{ Site.Role }}</span>
+      <span class="End">{{ Site.User.toUpperCase() }}(1)</span>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

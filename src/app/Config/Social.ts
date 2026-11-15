@@ -1,0 +1,10 @@
+import { SocialLink } from '../Models';
+
+export const Social: readonly SocialLink[] = [
+  { Network: 'GitHub', Handle: 's4tker', Url: 'https://github.com/s4tker' },
+  { Network: 'LinkedIn', Handle: 's4tker', Url: 'https://www.linkedin.com/in/s4tker' },
+  { Network: 'Telegram', Handle: '@s4tker', Url: 'https://t.me/s4tker' },
+  { Network: 'X', Handle: '@s4tker', Url: 'https://x.com/s4tker' },
+  { Network: 'Instagram', Handle: '@s4tker', Url: 'https://www.instagram.com/s4tker/' },
+  { Network: 'Email', Handle: 's4tker@gmail.com', Url: 'mailto:s4tker@gmail.com' },
+];

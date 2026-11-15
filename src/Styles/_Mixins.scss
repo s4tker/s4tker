@@ -1,0 +1,32 @@
+// breakpoints en rem para que escalen con el zoom
+$Tablet: 48rem;
+$Desktop: 64rem;
+
+@mixin Above($Width) {
+  @media (min-width: $Width) {
+    @content;
+  }
+}
+
+@mixin Below($Width) {
+  @media (max-width: calc(#{$Width} - 0.02rem)) {
+    @content;
+  }
+}
+
+@mixin FocusRing {
+  outline: 2px solid var(--Focus);
+  outline-offset: 3px;
+}
+
+@mixin VisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

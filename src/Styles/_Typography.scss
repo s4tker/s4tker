@@ -1,0 +1,37 @@
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--LeadingTight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--StepDisplay);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: var(--Step3);
+}
+
+h3 {
+  font-size: var(--Step1);
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--FontMono);
+  font-size: 0.92em;
+}
