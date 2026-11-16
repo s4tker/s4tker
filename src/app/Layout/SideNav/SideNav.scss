@@ -99,7 +99,6 @@
 
 .RailFoot {
   display: grid;
-  gap: var(--Space3);
   padding-top: var(--Space4);
   border-top: 1px solid var(--RailRule);
 }
@@ -121,28 +120,4 @@
   border-radius: 50%;
   background: var(--Live);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--Live) 25%, transparent);
-}
-
-.RailSocials {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  a {
-    display: grid;
-    place-items: center;
-    height: 2.25rem;
-    border-radius: var(--Radius);
-    color: var(--RailMuted);
-    transition:
-      color var(--Duration) var(--Ease),
-      background-color var(--Duration) var(--Ease);
-
-    &:hover {
-      background: var(--RailHover);
-      color: var(--RailInk);
-    }
-  }
 }

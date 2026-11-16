@@ -37,22 +37,27 @@
   }
 }
 
+// version flotante al pasar el cursor, sin fondo oscuro y sin bloquear la pagina
+.Panel.IsHover {
+  position: fixed;
+  inset: auto;
+  width: min(100vw - var(--Space8), 24rem);
+  max-height: min(80dvh, 36rem);
+  margin: 0;
+  animation: PopIn 160ms var(--Ease);
+  overflow: auto;
+}
+
 .Sheet {
+  position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   max-height: inherit;
 }
 
-.Head {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--Space4);
-  padding: var(--Space6) var(--Space16) var(--Space4) var(--Space6);
-}
-
 .Close {
   position: absolute;
+  z-index: 1;
   top: var(--Space4);
   right: var(--Space4);
   display: grid;
@@ -62,12 +67,13 @@
   padding: 0;
   border: 0;
   border-radius: var(--Radius);
-  background: none;
-  color: var(--InkMuted);
+  // fondo propio para que se lea encima de la portada de color
+  background: color-mix(in srgb, var(--Surface) 80%, transparent);
+  color: var(--Ink);
   cursor: pointer;
 
   &:hover {
-    background: var(--SurfaceAlt);
+    background: color-mix(in srgb, var(--Surface) 80%, transparent);
     color: var(--Ink);
   }
 }
@@ -75,7 +81,7 @@
 .Body {
   display: grid;
   gap: var(--Space4);
-  padding: 0 var(--Space6) var(--Space6);
+  padding: var(--Space4) var(--Space6) var(--Space6);
   overflow-y: auto;
 }
 

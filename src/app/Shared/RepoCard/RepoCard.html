@@ -1,4 +1,4 @@
-<button type="button" class="RepoCard" (click)="Open()" aria-haspopup="dialog">
+<button #Trigger type="button" class="RepoCard" (click)="Open()" aria-haspopup="dialog">
   <span class="Head">
     <span class="Title" [title]="Repo().Name">{{ Title() }}</span>
     <svg class="Arrow" lucideArrowUpRight [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
@@ -16,7 +16,8 @@
   <span class="Meta">
     @if (Repo().Language) {
       <span class="Lang"
-        ><span class="LangDot" aria-hidden="true"></span>{{ Repo().Language }}</span
+        ><span class="LangDot" [style.background]="MainColor()" aria-hidden="true"></span
+        >{{ Repo().Language }}</span
       >
     }
     @if (Repo().Stars) {
@@ -30,7 +31,7 @@
 
 <app-preview-panel [Label]="Repo().Name + ' project'">
   <div PanelHead class="PanelHead">
-    <span class="PanelIcon"><app-brand-icon Network="GitHub" [Size]="26" /></span>
+    <span class="PanelIcon"><app-brand-icon Network="GitHub" [Size]="24" /></span>
     <div class="PanelTitles">
       <p class="PanelName">{{ Title() }}</p>
       <p class="PanelRepo">{{ Repo().Url.replace('https://github.com/', '') }}</p>
@@ -49,8 +50,8 @@
 
   <dl class="Stats">
     <div>
-      <dt><svg lucideCode [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Language</dt>
-      <dd>{{ Repo().Language || '—' }}</dd>
+      <dt><svg lucideCalendar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Created</dt>
+      <dd>{{ Repo().CreatedAt | date: 'MMM d, y' }}</dd>
     </div>
     <div>
       <dt><svg lucideStar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Stars</dt>
@@ -61,10 +62,43 @@
       <dd>{{ Repo().Forks }}</dd>
     </div>
     <div>
-      <dt><svg lucideCalendar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Created</dt>
-      <dd>{{ Repo().CreatedAt | date: 'MMM d, y' }}</dd>
+      <dt>
+        <svg lucideCalendarClock [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Updated
+      </dt>
+      <dd>{{ Repo().UpdatedAt | date: 'MMM d, y' }}</dd>
     </div>
   </dl>
+
+  <!-- todos los lenguajes del repo con su porcentaje, como en github -->
+  <div class="Languages">
+    <p class="LangTitle">Languages</p>
+    @if (Languages(); as List) {
+      @if (List.length) {
+        <div class="LangBar" aria-hidden="true">
+          @for (Lang of List; track Lang.Name) {
+            <span [style.width.%]="Lang.Percent" [style.background]="ColorOf(Lang.Name)"></span>
+          }
+        </div>
+        <ul class="LangList">
+          @for (Lang of List; track Lang.Name) {
+            <li>
+              <span
+                class="LangDot"
+                [style.background]="ColorOf(Lang.Name)"
+                aria-hidden="true"
+              ></span>
+              <span class="LangName">{{ Lang.Name }}</span>
+              <span class="LangPercent">{{ Lang.Percent | number: '1.0-1' }}%</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="LangEmpty">{{ Repo().Language || 'No languages detected' }}</p>
+      }
+    } @else {
+      <div class="LangBar IsLoading" aria-label="Loading languages"></div>
+    }
+  </div>
 
   <a PanelActions class="Button IsPrimary Visit" [href]="Repo().Url" target="_blank" rel="noopener">
     <app-brand-icon Network="GitHub" [Size]="16" />

@@ -122,6 +122,7 @@
 // panel de vista previa
 .PanelHead {
   display: flex;
+  padding: var(--Space6) var(--Space16) 0 var(--Space6);
   align-items: center;
   gap: var(--Space4);
   min-width: 0;
@@ -192,6 +193,62 @@
     color: var(--Ink);
     font-weight: 600;
   }
+}
+
+.Languages {
+  display: grid;
+  gap: var(--Space3);
+}
+
+.LangTitle {
+  color: var(--Ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.LangBar {
+  display: flex;
+  gap: 2px;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--SurfaceAlt);
+
+  span {
+    min-width: 3px;
+  }
+
+  &.IsLoading {
+    background: linear-gradient(90deg, var(--SurfaceAlt), var(--Rule), var(--SurfaceAlt));
+    background-size: 200% 100%;
+    animation: Shimmer 1.4s linear infinite;
+  }
+}
+
+.LangList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space2) var(--Space4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--StepMinus1);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+.LangName {
+  color: var(--Ink);
+  font-weight: 500;
+}
+
+.LangPercent,
+.LangEmpty {
+  color: var(--InkMuted);
 }
 
 .Visit {

@@ -1,4 +1,4 @@
-<button type="button" class="Card" (click)="Open()" aria-haspopup="dialog">
+<button #Trigger type="button" class="Card" (click)="Open()" aria-haspopup="dialog">
   <span class="Badge"><app-brand-icon [Network]="Link().Network" [Size]="22" /></span>
   <span class="Body">
     <span class="Network">{{ Link().Network }}</span>
@@ -8,25 +8,42 @@
 </button>
 
 <app-preview-panel [Label]="Link().Network + ' profile'">
-  <div PanelHead class="PanelHead">
-    <span class="Badge IsLarge"><app-brand-icon [Network]="Link().Network" [Size]="30" /></span>
-    <div>
-      <p class="PanelNetwork">{{ Link().Network }}</p>
-      <p class="Handle">{{ Link().Handle }}</p>
+  <!-- vista previa tipo tarjeta de perfil: portada con el color de la app y la foto encima -->
+  <div PanelHead class="ProfileHead">
+    <div class="Cover">
+      <span class="CoverIcon"><app-brand-icon [Network]="Link().Network" [Size]="64" /></span>
     </div>
+    <span class="Avatar">
+      <img src="Images/Profile.webp" alt="" width="80" height="80" />
+      <span class="AvatarBadge"><app-brand-icon [Network]="Link().Network" [Size]="14" /></span>
+    </span>
   </div>
 
-  <p class="PanelText">{{ Blurb() }}</p>
-  <div class="UrlBox">
-    <code>{{ Link().Url.replace('mailto:', '') }}</code>
-    <button type="button" class="CopyButton" (click)="Copy()">
-      @if (Copied()) {
-        <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg> Copied
-      } @else {
-        <svg lucideCopy [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg> Copy
-      }
-    </button>
+  <div class="ProfileInfo">
+    <p class="ProfileName">{{ Site.User }}</p>
+    <p class="Handle">{{ Link().Handle }}</p>
+    <p class="ProfileBio">
+      {{ IsGitHub() && Profile()?.Bio ? Profile()?.Bio : Blurb() }}
+    </p>
+    <p class="ProfileUrl">{{ CleanUrl() }}</p>
   </div>
+
+  @if (IsGitHub() && Profile(); as Data) {
+    <dl class="ProfileStats">
+      <div>
+        <dd>{{ Data.Repos }}</dd>
+        <dt>Repos</dt>
+      </div>
+      <div>
+        <dd>{{ Data.Followers }}</dd>
+        <dt>Followers</dt>
+      </div>
+      <div>
+        <dd>{{ Data.Following }}</dd>
+        <dt>Following</dt>
+      </div>
+    </dl>
+  }
 
   <a
     PanelActions
@@ -35,7 +52,14 @@
     [attr.target]="Link().Network === 'Email' ? null : '_blank'"
     rel="noopener"
   >
-    {{ Link().Network === 'Email' ? 'Send email' : 'Visit ' + Link().Network }}
+    {{ Link().Network === 'Email' ? 'Send email' : 'Visit profile' }}
     <svg lucideArrowUpRight [size]="16" [strokeWidth]="2" aria-hidden="true"></svg>
   </a>
+  <button PanelActions type="button" class="Button CopyButton" (click)="Copy()">
+    @if (Copied()) {
+      <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg> Copied
+    } @else {
+      <svg lucideCopy [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg> Copy
+    }
+  </button>
 </app-preview-panel>

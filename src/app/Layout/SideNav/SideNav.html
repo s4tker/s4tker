@@ -20,23 +20,8 @@
     @if (Current) {
       <p class="Status">
         <span class="Dot" aria-hidden="true"></span>
-        <span>{{ Current.Role }} &#64; {{ Current.Company }}</span>
+        <span>{{ Current.Role }}</span>
       </p>
     }
-    <ul class="RailSocials" aria-label="Social profiles">
-      @for (Link of Social; track Link.Network) {
-        <li>
-          <a
-            [href]="Link.Url"
-            target="_blank"
-            rel="noopener"
-            [attr.aria-label]="Link.Network"
-            [title]="Link.Network"
-          >
-            <app-brand-icon [Network]="Link.Network" [Size]="16" />
-          </a>
-        </li>
-      }
-    </ul>
   </div>
 </div>

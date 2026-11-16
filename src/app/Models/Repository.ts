@@ -11,3 +11,16 @@ export interface Repository {
   readonly UpdatedAt: string;
   readonly CreatedAt: string;
 }
+
+// porcentaje de cada lenguaje dentro de un repo
+export interface LanguageShare {
+  readonly Name: string;
+  readonly Percent: number;
+}
+
+export interface GitHubProfile {
+  readonly Repos: number;
+  readonly Followers: number;
+  readonly Following: number;
+  readonly Bio: string;
+}

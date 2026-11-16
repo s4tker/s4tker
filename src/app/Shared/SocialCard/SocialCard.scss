@@ -81,20 +81,15 @@
   min-width: 0;
 }
 
-.Network,
-.PanelNetwork {
+.Network {
   color: var(--Ink);
   font-weight: 600;
 }
 
-.PanelNetwork {
-  font-size: var(--Step1);
-}
-
+// misma fuente que el texto de la seccion, nada de mono
 .Handle {
   color: var(--InkMuted);
-  font-family: var(--FontMono);
-  font-size: var(--StepMinus1);
+  font-size: 0.95rem;
   overflow-wrap: anywhere;
 }
 
@@ -104,52 +99,110 @@
   font-size: 0.95rem;
 }
 
-.PanelHead {
-  display: flex;
-  align-items: center;
-  gap: var(--Space4);
-  min-width: 0;
+// panel tipo perfil, la foto queda mitad sobre la portada
+.ProfileHead {
+  position: relative;
+  padding-bottom: 2.5rem;
 }
 
-.PanelText {
+.Avatar {
+  position: absolute;
+  bottom: 0;
+  left: var(--Space6);
+}
+
+.Cover {
+  position: relative;
+  display: grid;
+  place-items: center end;
+  height: 6.5rem;
+  padding-right: var(--Space8);
+  overflow: hidden;
+  background: var(--BrandFill, var(--Brand));
+  color: var(--BrandInk);
+}
+
+// icono grande y transparente de fondo en la portada
+.CoverIcon {
+  opacity: 0.18;
+  transform: rotate(-12deg) scale(1.4);
+}
+
+.Avatar {
+  display: inline-block;
+
+  img {
+    width: 5rem;
+    height: 5rem;
+    border: 4px solid var(--Surface);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.AvatarBadge {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid var(--Surface);
+  border-radius: 50%;
+  background: var(--BrandFill, var(--Brand));
+  color: var(--BrandInk);
+}
+
+.ProfileInfo {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ProfileName {
+  color: var(--Ink);
+  font-size: var(--Step1);
+  font-weight: 700;
+  line-height: var(--LeadingTight);
+}
+
+.ProfileBio {
+  margin-top: var(--Space2);
   color: var(--InkBody);
 }
 
-.UrlBox {
-  display: flex;
-  align-items: center;
-  gap: var(--Space3);
-  padding: var(--Space2) var(--Space2) var(--Space2) var(--Space4);
-  border: 1px solid var(--Rule);
-  border-radius: var(--Radius);
-  background: var(--SurfaceAlt);
+.ProfileUrl {
+  margin-top: var(--Space1);
+  color: var(--Brand);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
 
-  code {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    color: var(--InkBody);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.ProfileStats {
+  display: flex;
+  gap: var(--Space6);
+  margin: 0;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--Ink);
+    font-weight: 700;
+  }
+
+  dt {
+    color: var(--InkMuted);
+    font-size: 0.95rem;
   }
 }
 
 .CopyButton {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--Rule);
-  border-radius: var(--Radius);
-  background: var(--Surface);
-  color: var(--Ink);
-  font-size: var(--StepMinus1);
   cursor: pointer;
-
-  &:hover {
-    border-color: var(--InkMuted);
-  }
 }
 
 .Visit {
