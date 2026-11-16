@@ -1,10 +1,14 @@
 :host {
   display: block;
+  height: 100%;
   min-width: 0;
 }
 
+// alto fijo para que todas las tarjetas queden iguales en la grilla
 .RepoCard {
   display: flex;
+  box-sizing: border-box;
+  min-height: 15rem;
   flex-direction: column;
   gap: var(--Space3);
   height: 100%;
@@ -37,11 +41,14 @@
   gap: var(--Space3);
 }
 
+// el nombre en una sola linea, si es largo se corta con ...
 .Title {
   min-width: 0;
+  overflow: hidden;
   font-size: var(--Step1);
+  text-overflow: ellipsis;
   text-transform: capitalize;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .Arrow {
@@ -60,6 +67,8 @@
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
+  // reserva siempre las tres lineas aunque la descripcion sea corta
+  min-height: calc(0.95rem * var(--LeadingBody) * 3);
   color: var(--InkMuted);
   font-size: 0.95rem;
 
@@ -67,6 +76,13 @@
     font-style: italic;
     opacity: 0.8;
   }
+}
+
+// una sola fila de topics, lo que no entra se oculta
+.Topics {
+  flex-wrap: nowrap;
+  min-height: 1.6rem;
+  overflow: hidden;
 }
 
 .Meta {

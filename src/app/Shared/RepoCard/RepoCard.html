@@ -6,13 +6,12 @@
 
   <p class="Text" [class.IsEmpty]="!Repo().Description">{{ Text() }}</p>
 
-  @if (Repo().Topics.length) {
-    <ul class="TagList" aria-label="Topics">
-      @for (Topic of Repo().Topics.slice(0, 3); track Topic) {
-        <li class="Tag">{{ Topic }}</li>
-      }
-    </ul>
-  }
+  <!-- la fila de topics siempre ocupa su lugar para que las tarjetas no cambien de alto -->
+  <ul class="TagList Topics" aria-label="Topics">
+    @for (Topic of Repo().Topics.slice(0, 3); track Topic) {
+      <li class="Tag">{{ Topic }}</li>
+    }
+  </ul>
 
   <div class="Meta">
     @if (Repo().Language) {

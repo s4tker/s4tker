@@ -48,10 +48,12 @@
   flex-direction: column;
   width: 100%;
   max-width: calc(var(--PageMax) + var(--Gutter) * 2);
+  // centrado en el espacio que queda al lado del rail, mismo aire a los dos lados
+  margin-inline: auto;
   padding-inline: var(--Gutter);
 
   @include Above($Desktop) {
-    padding-inline: var(--Space16) var(--Gutter);
+    padding-inline: clamp(var(--Space8), 4vw, var(--Space16));
   }
 }
 

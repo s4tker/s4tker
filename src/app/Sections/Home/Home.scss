@@ -304,6 +304,8 @@
 
 .LatestGrid {
   display: grid;
+  // todas las filas del mismo alto
+  grid-auto-rows: 1fr;
   gap: var(--Space4);
   margin: 0;
   padding: 0;
