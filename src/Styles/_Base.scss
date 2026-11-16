@@ -14,7 +14,7 @@ html {
   scroll-padding-top: calc(var(--TopBarHeight) + var(--Space4));
 
   @include Above($Desktop) {
-    scroll-padding-top: var(--Space8);
+    scroll-padding-top: var(--TopBarHeight);
   }
 }
 

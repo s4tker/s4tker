@@ -4,7 +4,7 @@
   padding-block: var(--Space16);
 
   @include Above($Desktop) {
-    padding-block: var(--Space24) var(--Space16);
+    padding-block: var(--Space24) var(--Space8);
   }
 }
 
@@ -14,13 +14,15 @@
   margin-bottom: var(--Space12);
 }
 
-// el ~/ conecta cada titulo con el prompt del rail
-.Path {
-  margin-right: 0.1em;
-  color: var(--Accent);
-  font-family: var(--FontMono);
-  font-weight: 400;
-  font-size: 0.8em;
+// rayita con el degradado encima del titulo
+.SectionTitle::before {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 4px;
+  margin-bottom: var(--Space4);
+  border-radius: 999px;
+  background: var(--Gradient);
 }
 
 .SectionLede {

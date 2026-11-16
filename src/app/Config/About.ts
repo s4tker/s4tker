@@ -1,4 +1,4 @@
-// texto de la seccion about, cada string es un parrafo
+// texto del bloque about dentro de home, cada string es un parrafo
 export const AboutText: readonly string[] = [
   "I'm a software developer focused on backend and full-stack development. I like working on the parts of an application that keep it reliable: business rules, data, authentication and the APIs that connect everything.",
   "I'm studying Software Engineering with Artificial Intelligence, and I'm currently a software development intern at EYTLYR.",

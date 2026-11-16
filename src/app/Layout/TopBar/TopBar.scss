@@ -13,6 +13,12 @@
   border-bottom: 1px solid var(--Rule);
 }
 
+.TopActions {
+  display: flex;
+  align-items: center;
+  gap: var(--Space1);
+}
+
 .MenuButton {
   display: grid;
   place-items: center;
@@ -48,7 +54,7 @@
 
 .DrawerPanel {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   gap: var(--Space8);
   height: 100%;
   padding: 0 var(--Gutter) var(--Space8);

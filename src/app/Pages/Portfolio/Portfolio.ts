@@ -1,7 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Navigation } from '../../Config';
 import { ScrollSpyService } from '../../Services';
-import { AboutSection } from '../../Sections/About/About';
 import { CertificationsSection } from '../../Sections/Certifications/Certifications';
 import { ContactSection } from '../../Sections/Contact/Contact';
 import { ExperienceSection } from '../../Sections/Experience/Experience';
@@ -13,7 +12,6 @@ import { SkillsSection } from '../../Sections/Skills/Skills';
   selector: 'app-portfolio-page',
   imports: [
     HomeSection,
-    AboutSection,
     ExperienceSection,
     SkillsSection,
     ProjectsSection,

@@ -1,42 +1,86 @@
 <section id="home" class="Home" aria-labelledby="home-title">
-  <div class="Intro">
-    @if (Current) {
-      <p class="Now">
-        <span class="Dot" aria-hidden="true"></span>
-        {{ Current.Role }} at {{ Current.Company }}
-      </p>
-    }
-
-    <h1 id="home-title" class="Name">{{ Site.User }}</h1>
-    <p class="Role">{{ Site.Role }}</p>
-    <p class="Lede">{{ Site.Description }}</p>
-
-    <ul class="TagList" aria-label="Focus areas">
-      @for (Item of Site.Focus; track Item) {
-        <li class="Tag">{{ Item }}</li>
+  <div class="Hero">
+    <div class="Intro">
+      @if (Current) {
+        <p class="Now">
+          <span class="Dot" aria-hidden="true"></span>
+          {{ Current.Role }} at {{ Current.Company }}
+        </p>
       }
-    </ul>
 
-    <div class="Actions">
-      @if (GitHub) {
-        <a class="Button IsPrimary" [href]="GitHub.Url" target="_blank" rel="noopener">
-          <app-brand-icon Network="GitHub" [Size]="16" />
-          View GitHub
-        </a>
-      }
-      <a class="Button" routerLink="/" fragment="projects">See projects</a>
+      <h1 id="home-title" class="Name">{{ Site.User }}</h1>
+      <p class="Role">{{ Site.Role }}</p>
+      <p class="Lede">{{ Site.Description }}</p>
+
+      <div class="Actions">
+        @if (GitHub) {
+          <a class="Button IsPrimary" [href]="GitHub.Url" target="_blank" rel="noopener">
+            <app-brand-icon Network="GitHub" [Size]="16" />
+            View GitHub
+          </a>
+        }
+        <a class="Button" routerLink="/" fragment="projects">See projects</a>
+      </div>
+
+      <ul class="Socials" aria-label="Social profiles">
+        @for (Link of Social; track Link.Network) {
+          <li>
+            <a
+              [href]="Link.Url"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="Link.Network"
+              [title]="Link.Network"
+            >
+              <app-brand-icon [Network]="Link.Network" [Size]="18" />
+            </a>
+          </li>
+        }
+      </ul>
     </div>
 
-    <ul class="Socials" aria-label="Social profiles">
-      @for (Link of Social; track Link.Network) {
-        <li>
-          <a [href]="Link.Url" target="_blank" rel="noopener" [attr.aria-label]="Link.Network" [title]="Link.Network">
-            <app-brand-icon [Network]="Link.Network" [Size]="18" />
-          </a>
-        </li>
-      }
-    </ul>
+    <figure class="Portrait">
+      <img
+        src="Images/Profile.webp"
+        [alt]="'Illustrated portrait of ' + Site.User"
+        width="800"
+        height="800"
+        fetchpriority="high"
+      />
+    </figure>
   </div>
 
-  <app-terminal class="Visual" />
+  <!-- lo que antes era la seccion about -->
+  <div class="About" aria-labelledby="about-title">
+    <div class="Text">
+      <h2 id="about-title" class="AboutTitle">About</h2>
+      @for (Paragraph of Text; track $index) {
+        <p>{{ Paragraph }}</p>
+      }
+      <ul class="TagList" aria-label="Focus areas">
+        @for (Item of Site.Focus; track Item) {
+          <li class="Tag">{{ Item }}</li>
+        }
+      </ul>
+    </div>
+
+    <app-terminal class="Visual" />
+  </div>
+
+  <ul class="Focus" aria-label="What I work on">
+    @for (Item of Focus; track Item.Title) {
+      <li class="FocusCard">
+        <span class="Icon"
+          ><svg
+            [lucideIcon]="Icons[Item.Icon]"
+            [size]="20"
+            [strokeWidth]="1.75"
+            aria-hidden="true"
+          ></svg
+        ></span>
+        <h3>{{ Item.Title }}</h3>
+        <p>{{ Item.Text }}</p>
+      </li>
+    }
+  </ul>
 </section>

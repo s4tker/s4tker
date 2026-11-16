@@ -20,7 +20,7 @@
   --PromptMark: var(--RailAccent);
 
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   gap: var(--Space8);
   height: 100dvh;
   padding: 0 var(--Space4) var(--Space6);

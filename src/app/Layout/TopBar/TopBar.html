@@ -1,15 +1,18 @@
 <header class="TopBar">
   <app-prompt />
-  <button
-    type="button"
-    class="MenuButton"
-    aria-controls="MobileNav"
-    [attr.aria-expanded]="IsOpen()"
-    (click)="Open()"
-  >
-    <svg lucideMenu [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
-    <span class="VisuallyHidden">Open menu</span>
-  </button>
+  <div class="TopActions">
+    <app-theme-toggle />
+    <button
+      type="button"
+      class="MenuButton"
+      aria-controls="MobileNav"
+      [attr.aria-expanded]="IsOpen()"
+      (click)="Open()"
+    >
+      <svg lucideMenu [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
+      <span class="VisuallyHidden">Open menu</span>
+    </button>
+  </div>
 </header>
 
 <dialog
@@ -31,6 +34,5 @@
     <nav aria-label="Sections">
       <app-nav-list [Items]="Items" [ActiveId]="Spy.ActiveId()" (Navigate)="Close()" />
     </nav>
-    <app-theme-toggle />
   </div>
 </dialog>

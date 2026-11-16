@@ -1,28 +1,24 @@
 :host {
-  display: block;
-  width: 100%;
+  display: inline-block;
 }
 
+// solo el icono, sin borde ni fondo; el area de click sigue siendo de 44px
 .ThemeToggle {
-  display: flex;
-  align-items: center;
-  gap: var(--Space3);
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0 var(--Space3);
-  border: 1px solid var(--Rule);
-  border-radius: var(--Radius);
-  background: transparent;
-  color: var(--NavInk, var(--InkMuted));
-  font-size: 0.9rem;
-  font-weight: 500;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--InkMuted);
   cursor: pointer;
   transition:
     color var(--Duration) var(--Ease),
-    background-color var(--Duration) var(--Ease);
+    transform var(--Duration) var(--Ease);
 
   &:hover {
-    background: var(--NavHover, var(--SurfaceAlt));
-    color: var(--Ink);
+    color: var(--Accent);
+    transform: rotate(-12deg);
   }
 }
