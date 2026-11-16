@@ -1,15 +1,21 @@
 <ul class="NavList">
-  @for (Item of Items(); track Item.Id) {
+  @for (Item of Items(); track Item.Path) {
     <li>
       <a
         class="NavLink"
-        [routerLink]="[]"
-        [fragment]="Item.Id"
-        [class.IsActive]="Item.Id === ActiveId()"
-        [attr.aria-current]="Item.Id === ActiveId() ? 'location' : null"
-        (click)="Navigate.emit(Item.Id)"
+        [routerLink]="'/' + Item.Path"
+        routerLinkActive="IsActive"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="Navigate.emit(Item.Path)"
       >
-        <svg class="NavIcon" [lucideIcon]="Icons[Item.Icon]" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
+        <svg
+          class="NavIcon"
+          [lucideIcon]="Icons[Item.Icon]"
+          [size]="18"
+          [strokeWidth]="1.75"
+          aria-hidden="true"
+        ></svg>
         {{ Item.Label }}
       </a>
     </li>

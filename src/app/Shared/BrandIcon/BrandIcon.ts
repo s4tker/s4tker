@@ -9,7 +9,13 @@ import { BrandPaths } from './BrandPaths';
   imports: [LucideMail],
   template: `
     @if (Path(); as D) {
-      <svg viewBox="0 0 24 24" [attr.width]="Size()" [attr.height]="Size()" fill="currentColor" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        [attr.width]="Size()"
+        [attr.height]="Size()"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path [attr.d]="D" />
       </svg>
     } @else {

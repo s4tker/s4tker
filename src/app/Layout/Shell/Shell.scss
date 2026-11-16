@@ -3,6 +3,8 @@
 .Shell {
   @include Above($Desktop) {
     display: grid;
+    // vistas cortas: el rail igual llega hasta abajo
+    min-height: 100dvh;
     grid-template-columns: var(--RailWidth) minmax(0, 1fr);
   }
 }

@@ -1,4 +1,5 @@
-export type SocialNetwork = 'GitHub' | 'LinkedIn' | 'Telegram' | 'X' | 'Instagram' | 'TikTok' | 'Email';
+export type SocialNetwork =
+  'GitHub' | 'LinkedIn' | 'Telegram' | 'X' | 'Instagram' | 'TikTok' | 'Email';
 
 export interface SocialLink {
   readonly Network: SocialNetwork;

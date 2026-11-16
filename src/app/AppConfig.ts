@@ -5,9 +5,6 @@ import { AppRoutes } from './AppRoutes';
 export const AppConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(
-      AppRoutes,
-      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
-    ),
+    provideRouter(AppRoutes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
   ],
 };

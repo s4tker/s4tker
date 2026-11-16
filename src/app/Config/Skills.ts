@@ -5,7 +5,16 @@ export const Skills: readonly SkillGroup[] = [
   {
     Name: 'Backend & APIs',
     Icon: 'Server',
-    Items: ['PHP', 'Laravel', 'Python', 'Flask', 'Node.js', 'NestJS', 'REST APIs', 'Business logic'],
+    Items: [
+      'PHP',
+      'Laravel',
+      'Python',
+      'Flask',
+      'Node.js',
+      'NestJS',
+      'REST APIs',
+      'Business logic',
+    ],
   },
   {
     Name: 'Frontend Development',

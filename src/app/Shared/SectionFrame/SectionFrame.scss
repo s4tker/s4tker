@@ -4,7 +4,7 @@
   padding-block: var(--Space16);
 
   @include Above($Desktop) {
-    padding-block: var(--Space24) var(--Space8);
+    padding-block: var(--Space8) var(--Space16);
   }
 }
 

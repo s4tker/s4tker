@@ -1,11 +1,8 @@
 import { NavItem } from '../Models';
 
-// el orden de aqui es el orden de las secciones en la pagina
+// cada item es una vista propia con su ruta
 export const Navigation: readonly NavItem[] = [
-  { Id: 'home', Label: 'Home', Icon: 'Home' },
-  { Id: 'experience', Label: 'Experience', Icon: 'Briefcase' },
-  { Id: 'skills', Label: 'Skills', Icon: 'Code' },
-  { Id: 'projects', Label: 'Projects', Icon: 'Folder' },
-  { Id: 'certifications', Label: 'Certifications', Icon: 'Award' },
-  { Id: 'contact', Label: 'Contact', Icon: 'Mail' },
+  { Path: '', Label: 'Home', Icon: 'Home' },
+  { Path: 'experience', Label: 'Experience', Icon: 'Briefcase' },
+  { Path: 'skills', Label: 'Skills', Icon: 'Code' },
 ];

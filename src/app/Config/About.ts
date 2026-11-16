@@ -5,8 +5,24 @@ export const AboutText: readonly string[] = [
   "Security is the area I'm growing into. I've worked with login protection, role and permission management, rate limiting and validation, and I want to go deeper into application security.",
 ];
 
-export const AboutFocus: readonly { Title: string; Text: string; Icon: 'Server' | 'Layers' | 'ShieldCheck' }[] = [
-  { Title: 'Backend', Text: 'APIs, business logic, controllers, migrations and data design.', Icon: 'Server' },
-  { Title: 'Full-stack', Text: 'Angular and Laravel apps, from the database to the interface.', Icon: 'Layers' },
-  { Title: 'Security', Text: 'Authentication, RBAC, rate limiting and input validation.', Icon: 'ShieldCheck' },
+export const AboutFocus: readonly {
+  Title: string;
+  Text: string;
+  Icon: 'Server' | 'Window' | 'ShieldCheck';
+}[] = [
+  {
+    Title: 'Backend',
+    Text: 'APIs, business logic, controllers, migrations and data design.',
+    Icon: 'Server',
+  },
+  {
+    Title: 'Frontend',
+    Text: 'Angular interfaces, reusable components and API integration.',
+    Icon: 'Window',
+  },
+  {
+    Title: 'Security',
+    Text: 'Authentication, RBAC, rate limiting and input validation.',
+    Icon: 'ShieldCheck',
+  },
 ];

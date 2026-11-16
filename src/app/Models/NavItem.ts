@@ -1,8 +1,8 @@
-export type NavIcon = 'Home' | 'User' | 'Briefcase' | 'Code' | 'Folder' | 'Award' | 'Mail';
+export type NavIcon = 'Home' | 'Briefcase' | 'Code';
 
 export interface NavItem {
-  // id del section en el dom, tambien se usa como fragment de la url
-  readonly Id: string;
+  // ruta del router, '' es home
+  readonly Path: string;
   readonly Label: string;
   readonly Icon: NavIcon;
 }

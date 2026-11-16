@@ -1,14 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
 import { LucideMenu, LucideX } from '@lucide/angular';
 import { Navigation } from '../../Config';
-import { ScrollSpyService } from '../../Services';
 import { NavList } from '../../Shared/NavList/NavList';
 import { Prompt } from '../../Shared/Prompt/Prompt';
 import { ThemeToggle } from '../../Shared/ThemeToggle/ThemeToggle';
@@ -22,7 +14,6 @@ import { ThemeToggle } from '../../Shared/ThemeToggle/ThemeToggle';
 })
 export class TopBar {
   protected readonly Items = Navigation;
-  protected readonly Spy = inject(ScrollSpyService);
   protected readonly IsOpen = signal(false);
 
   // dialog nativo: ya trae foco atrapado, esc y fondo inerte

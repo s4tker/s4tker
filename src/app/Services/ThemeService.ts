@@ -29,7 +29,9 @@ export class ThemeService {
   private ReadInitial(): Theme {
     const FromDom = this.Document.documentElement.dataset['theme'];
     if (FromDom === 'Light' || FromDom === 'Dark') return FromDom;
-    const PrefersDark = this.Document.defaultView?.matchMedia('(prefers-color-scheme: dark)').matches;
+    const PrefersDark = this.Document.defaultView?.matchMedia(
+      '(prefers-color-scheme: dark)',
+    ).matches;
     return PrefersDark ? 'Dark' : 'Light';
   }
 }

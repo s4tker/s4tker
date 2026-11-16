@@ -1,9 +1,18 @@
-<app-section-frame SectionId="skills" Title="Skills" Lede="Technologies and practices I work with, grouped by area.">
+<app-section-frame
+  SectionId="skills"
+  Title="Skills"
+  Lede="Technologies and practices I work with, grouped by area."
+>
   <div class="Groups">
     @for (Group of Groups; track Group.Name) {
       <div class="Group">
         <h3 class="GroupName">
-          <svg [lucideIcon]="Icons[Group.Icon]" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
+          <svg
+            [lucideIcon]="Icons[Group.Icon]"
+            [size]="18"
+            [strokeWidth]="1.75"
+            aria-hidden="true"
+          ></svg>
           {{ Group.Name }}
         </h3>
         <ul class="TagList">

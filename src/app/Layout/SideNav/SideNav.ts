@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Navigation } from '../../Config';
-import { ScrollSpyService } from '../../Services';
 import { NavList } from '../../Shared/NavList/NavList';
 import { Prompt } from '../../Shared/Prompt/Prompt';
 
@@ -13,5 +12,4 @@ import { Prompt } from '../../Shared/Prompt/Prompt';
 })
 export class SideNav {
   protected readonly Items = Navigation;
-  protected readonly Spy = inject(ScrollSpyService);
 }

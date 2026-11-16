@@ -12,7 +12,11 @@ import { DurationCounter } from './DurationCounter/DurationCounter';
 })
 export class ExperienceSection {
   protected readonly Entries = Experience;
-  private readonly DateFormat = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric' });
+  private readonly DateFormat = new Intl.DateTimeFormat('en', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   protected FormatDate(Value: string): string {
     return this.DateFormat.format(new Date(Value));
