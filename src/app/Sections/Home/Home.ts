@@ -20,6 +20,8 @@ import { Terminal } from './Terminal/Terminal';
 export class HomeSection {
   protected readonly Site = Site;
   protected readonly Social = Social;
+  // guion que no corta, asi full-stack no se parte en dos lineas
+  protected readonly RoleText = Site.Role.replaceAll('-', '\u2011');
   protected readonly Text = AboutText;
   protected readonly Focus = AboutFocus;
   protected readonly Icons = {

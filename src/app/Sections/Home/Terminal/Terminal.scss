@@ -1,3 +1,5 @@
+@use 'Mixins' as *;
+
 .Terminal {
   margin: 0;
   overflow: hidden;
@@ -42,6 +44,9 @@
 }
 
 .BarTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--FontMono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -49,10 +54,15 @@
 
 .Screen {
   margin: 0;
-  padding: var(--Space6) var(--Space6) var(--Space8);
+  padding: var(--Space4) var(--Space4) var(--Space6);
   overflow-x: auto;
   font-family: var(--FontMono);
-  font-size: 0.875rem;
+  // baja un poco en movil para que las lineas no hagan scroll
+  font-size: clamp(0.72rem, 0.6rem + 0.9vw, 0.875rem);
+
+  @include Above($Tablet) {
+    padding: var(--Space6) var(--Space6) var(--Space8);
+  }
   line-height: 1.75;
 
   code {

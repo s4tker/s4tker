@@ -11,19 +11,24 @@
   }
 }
 
-// hero: texto a la izquierda, retrato a la derecha
+// hero: texto a la izquierda, retrato a la derecha; en movil el retrato va arriba
 .Hero {
   display: grid;
-  gap: var(--Space12);
+  gap: var(--Space8);
   align-items: center;
 
   @include Above($Tablet) {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--Space12);
   }
 
   @include Above($Desktop) {
-    gap: var(--Space16);
+    gap: var(--Space8);
     min-height: calc(100dvh - var(--TopBarHeight) - var(--Space16));
+  }
+
+  @include Above($Wide) {
+    gap: var(--Space16);
   }
 }
 
@@ -79,6 +84,16 @@
   flex-wrap: wrap;
   gap: var(--Space3);
   margin-top: var(--Space4);
+
+  // en pantallas chicas los dos botones llenan la fila y quedan parejos
+  @include Below($Tablet) {
+    align-self: stretch;
+
+    .Button {
+      flex: 1 1 10rem;
+      justify-content: center;
+    }
+  }
 }
 
 .Socials {
@@ -108,8 +123,9 @@
 // retrato con un bloque del degradado desplazado detras
 .Portrait {
   position: relative;
-  justify-self: center;
-  width: min(100%, 24rem);
+  order: -1;
+  justify-self: start;
+  width: min(100% - var(--Space4), 15rem);
   margin: 0 var(--Space4) var(--Space4) 0;
 
   &::before {
@@ -133,7 +149,9 @@
   }
 
   @include Above($Tablet) {
+    order: 0;
     justify-self: end;
+    width: clamp(13rem, 24vw, 24rem);
   }
 }
 
@@ -143,7 +161,7 @@
   gap: var(--Space12);
   align-items: start;
 
-  @include Above($Desktop) {
+  @include Above($Wide) {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: var(--Space16);
   }

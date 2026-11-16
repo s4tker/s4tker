@@ -1,6 +1,8 @@
 // breakpoints en rem para que escalen con el zoom
 $Tablet: 48rem;
 $Desktop: 64rem;
+// escritorio con rail y espacio de sobra para el hero en dos columnas holgadas
+$Wide: 80rem;
 
 @mixin Above($Width) {
   @media (min-width: $Width) {
