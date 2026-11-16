@@ -9,4 +9,5 @@ export interface Repository {
   readonly Forks: number;
   readonly Topics: readonly string[];
   readonly UpdatedAt: string;
+  readonly CreatedAt: string;
 }

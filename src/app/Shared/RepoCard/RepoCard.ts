@@ -1,11 +1,30 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { LucideArrowUpRight, LucideGitFork, LucideStar } from '@lucide/angular';
+import {
+  LucideArrowUpRight,
+  LucideCalendar,
+  LucideCode,
+  LucideGitFork,
+  LucideGlobe,
+  LucideStar,
+} from '@lucide/angular';
 import { Repository } from '../../Models';
+import { BrandIcon } from '../BrandIcon/BrandIcon';
+import { PreviewPanel } from '../PreviewPanel/PreviewPanel';
 
 @Component({
   selector: 'app-repo-card',
-  imports: [DatePipe, LucideArrowUpRight, LucideGitFork, LucideStar],
+  imports: [
+    DatePipe,
+    BrandIcon,
+    PreviewPanel,
+    LucideArrowUpRight,
+    LucideCalendar,
+    LucideCode,
+    LucideGitFork,
+    LucideGlobe,
+    LucideStar,
+  ],
   templateUrl: './RepoCard.html',
   styleUrl: './RepoCard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,4 +36,9 @@ export class RepoCard {
   protected readonly Text = computed(
     () => this.Repo().Description || 'No description yet, check the repository for details.',
   );
+  private readonly Panel = viewChild.required(PreviewPanel);
+
+  protected Open(): void {
+    this.Panel().Show();
+  }
 }

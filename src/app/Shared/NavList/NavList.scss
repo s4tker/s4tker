@@ -8,6 +8,7 @@
 }
 
 .NavLink {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--Space3);
@@ -30,6 +31,19 @@
   &.IsActive {
     background: var(--NavActiveBg, var(--AccentSoft));
     color: var(--NavInkStrong, var(--Ink));
+
+    // barrita con el degradado a la izquierda del activo
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 3px;
+      height: 1.25rem;
+      border-radius: 0 3px 3px 0;
+      background: var(--Gradient);
+      transform: translateY(-50%);
+    }
 
     .NavIcon {
       color: var(--NavAccent, var(--Accent));

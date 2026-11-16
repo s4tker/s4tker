@@ -1,33 +1,11 @@
 <app-section-frame
   SectionId="social"
   Title="Social"
-  Lede="Where you can find me. Feel free to reach out on any of them."
+  Lede="Where you can find me. Tap any card to see the profile and visit it."
 >
   <ul class="Grid">
     @for (Link of Links; track Link.Network) {
-      <li>
-        <a
-          class="SocialCard"
-          [href]="Link.Url"
-          [attr.target]="Link.Network === 'Email' ? null : '_blank'"
-          rel="noopener"
-          [attr.data-network]="Link.Network"
-        >
-          <span class="Badge"><app-brand-icon [Network]="Link.Network" [Size]="22" /></span>
-          <span class="Body">
-            <span class="Network">{{ Link.Network }}</span>
-            <span class="Handle">{{ Link.Handle }}</span>
-            <span class="Blurb">{{ Blurbs[Link.Network] }}</span>
-          </span>
-          <svg
-            class="Arrow"
-            lucideArrowUpRight
-            [size]="18"
-            [strokeWidth]="1.75"
-            aria-hidden="true"
-          ></svg>
-        </a>
-      </li>
+      <li><app-social-card [Link]="Link" [Blurb]="Blurbs[Link.Network]" /></li>
     }
   </ul>
 </app-section-frame>

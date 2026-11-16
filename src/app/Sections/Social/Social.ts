@@ -1,13 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LucideArrowUpRight } from '@lucide/angular';
 import { Social } from '../../Config';
 import { SocialNetwork } from '../../Models';
-import { BrandIcon } from '../../Shared/BrandIcon/BrandIcon';
+import { SocialCard } from '../../Shared/SocialCard/SocialCard';
 import { SectionFrame } from '../../Shared/SectionFrame/SectionFrame';
 
 @Component({
   selector: 'app-social-section',
-  imports: [SectionFrame, BrandIcon, LucideArrowUpRight],
+  imports: [SectionFrame, SocialCard],
   templateUrl: './Social.html',
   styleUrl: './Social.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

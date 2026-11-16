@@ -8,6 +8,7 @@
 .RepoCard {
   display: flex;
   box-sizing: border-box;
+  width: 100%;
   min-height: 15rem;
   flex-direction: column;
   gap: var(--Space3);
@@ -18,7 +19,8 @@
   background: var(--Surface);
   box-shadow: var(--Shadow);
   color: inherit;
-  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
   transition:
     border-color var(--Duration) var(--Ease),
     transform var(--Duration) var(--Ease);
@@ -44,6 +46,9 @@
 // el nombre en una sola linea, si es largo se corta con ...
 .Title {
   min-width: 0;
+  color: var(--Ink);
+  font-weight: 600;
+  line-height: var(--LeadingTight);
   overflow: hidden;
   font-size: var(--Step1);
   text-overflow: ellipsis;
@@ -112,4 +117,85 @@
 
 .Date {
   margin-left: auto;
+}
+
+// panel de vista previa
+.PanelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--Space4);
+  min-width: 0;
+}
+
+.PanelIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--RadiusLarge);
+  background: var(--Gradient);
+  color: #ffffff;
+}
+
+.PanelTitles {
+  min-width: 0;
+}
+
+.PanelName {
+  color: var(--Ink);
+  font-size: var(--Step1);
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.PanelRepo {
+  color: var(--InkMuted);
+  font-family: var(--FontMono);
+  font-size: var(--StepMinus1);
+  overflow-wrap: anywhere;
+}
+
+.PanelText {
+  color: var(--InkBody);
+
+  &.IsEmpty {
+    color: var(--InkMuted);
+    font-style: italic;
+  }
+}
+
+.Stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--Space2);
+  margin: 0;
+
+  div {
+    padding: var(--Space3) var(--Space4);
+    border: 1px solid var(--Rule);
+    border-radius: var(--Radius);
+    background: var(--SurfaceAlt);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--InkMuted);
+    font-size: var(--StepMinus1);
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    color: var(--Ink);
+    font-weight: 600;
+  }
+}
+
+.Visit {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
 }

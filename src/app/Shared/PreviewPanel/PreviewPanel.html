@@ -1,0 +1,28 @@
+<dialog
+  #Panel
+  class="Panel"
+  [attr.aria-labelledby]="TitleId"
+  (close)="OnClosed()"
+  (click)="OnClick($event)"
+>
+  <!-- el contenido solo se pinta abierto, asi no carga nada de mas -->
+  @if (IsOpen()) {
+    <div class="Sheet">
+      <header class="Head">
+        <span class="VisuallyHidden" [id]="TitleId">{{ Label() }}</span>
+        <ng-content select="[PanelHead]" />
+        <button type="button" class="Close" (click)="Close()" aria-label="Close preview">
+          <svg lucideX [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
+        </button>
+      </header>
+
+      <div class="Body">
+        <ng-content />
+      </div>
+
+      <footer class="Foot">
+        <ng-content select="[PanelActions]" />
+      </footer>
+    </div>
+  }
+</dialog>

@@ -4,7 +4,8 @@ import { Social } from '../Config';
 
 type LoadState = 'Idle' | 'Loading' | 'Ready' | 'Error';
 
-const CacheKey = 's4tker.repos';
+// si cambia la forma de Repository se sube la version para no leer cache viejo
+const CacheKey = 's4tker.repos-v2';
 // la api sin token deja 60 pedidos por hora, con esto se guarda 30 min
 const CacheTime = 30 * 60 * 1000;
 
@@ -50,6 +51,7 @@ export class GitHubService {
             Forks: Repo.forks_count,
             Topics: Repo.topics ?? [],
             UpdatedAt: Repo.pushed_at,
+            CreatedAt: Repo.created_at,
           }),
         );
         this.Items.set(List);
@@ -89,6 +91,7 @@ interface RawRepo {
   forks_count: number;
   topics?: string[];
   pushed_at: string;
+  created_at: string;
   fork: boolean;
   archived: boolean;
   private: boolean;

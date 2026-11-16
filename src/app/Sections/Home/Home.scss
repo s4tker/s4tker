@@ -2,12 +2,12 @@
 
 .Home {
   display: grid;
-  gap: var(--Space16);
-  padding-block: var(--Space8) var(--Space16);
+  gap: var(--Space12);
+  padding-block: var(--Space6) var(--Space16);
 
   @include Above($Desktop) {
-    gap: var(--Space24);
-    padding-top: 0;
+    gap: var(--Space16);
+    padding-top: var(--Space4);
   }
 }
 
@@ -24,7 +24,6 @@
 
   @include Above($Desktop) {
     gap: var(--Space8);
-    min-height: calc(100dvh - var(--TopBarHeight) - var(--Space16));
   }
 
   @include Above($Wide) {

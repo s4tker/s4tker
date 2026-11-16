@@ -20,8 +20,8 @@
   --PromptMark: var(--RailAccent);
 
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--Space8);
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--Space6);
   height: 100dvh;
   padding: 0 var(--Space4) var(--Space6);
   color: var(--RailBody);
@@ -38,4 +38,111 @@
 
 .SideNavLinks {
   width: 100%;
+}
+
+// mini tarjeta con el retrato
+.Profile {
+  display: flex;
+  align-items: center;
+  gap: var(--Space3);
+  padding: var(--Space3);
+  border: 1px solid var(--RailRule);
+  border-radius: var(--RadiusLarge);
+  background: var(--RailHover);
+  text-decoration: none;
+  transition: border-color var(--Duration) var(--Ease);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--RailAccent) 45%, transparent);
+  }
+
+  img {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--RadiusMid);
+    object-fit: cover;
+    box-shadow:
+      0 0 0 2px var(--RailBg),
+      0 0 0 3px color-mix(in srgb, var(--RailAccent) 60%, transparent);
+  }
+}
+
+.ProfileText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.ProfileName {
+  color: var(--RailInk);
+  font-weight: 600;
+}
+
+.ProfileRole {
+  overflow: hidden;
+  color: var(--RailMuted);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.NavLabel {
+  margin: 0 0 var(--Space2);
+  padding-inline: var(--Space3);
+  color: var(--RailMuted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.RailFoot {
+  display: grid;
+  gap: var(--Space3);
+  padding-top: var(--Space4);
+  border-top: 1px solid var(--RailRule);
+}
+
+.Status {
+  display: flex;
+  align-items: center;
+  gap: var(--Space2);
+  padding-inline: var(--Space2);
+  color: var(--RailBody);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.Dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--Live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--Live) 25%, transparent);
+}
+
+.RailSocials {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    place-items: center;
+    height: 2.25rem;
+    border-radius: var(--Radius);
+    color: var(--RailMuted);
+    transition:
+      color var(--Duration) var(--Ease),
+      background-color var(--Duration) var(--Ease);
+
+    &:hover {
+      background: var(--RailHover);
+      color: var(--RailInk);
+    }
+  }
 }

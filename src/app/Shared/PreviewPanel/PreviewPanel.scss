@@ -1,0 +1,106 @@
+@use 'Mixins' as *;
+
+:host {
+  display: contents;
+}
+
+.Panel {
+  width: min(100% - var(--Space8), 34rem);
+  max-height: min(90dvh, 44rem);
+  padding: 0;
+  border: 1px solid var(--Rule);
+  border-radius: calc(var(--RadiusLarge) * 1.5);
+  background: var(--Surface);
+  color: var(--InkBody);
+  box-shadow: var(--ShadowLarge);
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgb(11 17 32 / 55%);
+    backdrop-filter: blur(4px);
+  }
+
+  &[open] {
+    animation: PopIn 220ms var(--Ease);
+  }
+
+  // en celular sale desde abajo como hoja
+  @include Below($Tablet) {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: calc(var(--RadiusLarge) * 1.5) calc(var(--RadiusLarge) * 1.5) 0 0;
+
+    &[open] {
+      animation-name: SlideUp;
+    }
+  }
+}
+
+.Sheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: inherit;
+}
+
+.Head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--Space4);
+  padding: var(--Space6) var(--Space16) var(--Space4) var(--Space6);
+}
+
+.Close {
+  position: absolute;
+  top: var(--Space4);
+  right: var(--Space4);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--Radius);
+  background: none;
+  color: var(--InkMuted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--SurfaceAlt);
+    color: var(--Ink);
+  }
+}
+
+.Body {
+  display: grid;
+  gap: var(--Space4);
+  padding: 0 var(--Space6) var(--Space6);
+  overflow-y: auto;
+}
+
+.Foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space3);
+  padding: var(--Space4) var(--Space6) var(--Space6);
+  border-top: 1px solid var(--Rule);
+  background: var(--SurfaceAlt);
+
+  &:empty {
+    display: none;
+  }
+}
+
+@keyframes PopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes SlideUp {
+  from {
+    transform: translateY(100%);
+  }
+}
