@@ -29,7 +29,23 @@
   }
 }
 
+// columna flex para que el footer quede abajo aunque la vista sea corta
 .Page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100dvh - var(--TopBarHeight));
+
+  @include Above($Desktop) {
+    min-height: 100dvh;
+  }
+}
+
+// el contenido si tiene tope de ancho, la barra no
+.Content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   width: 100%;
   max-width: calc(var(--PageMax) + var(--Gutter) * 2);
   padding-inline: var(--Gutter);
@@ -50,8 +66,14 @@
     align-items: center;
     justify-content: flex-end;
     height: var(--TopBarHeight);
-    margin-right: calc(var(--Space3) * -1);
+    padding-inline: var(--Space4);
+    background: color-mix(in srgb, var(--Ground) 85%, transparent);
+    backdrop-filter: blur(8px);
   }
+}
+
+main {
+  flex: 1;
 }
 
 main:focus {

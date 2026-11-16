@@ -114,6 +114,22 @@ button {
   }
 }
 
+// placeholder mientras llega la respuesta
+.Skeleton {
+  height: 11rem;
+  border: 1px solid var(--Rule);
+  border-radius: var(--RadiusLarge);
+  background: linear-gradient(90deg, var(--Surface) 0%, var(--SurfaceAlt) 50%, var(--Surface) 100%);
+  background-size: 200% 100%;
+  animation: Shimmer 1.4s linear infinite;
+}
+
+@keyframes Shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .VisuallyHidden {
   @include VisuallyHidden;
 }

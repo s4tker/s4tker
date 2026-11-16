@@ -1,0 +1,49 @@
+<app-section-frame
+  SectionId="projects"
+  Title="Projects"
+  Lede="Public repositories from my GitHub, pulled in automatically and sorted by latest activity."
+>
+  @if (GitHub.IsLoading()) {
+    <ul class="Grid" aria-busy="true" aria-label="Loading projects">
+      @for (Item of Skeletons; track Item) {
+        <li class="Skeleton"></li>
+      }
+    </ul>
+  } @else if (GitHub.State() === 'Error') {
+    <div class="Notice" role="status">
+      <p>Couldn't reach GitHub right now. You can try again or browse the repositories directly.</p>
+      <div class="NoticeActions">
+        <button type="button" class="Button" (click)="GitHub.Load(true)">
+          <svg lucideRefreshCw [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+          Try again
+        </button>
+        <a
+          class="Button IsPrimary"
+          [href]="'https://github.com/' + GitHub.User + '?tab=repositories'"
+          target="_blank"
+          rel="noopener"
+        >
+          <app-brand-icon Network="GitHub" [Size]="16" />
+          Open GitHub
+        </a>
+      </div>
+    </div>
+  } @else if (GitHub.Repos().length === 0) {
+    <p class="Notice">No public repositories yet.</p>
+  } @else {
+    <ul class="Grid">
+      @for (Repo of GitHub.Repos(); track Repo.Name) {
+        <li><app-repo-card [Repo]="Repo" /></li>
+      }
+    </ul>
+    <a
+      class="Button More"
+      [href]="'https://github.com/' + GitHub.User + '?tab=repositories'"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-brand-icon Network="GitHub" [Size]="16" />
+      All repositories on GitHub
+    </a>
+  }
+</app-section-frame>

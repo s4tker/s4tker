@@ -2,10 +2,10 @@
   <div class="Hero">
     <div class="Intro">
       @if (Current) {
-        <p class="Now">
+        <a class="Now" routerLink="/experience">
           <span class="Dot" aria-hidden="true"></span>
           {{ Current.Role }} at {{ Current.Company }}
-        </p>
+        </a>
       }
 
       <h1 id="home-title" class="Name">{{ Site.User }}</h1>
@@ -19,7 +19,7 @@
             View GitHub
           </a>
         }
-        <a class="Button" routerLink="/experience">See experience</a>
+        <a class="Button" routerLink="/projects">See projects</a>
       </div>
 
       <ul class="Socials" aria-label="Social profiles">
@@ -36,6 +36,9 @@
             </a>
           </li>
         }
+        <li>
+          <a class="SocialsMore" routerLink="/social">All socials</a>
+        </li>
       </ul>
     </div>
 
@@ -83,4 +86,36 @@
       </li>
     }
   </ul>
+
+  <!-- ultimos repos publicos, salen solos de la api de github -->
+  <div class="Latest" aria-labelledby="latest-title">
+    <div class="LatestHead">
+      <h2 id="latest-title" class="AboutTitle">Latest projects</h2>
+      <a class="LatestLink" routerLink="/projects">
+        All projects
+        <svg lucideArrowRight [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+      </a>
+    </div>
+
+    @if (GitHubRepos.IsLoading()) {
+      <ul class="LatestGrid" aria-busy="true">
+        @for (Item of [1, 2, 3]; track Item) {
+          <li class="Skeleton"></li>
+        }
+      </ul>
+    } @else if (Latest().length) {
+      <ul class="LatestGrid">
+        @for (Repo of Latest(); track Repo.Name) {
+          <li><app-repo-card [Repo]="Repo" /></li>
+        }
+      </ul>
+    } @else {
+      <p class="LatestEmpty">
+        Projects are on
+        <a [href]="'https://github.com/' + GitHubRepos.User" target="_blank" rel="noopener"
+          >GitHub</a
+        >.
+      </p>
+    }
+  </div>
 </section>

@@ -18,6 +18,16 @@ export const AppRoutes: Routes = [
     title: 'Skills · s4tker',
     loadComponent: () => import('./Sections/Skills/Skills').then((M) => M.SkillsSection),
   },
+  {
+    path: 'projects',
+    title: 'Projects · s4tker',
+    loadComponent: () => import('./Sections/Projects/Projects').then((M) => M.ProjectsSection),
+  },
+  {
+    path: 'social',
+    title: 'Social · s4tker',
+    loadComponent: () => import('./Sections/Social/Social').then((M) => M.SocialSection),
+  },
   // cualquier ruta desconocida vuelve al inicio (gh pages sirve 404.html = index.html)
   { path: '**', redirectTo: '' },
 ];

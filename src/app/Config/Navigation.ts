@@ -4,5 +4,7 @@ import { NavItem } from '../Models';
 export const Navigation: readonly NavItem[] = [
   { Path: '', Label: 'Home', Icon: 'Home' },
   { Path: 'experience', Label: 'Experience', Icon: 'Briefcase' },
+  { Path: 'projects', Label: 'Projects', Icon: 'Folder' },
   { Path: 'skills', Label: 'Skills', Icon: 'Code' },
+  { Path: 'social', Label: 'Social', Icon: 'AtSign' },
 ];

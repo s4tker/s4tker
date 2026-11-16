@@ -1,4 +1,4 @@
-export type NavIcon = 'Home' | 'Briefcase' | 'Code';
+export type NavIcon = 'Home' | 'Briefcase' | 'Code' | 'Folder' | 'AtSign';
 
 export interface NavItem {
   // ruta del router, '' es home

@@ -1,0 +1,36 @@
+<a class="RepoCard" [href]="Repo().Url" target="_blank" rel="noopener">
+  <div class="Head">
+    <h3 class="Title" [title]="Repo().Name">{{ Title() }}</h3>
+    <svg class="Arrow" lucideArrowUpRight [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
+  </div>
+
+  <p class="Text" [class.IsEmpty]="!Repo().Description">{{ Text() }}</p>
+
+  @if (Repo().Topics.length) {
+    <ul class="TagList" aria-label="Topics">
+      @for (Topic of Repo().Topics.slice(0, 3); track Topic) {
+        <li class="Tag">{{ Topic }}</li>
+      }
+    </ul>
+  }
+
+  <div class="Meta">
+    @if (Repo().Language) {
+      <span class="Lang"
+        ><span class="LangDot" aria-hidden="true"></span>{{ Repo().Language }}</span
+      >
+    }
+    @if (Repo().Stars) {
+      <span class="Stat" [attr.aria-label]="Repo().Stars + ' stars'">
+        <svg lucideStar [size]="14" [strokeWidth]="1.75" aria-hidden="true"></svg>{{ Repo().Stars }}
+      </span>
+    }
+    @if (Repo().Forks) {
+      <span class="Stat" [attr.aria-label]="Repo().Forks + ' forks'">
+        <svg lucideGitFork [size]="14" [strokeWidth]="1.75" aria-hidden="true"></svg
+        >{{ Repo().Forks }}
+      </span>
+    }
+    <span class="Date">Updated {{ Repo().UpdatedAt | date: 'MMM y' }}</span>
+  </div>
+</a>

@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
+  LucideAtSign,
   LucideBriefcase,
   LucideCodeXml,
   LucideDynamicIcon,
+  LucideFolderGit2,
   LucideHouse,
   LucideIcon,
 } from '@lucide/angular';
@@ -24,5 +26,7 @@ export class NavList {
     Home: LucideHouse,
     Briefcase: LucideBriefcase,
     Code: LucideCodeXml,
+    Folder: LucideFolderGit2,
+    AtSign: LucideAtSign,
   };
 }

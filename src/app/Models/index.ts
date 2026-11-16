@@ -4,3 +4,4 @@ export * from './SiteIdentity';
 export * from './Theme';
 export * from './Experience';
 export * from './SkillGroup';
+export * from './Repository';
