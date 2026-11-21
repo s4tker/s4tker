@@ -50,6 +50,22 @@
   color: var(--InkMuted);
 }
 
+.CompanyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--Space1);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+  transition: color var(--Duration) var(--Ease);
+
+  &:hover {
+    color: var(--Accent);
+    text-decoration-color: currentColor;
+  }
+}
+
 .Status {
   display: inline-flex;
   align-items: center;

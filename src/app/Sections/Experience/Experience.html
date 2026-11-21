@@ -5,7 +5,16 @@
         <div class="EntryHead">
           <div>
             <h3 class="Role">{{ Entry.Role }}</h3>
-            <p class="Company">{{ Entry.CompanyFull }}</p>
+            <p class="Company">
+              @if (Entry.CompanyUrl) {
+                <a class="CompanyLink" [href]="Entry.CompanyUrl" target="_blank" rel="noopener">
+                  {{ Entry.CompanyFull }}
+                  <svg lucideArrowUpRight [size]="14" [strokeWidth]="2" aria-hidden="true"></svg>
+                </a>
+              } @else {
+                {{ Entry.CompanyFull }}
+              }
+            </p>
           </div>
           @if (Entry.Status === 'active') {
             <span class="Status IsActive"><span class="Dot" aria-hidden="true"></span>Active</span>
