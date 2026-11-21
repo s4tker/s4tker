@@ -33,24 +33,21 @@ export class DurationCounter {
       { Label: 'years', Value: D.Years },
       { Label: 'months', Value: D.Months },
       { Label: 'days', Value: D.Days },
-      { Label: 'hours', Value: D.Hours },
-      { Label: 'min', Value: D.Minutes },
-      { Label: 'sec', Value: D.Seconds },
     ];
   });
 
-  // texto para lectores de pantalla, sin los segundos para no saturar
+  // texto para lectores de pantalla
   protected readonly Spoken = computed(() =>
     this.Units()
-      .slice(0, 5)
       .map((U) => `${U.Value} ${U.Label}`)
       .join(', '),
   );
 
+  // con dias basta revisar cada minuto para pasar la medianoche
   constructor() {
     const Timer = setInterval(() => {
       if (this.IsActive()) this.Now.set(new Date());
-    }, 1000);
+    }, 60000);
     inject(DestroyRef).onDestroy(() => clearInterval(Timer));
   }
 

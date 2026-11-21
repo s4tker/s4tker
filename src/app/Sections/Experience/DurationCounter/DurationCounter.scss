@@ -9,7 +9,7 @@
   list-style: none;
 
   @include Above($Tablet) {
-    grid-template-columns: repeat(6, minmax(0, 6.5rem));
+    grid-template-columns: repeat(3, minmax(0, 6.5rem));
     gap: var(--Space3);
   }
 }
@@ -31,7 +31,7 @@
   color: var(--Ink);
 }
 
-// los segundos en acento, es lo unico que se mueve
+// los dias en acento, es lo que va cambiando
 .Unit:last-child {
   background: var(--AccentSoft);
   border-color: color-mix(in srgb, var(--Accent) 25%, transparent);
