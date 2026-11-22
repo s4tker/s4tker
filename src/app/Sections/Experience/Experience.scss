@@ -92,22 +92,21 @@
 
 .Head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--Space4);
-
-  @include Above($Tablet) {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: var(--Space6);
-  }
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--Space6) var(--Space4);
 }
 
-.LogoTile {
+// placa oscura con el logo completo
+.Plate {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--Space4);
+  height: 4.75rem;
+  padding: 0 var(--Space6) 0 var(--Space4);
   overflow: hidden;
   border-radius: var(--RadiusLarge);
   background: var(--RailBg);
@@ -115,67 +114,109 @@
     inset 0 0 0 1px var(--RailRule),
     var(--Shadow);
 
-  // luz del degradado detras del simbolo
+  // luz del degradado del sitio detras del simbolo
   &::before {
     content: '';
     position: absolute;
-    inset: 15%;
+    z-index: -1;
+    top: 50%;
+    left: 2.25rem;
+    width: 5rem;
+    height: 5rem;
     border-radius: 50%;
     background: var(--Gradient);
-    filter: blur(14px);
-    opacity: 0.45;
+    filter: blur(26px);
+    opacity: 0.5;
+    transform: translate(-50%, -50%);
+    animation: Breathe 5s ease-in-out infinite;
   }
 
   @include Above($Tablet) {
-    width: 5rem;
-    height: 5rem;
+    gap: var(--Space6);
+    height: 5.75rem;
+    padding-inline: var(--Space6) var(--Space8);
   }
 }
 
-// el simbolo entra girando, queda flotando y cada tanto le pasa un brillo
+// el simbolo se arma: primero las piezas claras, despues encaja la azul
 .Mark {
   position: relative;
-  display: block;
-  height: 62%;
-  animation:
-    MarkIn 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
-    Float 6s ease-in-out 900ms infinite;
+  flex: none;
+  height: 3.4rem;
+  aspect-ratio: 143 / 200;
 
   img {
-    width: auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @include Above($Tablet) {
+    height: 4.1rem;
+  }
+}
+
+.Base {
+  animation: BaseIn 750ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms backwards;
+}
+
+.Piece {
+  animation:
+    PieceIn 750ms cubic-bezier(0.34, 1.56, 0.64, 1) 450ms backwards,
+    Glow 3.5s ease-in-out 1.4s infinite;
+}
+
+// al pasar el cursor las piezas se separan un poco
+.Plate:hover {
+  .Base {
+    transform: translate(-2px, 3px);
+  }
+
+  .Piece {
+    transform: translate(3px, -4px);
+  }
+}
+
+// el nombre se revela de izquierda a derecha y cada tanto le pasa un brillo
+.Word {
+  position: relative;
+  display: block;
+  height: 1.35rem;
+  aspect-ratio: 482 / 80;
+  animation: WordIn 700ms var(--Ease) 850ms backwards;
+
+  img {
+    width: 100%;
+    height: 100%;
   }
 
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 40%,
-      rgb(255 255 255 / 85%) 50%,
-      transparent 60%
-    );
+    background: linear-gradient(105deg, transparent 40%, #1bb4e3 50%, transparent 60%);
     background-size: 300% 100%;
-    mask: var(--Mark) center / contain no-repeat;
-    animation: Sheen 5s ease-in-out 1.2s infinite;
+    mask: var(--Word) center / 100% 100% no-repeat;
+    animation: Sheen 6s ease-in-out 2s infinite;
     pointer-events: none;
   }
 
-  .Card:hover & img {
-    transform: rotate(-12deg) scale(1.1);
+  @include Above($Tablet) {
+    height: 1.7rem;
   }
 }
 
 .Initial {
-  position: relative;
   color: var(--RailInk);
-  font-size: var(--Step2);
+  font-size: var(--Step1);
   font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .Heading {
+  grid-column: 1 / -1;
   display: grid;
   gap: var(--Space1);
   min-width: 0;
@@ -216,9 +257,11 @@
 }
 
 .Status {
+  // arriba a la derecha, al lado de la placa
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
   display: inline-flex;
-  grid-column: 1 / -1;
-  justify-self: start;
   align-items: center;
   gap: var(--Space2);
   padding: 0.25rem 0.75rem;
@@ -231,11 +274,6 @@
   &.IsActive {
     background: var(--LiveSoft);
     color: var(--Live);
-  }
-
-  @include Above($Tablet) {
-    grid-column: auto;
-    align-self: start;
   }
 }
 
@@ -335,16 +373,41 @@
   }
 }
 
-@keyframes MarkIn {
+@keyframes BaseIn {
   from {
     opacity: 0;
-    transform: translateY(-10px) rotate(-35deg) scale(0.5);
+    transform: translate(-10px, 16px);
   }
 }
 
-@keyframes Float {
+@keyframes PieceIn {
+  from {
+    opacity: 0;
+    transform: translate(14px, -22px) rotate(10deg);
+  }
+}
+
+@keyframes WordIn {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    filter: blur(4px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes Glow {
   50% {
-    transform: translateY(-3px) rotate(-4deg);
+    filter: drop-shadow(0 0 8px rgb(27 180 227 / 70%));
+  }
+}
+
+@keyframes Breathe {
+  50% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.2);
   }
 }
 

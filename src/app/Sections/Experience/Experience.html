@@ -10,21 +10,22 @@
 
         <article class="Card">
           <header class="Head">
-            <!-- ficha oscura como el rail, asi el logo claro se ve en los dos temas -->
-            <span class="LogoTile">
-              @if (Entry.Logo) {
-                <span class="Mark" [style.--Mark]="'url(' + Entry.Logo + ')'">
-                  <img
-                    [src]="Entry.Logo"
-                    [alt]="Entry.Company + ' logo'"
-                    width="111"
-                    height="160"
-                  />
+            <!-- placa oscura como el rail, asi el logo claro se ve en los dos temas -->
+            @if (Entry.Logo; as Logo) {
+              <div class="Plate" role="img" [attr.aria-label]="Entry.Company + ' logo'">
+                <span class="Mark">
+                  <img class="Base" [src]="Logo.Base" alt="" width="143" height="200" />
+                  <img class="Piece" [src]="Logo.Accent" alt="" width="143" height="200" />
                 </span>
-              } @else {
-                <span class="Initial">{{ Entry.Company.charAt(0) }}</span>
-              }
-            </span>
+                <span class="Word" [style.--Word]="'url(' + Logo.Word + ')'">
+                  <img [src]="Logo.Word" alt="" width="482" height="80" />
+                </span>
+              </div>
+            } @else {
+              <div class="Plate">
+                <span class="Initial">{{ Entry.Company }}</span>
+              </div>
+            }
 
             <div class="Heading">
               <h3 class="Role">{{ Entry.Role }}</h3>

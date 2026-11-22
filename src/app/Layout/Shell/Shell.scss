@@ -41,8 +41,17 @@
   }
 }
 
+// red animada de fondo, en escritorio arranca despues del rail
+app-neural-background {
+  @include Above($Desktop) {
+    left: var(--RailWidth);
+  }
+}
+
 // el contenido si tiene tope de ancho, la barra no
 .Content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
