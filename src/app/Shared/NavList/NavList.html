@@ -1,6 +1,6 @@
-<ul class="NavList">
-  @for (Item of Items(); track Item.Path) {
-    <li>
+<ul class="NavList" [class.IsNumbered]="Numbered()">
+  @for (Item of Items(); track Item.Path; let I = $index) {
+    <li [style.--I]="I">
       <a
         class="NavLink"
         [routerLink]="'/' + Item.Path"
@@ -16,7 +16,17 @@
           [strokeWidth]="1.75"
           aria-hidden="true"
         ></svg>
-        {{ Item.Label }}
+        <span class="NavText">{{ Item.Label }}</span>
+        @if (Numbered()) {
+          <span class="NavIndex" aria-hidden="true">{{ (I + 1).toString().padStart(2, '0') }}</span>
+          <svg
+            class="NavGo"
+            lucideChevronRight
+            [size]="16"
+            [strokeWidth]="2"
+            aria-hidden="true"
+          ></svg>
+        }
       </a>
     </li>
   }

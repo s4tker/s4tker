@@ -1,47 +1,50 @@
 @use 'Mixins' as *;
 
+// numeros grandes sin cajas, separados por una linea fina
 .Units {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--Space4) var(--Space2);
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
-
-  @include Above($Tablet) {
-    grid-template-columns: repeat(3, minmax(0, 6.5rem));
-    gap: var(--Space3);
-  }
 }
 
 .Unit {
   display: grid;
   gap: var(--Space1);
-  padding: var(--Space3) var(--Space4);
-  border-radius: var(--Radius);
-  background: var(--SurfaceAlt);
-  border: 1px solid var(--Rule);
+  padding-inline: var(--Space6);
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  & + & {
+    border-left: 1px solid var(--Rule);
+  }
+
+  @include Above($Tablet) {
+    padding-inline: var(--Space8);
+  }
 }
 
 .Value {
   font-family: var(--FontMono);
-  font-size: var(--Step3);
+  font-size: var(--Step4);
   font-weight: 500;
   line-height: 1;
   color: var(--Ink);
+  font-variant-numeric: tabular-nums;
 }
 
-// los dias en acento, es lo que va cambiando
-.Unit:last-child {
-  background: var(--AccentSoft);
-  border-color: color-mix(in srgb, var(--Accent) 25%, transparent);
-
-  .Value {
-    color: var(--Accent);
-  }
+// los dias con el degradado, es lo que va cambiando
+.Unit:last-child .Value {
+  background: var(--Gradient);
+  background-clip: text;
+  color: transparent;
 }
 
 .IsStopped .Unit:last-child .Value {
+  background: none;
   color: var(--Ink);
 }
 

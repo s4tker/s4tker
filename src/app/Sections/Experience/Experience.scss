@@ -1,25 +1,77 @@
 @use 'Mixins' as *;
 
 .Timeline {
+  position: relative;
   display: grid;
-  gap: var(--Space8);
+  gap: var(--Space12);
   margin: 0;
   padding: 0;
   list-style: none;
+
+  // linea de tiempo a la izquierda con el degradado del sitio
+  @include Above($Tablet) {
+    padding-left: var(--Space12);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: var(--Space6);
+      bottom: 0;
+      left: 0.6rem;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--Accent), transparent);
+      opacity: 0.35;
+    }
+  }
 }
 
 .Entry {
+  position: relative;
+}
+
+// punto de la linea de tiempo, late si sigue activo
+.Node {
+  display: none;
+
+  @include Above($Tablet) {
+    position: absolute;
+    top: var(--Space8);
+    left: calc(var(--Space12) * -1 + 0.6rem + 1px);
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--Accent);
+    border-radius: 50%;
+    background: var(--Ground);
+    transform: translateX(-50%);
+  }
+
+  .IsActive &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--Accent);
+    border-radius: 50%;
+    animation: Ping 2.4s var(--Ease) infinite;
+  }
+}
+
+// misma tarjeta que el resto del sitio, con la franja del degradado arriba
+.Card {
+  position: relative;
   display: grid;
   gap: var(--Space6);
   padding: var(--Space8) var(--Space6);
+  overflow: hidden;
   border: 1px solid var(--Rule);
   border-radius: var(--RadiusLarge);
   background: var(--Surface);
   box-shadow: var(--Shadow);
-  position: relative;
-  overflow: hidden;
+  transition:
+    border-color var(--Duration) var(--Ease),
+    box-shadow var(--Duration) var(--Ease);
 
-  // franja con el degradado arriba, marca la entrada de la linea de tiempo
   &::before {
     content: '';
     position: absolute;
@@ -28,46 +80,145 @@
     background: var(--Gradient);
   }
 
+  &:hover {
+    border-color: color-mix(in srgb, var(--Accent) 35%, transparent);
+    box-shadow: var(--ShadowLarge);
+  }
+
   @include Above($Tablet) {
-    padding: var(--Space8) var(--Space12);
+    padding: var(--Space8) var(--Space12) var(--Space12);
   }
 }
 
-.EntryHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
+.Head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   gap: var(--Space4);
+
+  @include Above($Tablet) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--Space6);
+  }
+}
+
+.LogoTile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: var(--RadiusLarge);
+  background: var(--RailBg);
+  box-shadow:
+    inset 0 0 0 1px var(--RailRule),
+    var(--Shadow);
+
+  // luz del degradado detras del simbolo
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: var(--Gradient);
+    filter: blur(14px);
+    opacity: 0.45;
+  }
+
+  @include Above($Tablet) {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+// el simbolo entra girando, queda flotando y cada tanto le pasa un brillo
+.Mark {
+  position: relative;
+  display: block;
+  height: 62%;
+  animation:
+    MarkIn 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    Float 6s ease-in-out 900ms infinite;
+
+  img {
+    width: auto;
+    height: 100%;
+    transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 85%) 50%,
+      transparent 60%
+    );
+    background-size: 300% 100%;
+    mask: var(--Mark) center / contain no-repeat;
+    animation: Sheen 5s ease-in-out 1.2s infinite;
+    pointer-events: none;
+  }
+
+  .Card:hover & img {
+    transform: rotate(-12deg) scale(1.1);
+  }
+}
+
+.Initial {
+  position: relative;
+  color: var(--RailInk);
+  font-size: var(--Step2);
+  font-weight: 700;
+}
+
+.Heading {
+  display: grid;
+  gap: var(--Space1);
+  min-width: 0;
 }
 
 .Role {
   font-size: var(--Step2);
+  line-height: var(--LeadingTight);
 }
 
 .Company {
-  margin-top: var(--Space1);
   color: var(--InkMuted);
 }
 
 .CompanyLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--Space1);
   color: inherit;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 0.2em;
   transition: color var(--Duration) var(--Ease);
 
+  // la flecha sigue al final del texto aunque el nombre baje de linea
+  svg {
+    display: inline-block;
+    margin-left: 0.2em;
+    vertical-align: -0.1em;
+    transition: transform var(--Duration) var(--Ease);
+  }
+
   &:hover {
     color: var(--Accent);
     text-decoration-color: currentColor;
+
+    svg {
+      transform: translate(2px, -2px);
+    }
   }
 }
 
 .Status {
   display: inline-flex;
+  grid-column: 1 / -1;
+  justify-self: start;
   align-items: center;
   gap: var(--Space2);
   padding: 0.25rem 0.75rem;
@@ -78,39 +229,139 @@
   font-weight: 500;
 
   &.IsActive {
-    color: var(--Live);
     background: var(--LiveSoft);
+    color: var(--Live);
+  }
+
+  @include Above($Tablet) {
+    grid-column: auto;
+    align-self: start;
   }
 }
 
 .Dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: currentColor;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
+    animation: Ping 2s var(--Ease) infinite;
+  }
 }
 
-.Dates {
+.Facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--Space2);
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--Accent) 18%, transparent);
+    border-radius: 999px;
+    background: var(--AccentSoft);
+    color: var(--InkBody);
+    font-size: 0.9rem;
+  }
+
+  svg {
+    color: var(--Accent);
+  }
+}
+
+.Block {
+  display: grid;
+  gap: var(--Space3);
+}
+
+.Label {
   color: var(--InkMuted);
-  margin-top: calc(var(--Space4) * -1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .Activities {
   padding-top: var(--Space6);
   border-top: 1px dashed var(--Rule);
+}
 
-  h4 {
-    margin-bottom: var(--Space2);
-    font-size: var(--Step0);
+.ActivityList {
+  display: grid;
+  gap: var(--Space3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--Space3);
   }
 
-  ul {
-    margin: 0;
-    padding-left: 1.2em;
+  svg {
+    flex: none;
+    margin-top: 0.2rem;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--AccentSoft);
+    color: var(--Accent);
   }
 }
 
 .Empty {
+  display: flex;
+  align-items: center;
+  gap: var(--Space3);
   color: var(--InkMuted);
   font-size: var(--StepMinus1);
+
+  svg {
+    flex: none;
+    color: var(--Accent);
+  }
+}
+
+@keyframes MarkIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-35deg) scale(0.5);
+  }
+}
+
+@keyframes Float {
+  50% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+
+@keyframes Sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes Ping {
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
 }

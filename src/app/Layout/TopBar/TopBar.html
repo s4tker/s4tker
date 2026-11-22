@@ -4,12 +4,12 @@
     <app-theme-toggle />
     <button
       type="button"
-      class="MenuButton"
+      class="Burger"
       aria-controls="MobileNav"
       [attr.aria-expanded]="IsOpen()"
       (click)="Open()"
     >
-      <svg lucideMenu [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
+      <span class="BurgerLines" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="VisuallyHidden">Open menu</span>
     </button>
   </div>
@@ -19,20 +19,59 @@
   #Drawer
   id="MobileNav"
   class="Drawer"
+  [class.IsClosing]="IsClosing()"
   aria-label="Sections"
+  (cancel)="OnCancel($event)"
   (close)="OnClosed()"
   (click)="OnDrawerClick($event)"
+  (animationend)="OnAnimationEnd($event)"
 >
   <div class="DrawerPanel">
+    <span class="DrawerGlow" aria-hidden="true"></span>
+
     <div class="DrawerHead">
       <app-prompt />
-      <button type="button" class="MenuButton" (click)="Close()">
+      <button type="button" class="CloseButton" (click)="Close()">
         <svg lucideX [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
         <span class="VisuallyHidden">Close menu</span>
       </button>
     </div>
-    <nav aria-label="Sections">
-      <app-nav-list [Items]="Items" (Navigate)="Close()" />
+
+    <a class="Profile" routerLink="/" (click)="Close()" aria-label="Back to home">
+      <img src="Images/Profile.webp" alt="" width="52" height="52" />
+      <span class="ProfileText">
+        <span class="ProfileName">{{ Site.User }}</span>
+        <span class="ProfileRole">{{ Site.Role }}</span>
+      </span>
+    </a>
+
+    <nav class="DrawerNav" aria-label="Sections">
+      <p class="NavLabel">Menu</p>
+      <app-nav-list [Items]="Items" [Numbered]="true" (Navigate)="Close()" />
     </nav>
+
+    <footer class="DrawerFoot">
+      @if (Current) {
+        <p class="Status">
+          <span class="Dot" aria-hidden="true"></span>
+          {{ Current.Role }} at {{ Current.Company }}
+        </p>
+      }
+      <ul class="Socials" aria-label="Social profiles">
+        @for (Link of Social; track Link.Network) {
+          <li>
+            <a
+              [href]="Link.Url"
+              [attr.target]="Link.Network === 'Email' ? null : '_blank'"
+              rel="noopener"
+              [attr.aria-label]="Link.Network"
+              [title]="Link.Network"
+            >
+              <app-brand-icon [Network]="Link.Network" [Size]="18" />
+            </a>
+          </li>
+        }
+      </ul>
+    </footer>
   </div>
 </dialog>

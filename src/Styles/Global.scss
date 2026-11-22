@@ -1,3 +1,8 @@
 @use 'Tokens';
 @use 'Base';
 @use 'Typography';
+
+// con el menu del celular abierto la pagina de atras no se mueve
+html:has(#MobileNav[open]) {
+  overflow: hidden;
+}

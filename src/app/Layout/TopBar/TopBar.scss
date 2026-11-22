@@ -16,67 +16,299 @@
 .TopActions {
   display: flex;
   align-items: center;
-  gap: var(--Space1);
+  gap: var(--Space2);
 }
 
-.MenuButton {
+// hamburguesa propia: tres lineas de distinto largo que se igualan al pasar
+.Burger {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-right: calc(var(--Space3) * -1);
-  border: 0;
-  background: transparent;
+  padding: 0;
+  border: 1px solid var(--Rule);
+  border-radius: var(--RadiusMid);
+  background: var(--Surface);
   color: var(--Ink);
+  box-shadow: var(--Shadow);
   cursor: pointer;
+  transition:
+    border-color var(--Duration) var(--Ease),
+    transform var(--Duration) var(--Ease);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--Accent) 45%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.BurgerLines {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  width: 1.2rem;
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      width 260ms var(--Ease),
+      background-color var(--Duration) var(--Ease);
+  }
+
+  span:nth-child(2) {
+    width: 70%;
+  }
+
+  span:nth-child(3) {
+    width: 40%;
+    background: var(--Accent);
+  }
+
+  .Burger:hover & span {
+    width: 100%;
+  }
 }
 
 .Drawer {
-  width: 100%;
-  max-width: 22rem;
+  // mismos colores que el rail de escritorio
+  --Ink: var(--RailInk);
+  --InkMuted: var(--RailMuted);
+  --Rule: var(--RailRule);
+  --NavInk: var(--RailBody);
+  --NavInkStrong: var(--RailInk);
+  --NavIcon: var(--RailMuted);
+  --NavHover: var(--RailHover);
+  --NavActiveBg: var(--RailActiveBg);
+  --NavAccent: var(--RailAccent);
+  --PromptHost: var(--RailMuted);
+  --PromptMark: var(--RailAccent);
+
+  width: min(100%, 22rem);
   height: 100dvh;
+  max-width: none;
   max-height: none;
   margin: 0 0 0 auto;
   padding: 0;
   border: 0;
-  border-left: 1px solid var(--Rule);
-  background: var(--Ground);
-  color: var(--Ink);
+  border-left: 1px solid var(--RailRule);
+  background: var(--RailBg);
+  color: var(--RailBody);
+  box-shadow: -24px 0 60px rgb(0 0 0 / 35%);
 
   &::backdrop {
-    background: rgb(15 23 42 / 45%);
+    background: rgb(11 17 32 / 55%);
+    backdrop-filter: blur(4px);
   }
 
   &[open] {
-    animation: SlideIn var(--Duration) var(--Ease);
+    animation: SlideIn 380ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &::backdrop {
+      animation: FadeIn 300ms var(--Ease);
+    }
+  }
+
+  &.IsClosing {
+    animation: SlideOut 240ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+
+    &::backdrop {
+      animation: FadeOut 240ms var(--Ease) forwards;
+    }
   }
 }
 
 .DrawerPanel {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--Space8);
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--Space6);
   height: 100%;
-  padding: 0 var(--Gutter) var(--Space8);
-  justify-items: start;
+  padding: 0 var(--Space4) var(--Space6);
+  overflow: hidden auto;
+}
 
-  nav {
-    width: 100%;
-  }
+// luz de color arriba a la derecha
+.DrawerGlow {
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  right: -6rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: var(--Gradient);
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .DrawerHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   height: var(--TopBarHeight);
-  border-bottom: 1px solid var(--Rule);
+  margin-inline: calc(var(--Space4) * -1);
+  padding-inline: var(--Space6) var(--Space4);
+  border-bottom: 1px solid var(--RailRule);
+}
+
+.CloseButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--RailRule);
+  border-radius: var(--RadiusMid);
+  background: var(--RailHover);
+  color: var(--RailInk);
+  cursor: pointer;
+  transition: transform 300ms var(--Ease);
+
+  &:hover {
+    transform: rotate(90deg);
+  }
+}
+
+.Profile {
+  display: flex;
+  align-items: center;
+  gap: var(--Space3);
+  padding: var(--Space3);
+  border: 1px solid var(--RailRule);
+  border-radius: var(--RadiusLarge);
+  background: var(--RailHover);
+  text-decoration: none;
+  animation: ItemIn 420ms var(--Ease) 40ms both;
+
+  img {
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 2px var(--RailBg),
+      0 0 0 4px color-mix(in srgb, var(--RailAccent) 60%, transparent);
+  }
+}
+
+.ProfileText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.ProfileName {
+  color: var(--RailInk);
+  font-weight: 600;
+}
+
+.ProfileRole {
+  color: var(--RailMuted);
+  font-size: 0.8rem;
+}
+
+.NavLabel {
+  margin: 0 0 var(--Space2);
+  padding-inline: var(--Space4);
+  color: var(--RailMuted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.DrawerFoot {
+  display: grid;
+  gap: var(--Space4);
+  padding-top: var(--Space4);
+  border-top: 1px solid var(--RailRule);
+  animation: ItemIn 420ms var(--Ease) 380ms both;
+}
+
+.Status {
+  display: flex;
+  align-items: center;
+  gap: var(--Space2);
+  padding-inline: var(--Space2);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.Dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--Live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--Live) 25%, transparent);
+}
+
+.Socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--RailRule);
+    border-radius: var(--RadiusMid);
+    color: var(--RailBody);
+    transition:
+      color var(--Duration) var(--Ease),
+      background-color var(--Duration) var(--Ease),
+      transform var(--Duration) var(--Ease);
+
+    &:hover {
+      background: var(--RailActiveBg);
+      color: var(--RailInk);
+      transform: translateY(-2px);
+    }
+  }
 }
 
 @keyframes SlideIn {
   from {
-    transform: translateX(1.5rem);
+    transform: translateX(100%);
+  }
+}
+
+@keyframes SlideOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes FadeIn {
+  from {
     opacity: 0;
+  }
+}
+
+@keyframes FadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
   }
 }

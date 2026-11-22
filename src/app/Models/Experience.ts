@@ -6,6 +6,8 @@ export interface ExperienceEntry {
   readonly CompanyFull: string;
   // pagina de la empresa, si existe el nombre sale como link
   readonly CompanyUrl?: string;
+  // simbolo de la empresa, va en una ficha oscura porque suele ser claro
+  readonly Logo?: string;
   readonly Role: string;
   readonly Location?: string;
   // iso con zona horaria, ej. 2026-08-17T00:00:00-05:00

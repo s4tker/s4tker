@@ -56,3 +56,66 @@
   color: var(--NavIcon, var(--InkMuted));
   transition: color var(--Duration) var(--Ease);
 }
+
+.NavText {
+  flex: 1;
+}
+
+// drawer del celular: filas mas altas, numero y flecha que se asoma al pasar
+.IsNumbered {
+  gap: var(--Space1);
+
+  li {
+    animation: ItemIn 420ms var(--Ease) both;
+    animation-delay: calc(80ms + var(--I) * 55ms);
+  }
+
+  .NavLink {
+    min-height: 3.5rem;
+    padding: 0 var(--Space4);
+    border: 1px solid transparent;
+    border-radius: var(--RadiusLarge);
+    font-size: 1.05rem;
+
+    &.IsActive {
+      border-color: color-mix(in srgb, var(--NavAccent, var(--Accent)) 30%, transparent);
+
+      &::before {
+        height: 1.75rem;
+      }
+
+      .NavIndex {
+        color: var(--NavAccent, var(--Accent));
+      }
+    }
+
+    &:hover .NavGo,
+    &.IsActive .NavGo {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.NavIndex {
+  color: var(--NavIcon, var(--InkMuted));
+  font-family: var(--FontMono);
+  font-size: 0.75rem;
+}
+
+.NavGo {
+  flex: none;
+  opacity: 0;
+  color: var(--NavAccent, var(--Accent));
+  transform: translateX(-6px);
+  transition:
+    opacity var(--Duration) var(--Ease),
+    transform var(--Duration) var(--Ease);
+}
+
+@keyframes ItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+}

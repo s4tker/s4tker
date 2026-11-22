@@ -1,55 +1,98 @@
-<app-section-frame SectionId="experience" Title="Experience">
+<app-section-frame
+  SectionId="experience"
+  Title="Experience"
+  Lede="Where I'm building, learning and shipping real software."
+>
   <ol class="Timeline">
     @for (Entry of Entries; track Entry.Start) {
-      <li class="Entry">
-        <div class="EntryHead">
-          <div>
-            <h3 class="Role">{{ Entry.Role }}</h3>
-            <p class="Company">
-              @if (Entry.CompanyUrl) {
-                <a class="CompanyLink" [href]="Entry.CompanyUrl" target="_blank" rel="noopener">
-                  {{ Entry.CompanyFull }}
-                  <svg lucideArrowUpRight [size]="14" [strokeWidth]="2" aria-hidden="true"></svg>
-                </a>
+      <li class="Entry" [class.IsActive]="Entry.Status === 'active'">
+        <span class="Node" aria-hidden="true"></span>
+
+        <article class="Card">
+          <header class="Head">
+            <!-- ficha oscura como el rail, asi el logo claro se ve en los dos temas -->
+            <span class="LogoTile">
+              @if (Entry.Logo) {
+                <span class="Mark" [style.--Mark]="'url(' + Entry.Logo + ')'">
+                  <img
+                    [src]="Entry.Logo"
+                    [alt]="Entry.Company + ' logo'"
+                    width="111"
+                    height="160"
+                  />
+                </span>
               } @else {
-                {{ Entry.CompanyFull }}
+                <span class="Initial">{{ Entry.Company.charAt(0) }}</span>
               }
-            </p>
+            </span>
+
+            <div class="Heading">
+              <h3 class="Role">{{ Entry.Role }}</h3>
+              <p class="Company">
+                @if (Entry.CompanyUrl) {
+                  <a class="CompanyLink" [href]="Entry.CompanyUrl" target="_blank" rel="noopener">
+                    {{ Entry.CompanyFull }}
+                    <svg lucideArrowUpRight [size]="14" [strokeWidth]="2" aria-hidden="true"></svg>
+                  </a>
+                } @else {
+                  {{ Entry.CompanyFull }}
+                }
+              </p>
+            </div>
+
+            @if (Entry.Status === 'active') {
+              <span class="Status IsActive"
+                ><span class="Dot" aria-hidden="true"></span>Active</span
+              >
+            } @else {
+              <span class="Status">Finished</span>
+            }
+          </header>
+
+          <ul class="Facts">
+            <li>
+              <svg lucideCalendarDays [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+              <time [attr.datetime]="Entry.Start">{{ FormatDate(Entry.Start) }}</time>
+              <span aria-hidden="true">–</span>
+              <span class="VisuallyHidden">to</span>
+              @if (Entry.Status === 'active' || !Entry.End) {
+                Present
+              } @else {
+                <time [attr.datetime]="Entry.End">{{ FormatDate(Entry.End) }}</time>
+              }
+            </li>
+            @if (Entry.Location) {
+              <li>
+                <svg lucideMapPin [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
+                {{ Entry.Location }}
+              </li>
+            }
+          </ul>
+
+          <div class="Block">
+            <p class="Label">Time on the team</p>
+            <app-duration-counter [Entry]="Entry" />
           </div>
-          @if (Entry.Status === 'active') {
-            <span class="Status IsActive"><span class="Dot" aria-hidden="true"></span>Active</span>
-          } @else {
-            <span class="Status">Finished</span>
-          }
-        </div>
 
-        <p class="Dates">
-          <time [attr.datetime]="Entry.Start">{{ FormatDate(Entry.Start) }}</time>
-          <span aria-hidden="true">&nbsp;–&nbsp;</span>
-          <span class="VisuallyHidden">to</span>
-          @if (Entry.Status === 'active' || !Entry.End) {
-            Present
-          } @else {
-            <time [attr.datetime]="Entry.End">{{ FormatDate(Entry.End) }}</time>
-          }
-        </p>
-
-        <app-duration-counter [Entry]="Entry" />
-
-        <div class="Activities">
-          <h4>Activities</h4>
-          @if (Entry.Activities.length) {
-            <ul>
-              @for (Activity of Entry.Activities; track Activity) {
-                <li>{{ Activity }}</li>
-              }
-            </ul>
-          } @else {
-            <p class="Empty">
-              Activities and projects from this internship will be listed here as they happen.
-            </p>
-          }
-        </div>
+          <div class="Block Activities">
+            <p class="Label">Activities</p>
+            @if (Entry.Activities.length) {
+              <ul class="ActivityList">
+                @for (Activity of Entry.Activities; track Activity) {
+                  <li>
+                    <svg lucideCheck [size]="16" [strokeWidth]="2.25" aria-hidden="true"></svg>
+                    {{ Activity }}
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="Empty">
+                <svg lucideSparkles [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
+                Activities and projects from this internship will be listed here as they happen.
+              </p>
+            }
+          </div>
+        </article>
       </li>
     }
   </ol>

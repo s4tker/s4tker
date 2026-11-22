@@ -6,6 +6,7 @@ export const Experience: readonly ExperienceEntry[] = [
     Company: 'EYTLYR',
     CompanyFull: 'EYTLYR — Technology Consulting & Solutions S.A.C.',
     CompanyUrl: 'https://www.linkedin.com/company/eytlyr/',
+    Logo: 'Images/Companies/EytlyrMark.webp',
     Role: 'Software Development Intern',
     Start: '2026-08-17T00:00:00-05:00',
     Status: 'active',

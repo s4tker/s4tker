@@ -1,12 +1,26 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LucideArrowUpRight } from '@lucide/angular';
+import {
+  LucideArrowUpRight,
+  LucideCalendarDays,
+  LucideCheck,
+  LucideMapPin,
+  LucideSparkles,
+} from '@lucide/angular';
 import { Experience } from '../../Config';
 import { SectionFrame } from '../../Shared/SectionFrame/SectionFrame';
 import { DurationCounter } from './DurationCounter/DurationCounter';
 
 @Component({
   selector: 'app-experience-section',
-  imports: [SectionFrame, DurationCounter, LucideArrowUpRight],
+  imports: [
+    SectionFrame,
+    DurationCounter,
+    LucideArrowUpRight,
+    LucideCalendarDays,
+    LucideCheck,
+    LucideMapPin,
+    LucideSparkles,
+  ],
   templateUrl: './Experience.html',
   styleUrl: './Experience.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
