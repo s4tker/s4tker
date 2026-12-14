@@ -1,12 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import {
-  LucideArrowUpRight,
-  LucideCalendarDays,
-  LucideCheck,
-  LucideMapPin,
-  LucideSparkles,
-} from '@lucide/angular';
-import { Experience, Ui } from '../../Config';
+import { LucideArrowUpRight, LucideCalendarDays, LucideMapPin } from '@lucide/angular';
+import { Experience, Participations, Ui } from '../../Config';
 import { LanguageService } from '../../Services';
 import { BrandIcon } from '../../Shared/BrandIcon/BrandIcon';
 import { SectionFrame } from '../../Shared/SectionFrame/SectionFrame';
@@ -25,9 +19,7 @@ import { Live } from '../../Shared/Live/Live';
     Translate,
     LucideArrowUpRight,
     LucideCalendarDays,
-    LucideCheck,
     LucideMapPin,
-    LucideSparkles,
   ],
   templateUrl: './Experience.html',
   styleUrl: './Experience.scss',
@@ -35,15 +27,17 @@ import { Live } from '../../Shared/Live/Live';
 })
 export class ExperienceSection {
   protected readonly Entries = Experience;
+  protected readonly Participations = Participations;
   protected readonly Ui = Ui;
   private readonly Language = inject(LanguageService);
 
-  // fecha larga en el idioma actual, ej. August 17, 2026 / 17 de agosto de 2026
+  // mes y año en el idioma actual, ej. August 2026 / Agosto de 2026
   protected FormatDate(Value: string): string {
-    return new Intl.DateTimeFormat(this.Language.Locale(), {
-      day: 'numeric',
+    const Text = new Intl.DateTimeFormat(this.Language.Locale(), {
       month: 'long',
       year: 'numeric',
+      timeZone: 'America/Lima',
     }).format(new Date(Value));
+    return Text.charAt(0).toUpperCase() + Text.slice(1);
   }
 }

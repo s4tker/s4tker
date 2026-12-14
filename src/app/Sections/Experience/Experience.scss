@@ -358,45 +358,48 @@
   text-transform: uppercase;
 }
 
-.Activities {
-  padding-top: var(--Space6);
-  border-top: 1px dashed var(--Rule);
-}
-
-.ActivityList {
+.Summary {
   display: grid;
   gap: var(--Space3);
+}
+
+.Participations {
+  display: grid;
+  gap: var(--Space6);
+  margin-top: var(--Space16);
+}
+
+.PartTitle {
+  font-size: var(--Step2);
+}
+
+.PartList {
+  display: grid;
+  gap: var(--Space8);
   margin: 0;
   padding: 0;
   list-style: none;
 
-  li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--Space3);
-  }
-
-  svg {
-    flex: none;
-    margin-top: 0.2rem;
-    padding: 2px;
-    border-radius: 50%;
-    background: var(--AccentSoft);
-    color: var(--Accent);
+  @include Above($Tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.Empty {
-  display: flex;
-  align-items: center;
-  gap: var(--Space3);
+.Part {
+  display: grid;
+  align-content: start;
+  gap: var(--Space2);
+  padding-top: var(--Space4);
+  border-top: 1px solid var(--Rule);
+}
+
+.PartName {
+  font-size: var(--Step1);
+}
+
+.PartRole {
   color: var(--InkMuted);
   font-size: var(--StepMinus1);
-
-  svg {
-    flex: none;
-    color: var(--Accent);
-  }
 }
 
 @keyframes Ping {

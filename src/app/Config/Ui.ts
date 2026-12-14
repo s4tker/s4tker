@@ -41,8 +41,8 @@ export const Ui = {
   // experiencia
   ExperienceTitle: { En: 'Experience', Es: 'Experiencia' },
   ExperienceLede: {
-    En: "Where I'm building, learning and shipping real software.",
-    Es: 'Donde construyo, aprendo y entrego software real.',
+    En: "Where I work and the activities I've taken part in.",
+    Es: 'Dónde trabajo y en qué actividades he participado.',
   },
   Logo: { En: 'logo', Es: 'logo' },
   Active: { En: 'Active', Es: 'Activo' },
@@ -50,12 +50,8 @@ export const Ui = {
   To: { En: 'to', Es: 'a' },
   Present: { En: 'Present', Es: 'Actualidad' },
   CompanyProfiles: { En: 'Company profiles', Es: 'Redes de la empresa' },
-  TimeOnTeam: { En: 'Time on the team', Es: 'Tiempo en el equipo' },
-  Activities: { En: 'Activities', Es: 'Actividades' },
-  ActivitiesEmpty: {
-    En: 'Activities and projects from this internship will be listed here as they happen.',
-    Es: 'Las actividades y proyectos de estas prácticas se irán listando aquí.',
-  },
+  TimeOnTeam: { En: 'Time at the company', Es: 'Tiempo en la empresa' },
+  Participations: { En: 'Participation', Es: 'Participaciones' },
   TimeAtPosition: { En: 'Time at this position', Es: 'Tiempo en este puesto' },
   Years: { En: 'years', Es: 'años' },
   Months: { En: 'months', Es: 'meses' },

@@ -70,6 +70,12 @@
             }
           </ul>
 
+          <div class="Summary">
+            @for (Paragraph of Entry.Summary; track $index) {
+              <p>{{ Paragraph | T }}</p>
+            }
+          </div>
+
           @if (Entry.CompanyLinks?.length) {
             <div class="Block">
               <p class="Label">{{ Ui.CompanyProfiles | T }}</p>
@@ -109,27 +115,21 @@
             <p class="Label">{{ Ui.TimeOnTeam | T }}</p>
             <app-duration-counter [Entry]="Entry" />
           </div>
-
-          <div class="Block Activities">
-            <p class="Label">{{ Ui.Activities | T }}</p>
-            @if (Entry.Activities.length) {
-              <ul class="ActivityList">
-                @for (Activity of Entry.Activities; track $index) {
-                  <li>
-                    <svg lucideCheck [size]="16" [strokeWidth]="2.25" aria-hidden="true"></svg>
-                    {{ Activity | T }}
-                  </li>
-                }
-              </ul>
-            } @else {
-              <p class="Empty">
-                <svg lucideSparkles [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
-                {{ Ui.ActivitiesEmpty | T }}
-              </p>
-            }
-          </div>
         </article>
       </li>
     }
   </ol>
+
+  <section class="Participations" aria-labelledby="participations-title">
+    <h3 id="participations-title" class="PartTitle">{{ Ui.Participations | T }}</h3>
+    <ul class="PartList">
+      @for (Item of Participations; track Item.Name) {
+        <li appLive class="Part">
+          <h4 class="PartName">{{ Item.Name }}</h4>
+          <p class="PartRole">{{ Item.Role | T }}</p>
+          <p>{{ Item.Text | T }}</p>
+        </li>
+      }
+    </ul>
+  </section>
 </app-section-frame>

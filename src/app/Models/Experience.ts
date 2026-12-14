@@ -27,6 +27,13 @@ export interface ExperienceEntry {
   readonly Status: ExperienceStatus;
   // solo se usa con status stop
   readonly End?: string;
-  // actividades reales, se van agregando con el tiempo
-  readonly Activities: readonly Localized[];
+  // que he hecho ahi, cada item es un parrafo
+  readonly Summary: readonly Localized[];
+}
+
+// retos y eventos en los que participe
+export interface Participation {
+  readonly Name: string;
+  readonly Role: Localized;
+  readonly Text: Localized;
 }
