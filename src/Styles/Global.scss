@@ -6,3 +6,287 @@
 html:has(#MobileNav[open]) {
   overflow: hidden;
 }
+
+// entrada escalonada de las tarjetas al aparecer en pantalla (directiva Live)
+[appLive]:not(.IsShown) {
+  opacity: 0;
+}
+
+// al llegar a una vista nueva las tarjetas esperan a que entre el titulo (--EnterDelay)
+// y cada vista tiene su estilo de entrada (data-enter, sale de la directiva Live)
+[appLive].IsShown {
+  --LiveDelay: calc(var(--RevealDelay, 0ms) + var(--EnterDelay, 0ms));
+  animation: LiveRise 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--LiveDelay) backwards;
+}
+
+html.IsEntering {
+  --EnterDelay: 600ms;
+}
+
+// experiencia: la tarjeta se despliega de arriba hacia abajo
+[appLive][data-enter='Unfold'].IsShown {
+  transform-origin: top center;
+  animation: LiveUnfold 1300ms cubic-bezier(0.22, 1, 0.36, 1) var(--LiveDelay) backwards;
+}
+
+// proyectos: las tarjetas giran como paginas
+[appLive][data-enter='Flip'].IsShown {
+  transform-origin: left center;
+  animation: LiveFlip 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--LiveDelay) backwards;
+}
+
+// skills: los bloques se abren desde el centro
+[appLive][data-enter='Zoom'].IsShown {
+  animation: LiveZoom 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--LiveDelay) backwards;
+}
+
+// redes: suben con un pequeño balanceo
+[appLive][data-enter='Swing'].IsShown {
+  transform-origin: bottom left;
+  animation: LiveSwing 1200ms cubic-bezier(0.34, 1.35, 0.64, 1) var(--LiveDelay) backwards;
+}
+
+@keyframes LiveRise {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(32px) scale(0.97);
+  }
+}
+
+@keyframes LiveUnfold {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 18px);
+    transform: perspective(1200px) rotateX(-12deg) translateY(24px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+
+@keyframes LiveFlip {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: perspective(1000px) rotateY(-40deg) translateX(-20px);
+  }
+}
+
+@keyframes LiveZoom {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    clip-path: inset(14% 14% 14% 14% round 28px);
+    transform: scale(0.9);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 22px);
+  }
+}
+
+@keyframes LiveSwing {
+  from {
+    opacity: 0;
+    transform: translateY(56px) rotate(-4deg);
+  }
+
+  35% {
+    opacity: 1;
+  }
+}
+
+// lo que no es tarjeta tambien entra en cascada al cambiar de vista
+html.IsEntering {
+  .Intro > *,
+  .Portrait,
+  .About,
+  .Latest,
+  app-footer {
+    animation: PieceIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .Intro > :nth-child(1) {
+    animation-delay: 300ms;
+  }
+  .Intro > :nth-child(2) {
+    animation-delay: 380ms;
+  }
+  .Intro > :nth-child(3) {
+    animation-delay: 460ms;
+  }
+  .Intro > :nth-child(4) {
+    animation-delay: 540ms;
+  }
+  .Intro > :nth-child(5) {
+    animation-delay: 620ms;
+  }
+  .Intro > :nth-child(6) {
+    animation-delay: 700ms;
+  }
+
+  .Portrait {
+    animation-name: PortraitIn;
+    animation-duration: 1400ms;
+    animation-delay: 400ms;
+  }
+
+  .About,
+  .Latest {
+    animation-delay: 800ms;
+  }
+
+  app-footer {
+    animation-delay: 1100ms;
+  }
+}
+
+// entra desde el lado hacia donde se navega (o desde abajo si no hay lado)
+@keyframes PieceIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate(var(--SlideFrom, 0), var(--SlideRise, 20px));
+  }
+}
+
+@keyframes PortraitIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(1.08) rotate(3deg);
+  }
+
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+// color de cada red en un solo lugar; las marcas negras usan el color del texto
+[data-brand] {
+  --BrandTone: color-mix(in srgb, var(--Brand, var(--Accent)) 82%, var(--Ink));
+}
+[data-brand='GitHub'],
+[data-brand='X'],
+[data-brand='TikTok'] {
+  --Brand: var(--Ink);
+}
+[data-brand='LinkedIn'] {
+  --Brand: #0a66c2;
+}
+[data-brand='Telegram'] {
+  --Brand: #229ed9;
+}
+[data-brand='Instagram'] {
+  --Brand: #e1306c;
+}
+[data-brand='Reddit'] {
+  --Brand: #ff4500;
+}
+[data-brand='Email'] {
+  --Brand: #ea4335;
+}
+
+// cambio de vista: la pagina vieja se va desenfocandose; la nueva aparece y
+// sus piezas entran en cascada, cada una con su estilo
+::view-transition-old(root) {
+  animation: PageOut 600ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+::view-transition-new(root) {
+  animation: PageIn 500ms ease-out 250ms both;
+}
+
+// la barra y la red de fondo no se mueven al cambiar de vista
+::view-transition-old(Bar),
+::view-transition-new(Bar),
+::view-transition-old(Network),
+::view-transition-new(Network),
+::view-transition-old(Arrows),
+::view-transition-new(Arrows) {
+  animation: none;
+}
+
+// la barra vieja se oculta, asi se ve la nueva en vivo con su linea moviendose
+html:not(.IsThemeSwitch)::view-transition-old(Bar) {
+  display: none;
+}
+
+// con las flechas (o el menu) la vista vieja se va hacia un lado y lo nuevo llega del otro
+html.IsForward::view-transition-old(root),
+html.IsBackward::view-transition-old(root) {
+  animation: SlideOut 650ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+html.IsForward {
+  --SlideFrom: 48px;
+  --SlideTo: -80px;
+  --SlideRise: 0px;
+}
+
+html.IsBackward {
+  --SlideFrom: -48px;
+  --SlideTo: 80px;
+  --SlideRise: 0px;
+}
+
+@keyframes SlideOut {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateX(var(--SlideTo)) scale(0.95);
+  }
+}
+
+@keyframes PageOut {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.95);
+  }
+}
+
+@keyframes PageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+// cambio de tema: el nuevo se revela en un circulo que crece desde el boton
+html.IsThemeSwitch::view-transition-old(root),
+html.IsThemeSwitch::view-transition-old(Bar),
+html.IsThemeSwitch::view-transition-old(Network),
+html.IsThemeSwitch::view-transition-old(Arrows) {
+  animation: none;
+}
+
+html.IsThemeSwitch::view-transition-new(root),
+html.IsThemeSwitch::view-transition-new(Bar),
+html.IsThemeSwitch::view-transition-new(Network),
+html.IsThemeSwitch::view-transition-new(Arrows) {
+  animation: ThemeReveal 650ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes ThemeReveal {
+  from {
+    clip-path: circle(0 at var(--RevealX) var(--RevealY));
+  }
+  to {
+    clip-path: circle(var(--RevealR) at var(--RevealX) var(--RevealY));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -32,3 +32,9 @@ $Wide: 80rem;
   white-space: nowrap;
   border: 0;
 }
+
+// tarjeta de vidrio: deja ver un poco la red de fondo
+// sin blur: deja marcas en los bordes; el vidrio solo deja pasar un poco la red
+@mixin LiveSurface {
+  background: var(--Glass);
+}

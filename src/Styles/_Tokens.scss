@@ -15,8 +15,13 @@
   --AccentInk: #ffffff;
   --Gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
   --Focus: #6366f1;
-  --Live: #15803d;
-  --LiveSoft: #f0fdf4;
+  // estado activo / en vivo: violeta del degradado en vez de verde
+  --Live: #7c3aed;
+  --LiveSoft: #f5f3ff;
+  // tarjetas de vidrio: dejan ver la red de fondo
+  --Glass: rgb(255 255 255 / 86%);
+  // fondo que oscurece la pagina detras de paneles y menu
+  --Backdrop: rgb(15 23 42 / 40%);
 
   // marcas negras como github o x
   --BrandMono: #181717;
@@ -66,8 +71,11 @@
   --AccentInk: #ffffff;
   --Gradient: linear-gradient(135deg, #667eea, #764ba2);
   --Focus: #8b9cf4;
-  --Live: #4ade80;
-  --LiveSoft: rgb(34 197 94 / 10%);
+  --Live: #b39dfa;
+  --LiveSoft: rgb(139 92 246 / 14%);
+  --Glass: rgb(36 37 37 / 84%);
+  // negro neutro, sin el tinte azul
+  --Backdrop: rgb(0 0 0 / 60%);
 
   --BrandMono: #f4f4f5;
   --BrandMonoInk: #0f0f10;
@@ -130,7 +138,6 @@
   --Space24: 6rem;
 
   // layout
-  --RailWidth: 16.25rem;
   --PageMax: 74rem;
   --Gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
   --TopBarHeight: 3.75rem;
