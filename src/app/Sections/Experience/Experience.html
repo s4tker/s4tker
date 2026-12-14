@@ -1,14 +1,14 @@
 <app-section-frame
   SectionId="experience"
-  Title="Experience"
-  Lede="Where I'm building, learning and shipping real software."
+  [Title]="Ui.ExperienceTitle | T"
+  [Lede]="Ui.ExperienceLede | T"
 >
   <ol class="Timeline">
     @for (Entry of Entries; track Entry.Start) {
       <li class="Entry" [class.IsActive]="Entry.Status === 'active'">
         <span class="Node" aria-hidden="true"></span>
 
-        <article class="Card">
+        <article appLive="Unfold" class="Card">
           <header class="Head">
             <!-- placa oscura como el rail, asi el logo claro se ve en los dos temas -->
             @if (Entry.Logo; as Logo) {
@@ -17,7 +17,7 @@
                   <img class="Base" [src]="Logo.Base" alt="" width="143" height="200" />
                   <img class="Piece" [src]="Logo.Accent" alt="" width="143" height="200" />
                 </span>
-                <span class="Word" [style.--Word]="'url(' + Logo.Word + ')'">
+                <span class="Word">
                   <img [src]="Logo.Word" alt="" width="482" height="80" />
                 </span>
               </div>
@@ -28,7 +28,7 @@
             }
 
             <div class="Heading">
-              <h3 class="Role">{{ Entry.Role }}</h3>
+              <h3 class="Role">{{ Entry.Role | T }}</h3>
               <p class="Company">
                 @if (Entry.CompanyUrl) {
                   <a class="CompanyLink" [href]="Entry.CompanyUrl" target="_blank" rel="noopener">
@@ -43,10 +43,10 @@
 
             @if (Entry.Status === 'active') {
               <span class="Status IsActive"
-                ><span class="Dot" aria-hidden="true"></span>Active</span
+                ><span class="Dot" aria-hidden="true"></span>{{ Ui.Active | T }}</span
               >
             } @else {
-              <span class="Status">Finished</span>
+              <span class="Status">{{ Ui.Finished | T }}</span>
             }
           </header>
 
@@ -55,9 +55,9 @@
               <svg lucideCalendarDays [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
               <time [attr.datetime]="Entry.Start">{{ FormatDate(Entry.Start) }}</time>
               <span aria-hidden="true">–</span>
-              <span class="VisuallyHidden">to</span>
+              <span class="VisuallyHidden">{{ Ui.To | T }}</span>
               @if (Entry.Status === 'active' || !Entry.End) {
-                Present
+                {{ Ui.Present | T }}
               } @else {
                 <time [attr.datetime]="Entry.End">{{ FormatDate(Entry.End) }}</time>
               }
@@ -65,31 +65,66 @@
             @if (Entry.Location) {
               <li>
                 <svg lucideMapPin [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
-                {{ Entry.Location }}
+                {{ Entry.Location | T }}
               </li>
             }
           </ul>
 
+          @if (Entry.CompanyLinks?.length) {
+            <div class="Block">
+              <p class="Label">{{ Ui.CompanyProfiles | T }}</p>
+              <ul class="CompanyLinks">
+                @for (Link of Entry.CompanyLinks; track Link.Network) {
+                  <li>
+                    <a
+                      class="CompanyChip"
+                      [attr.data-brand]="Link.Network"
+                      [href]="Link.Url"
+                      target="_blank"
+                      rel="noopener"
+                      [attr.aria-label]="Entry.Company + ' ' + Link.Network"
+                    >
+                      <span class="ChipIcon"
+                        ><app-brand-icon [Network]="Link.Network" [Size]="16"
+                      /></span>
+                      <span class="ChipText">
+                        <span class="ChipNetwork">{{ Link.Network }}</span>
+                        <span class="ChipHandle">{{ Link.Handle }}</span>
+                      </span>
+                      <svg
+                        class="ChipGo"
+                        lucideArrowUpRight
+                        [size]="16"
+                        [strokeWidth]="2"
+                        aria-hidden="true"
+                      ></svg>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
           <div class="Block">
-            <p class="Label">Time on the team</p>
+            <p class="Label">{{ Ui.TimeOnTeam | T }}</p>
             <app-duration-counter [Entry]="Entry" />
           </div>
 
           <div class="Block Activities">
-            <p class="Label">Activities</p>
+            <p class="Label">{{ Ui.Activities | T }}</p>
             @if (Entry.Activities.length) {
               <ul class="ActivityList">
-                @for (Activity of Entry.Activities; track Activity) {
+                @for (Activity of Entry.Activities; track $index) {
                   <li>
                     <svg lucideCheck [size]="16" [strokeWidth]="2.25" aria-hidden="true"></svg>
-                    {{ Activity }}
+                    {{ Activity | T }}
                   </li>
                 }
               </ul>
             } @else {
               <p class="Empty">
                 <svg lucideSparkles [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
-                Activities and projects from this internship will be listed here as they happen.
+                {{ Ui.ActivitiesEmpty | T }}
               </p>
             }
           </div>

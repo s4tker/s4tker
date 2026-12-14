@@ -1,4 +1,4 @@
-<figure class="Terminal" aria-label="Terminal session introducing s4tker">
+<figure class="Terminal" [attr.aria-label]="Ui.TerminalLabel | T">
   <div class="Bar" aria-hidden="true">
     <span class="Dots"><i class="Red"></i><i class="Amber"></i><i class="Green"></i></span>
     <span class="BarTitle"
@@ -9,5 +9,5 @@
   </div>
   <pre
     class="Screen"
-  ><code>@for (Line of Lines; track $index) {<span class="Line" [style.--Index]="$index">@if (Line.Command) {<span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cmd">{{ Line.Command }}</span>} @else {<span class="Out">{{ Line.Output }}</span>}</span>}<span class="Line" [style.--Index]="Lines.length"><span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cursor" aria-hidden="true"></span></span></code></pre>
+  ><code>@for (Line of Lines(); track $index) {<span class="Line" [style.--Index]="$index">@if (Line.Command) {<span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cmd">{{ Line.Command }}</span>} @else {<span class="Out">{{ Line.Output }}</span>}</span>}<span class="Line" [style.--Index]="Lines().length"><span class="U">{{ Site.User }}</span><span class="H">&#64;{{ Site.Host }}</span><span class="P">:~</span><span class="D">$</span> <span class="Cursor" aria-hidden="true"></span></span></code></pre>
 </figure>

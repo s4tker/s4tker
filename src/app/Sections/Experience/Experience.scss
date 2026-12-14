@@ -66,7 +66,7 @@
   overflow: hidden;
   border: 1px solid var(--Rule);
   border-radius: var(--RadiusLarge);
-  background: var(--Surface);
+  @include LiveSurface;
   box-shadow: var(--Shadow);
   transition:
     border-color var(--Duration) var(--Ease),
@@ -128,7 +128,6 @@
     filter: blur(26px);
     opacity: 0.5;
     transform: translate(-50%, -50%);
-    animation: Breathe 5s ease-in-out infinite;
   }
 
   @include Above($Tablet) {
@@ -138,7 +137,7 @@
   }
 }
 
-// el simbolo se arma: primero las piezas claras, despues encaja la azul
+// simbolo en dos capas (pieza azul encima de las claras)
 .Mark {
   position: relative;
   flex: none;
@@ -150,7 +149,6 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   @include Above($Tablet) {
@@ -158,49 +156,15 @@
   }
 }
 
-.Base {
-  animation: BaseIn 750ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms backwards;
-}
-
-.Piece {
-  animation:
-    PieceIn 750ms cubic-bezier(0.34, 1.56, 0.64, 1) 450ms backwards,
-    Glow 3.5s ease-in-out 1.4s infinite;
-}
-
-// al pasar el cursor las piezas se separan un poco
-.Plate:hover {
-  .Base {
-    transform: translate(-2px, 3px);
-  }
-
-  .Piece {
-    transform: translate(3px, -4px);
-  }
-}
-
-// el nombre se revela de izquierda a derecha y cada tanto le pasa un brillo
 .Word {
   position: relative;
   display: block;
   height: 1.35rem;
   aspect-ratio: 482 / 80;
-  animation: WordIn 700ms var(--Ease) 850ms backwards;
 
   img {
     width: 100%;
     height: 100%;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 40%, #1bb4e3 50%, transparent 60%);
-    background-size: 300% 100%;
-    mask: var(--Word) center / 100% 100% no-repeat;
-    animation: Sheen 6s ease-in-out 2s infinite;
-    pointer-events: none;
   }
 
   @include Above($Tablet) {
@@ -319,6 +283,68 @@
   }
 }
 
+// redes de la empresa: solo el icono lleva el color de cada red
+.CompanyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space2) var(--Space8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.CompanyChip {
+  display: flex;
+  align-items: center;
+  gap: var(--Space2);
+  padding: var(--Space1) 0;
+  color: var(--Ink);
+  text-decoration: none;
+
+  &:hover {
+    .ChipNetwork {
+      text-decoration-color: var(--Accent);
+    }
+
+    .ChipGo {
+      color: var(--Accent);
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.ChipIcon {
+  display: inline-flex;
+  color: var(--BrandTone);
+}
+
+.ChipText {
+  display: flex;
+  align-items: baseline;
+  gap: var(--Space2);
+}
+
+.ChipNetwork {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--Duration) var(--Ease);
+}
+
+.ChipHandle {
+  color: var(--InkMuted);
+  font-family: var(--FontMono);
+  font-size: 0.78rem;
+}
+
+.ChipGo {
+  color: var(--InkMuted);
+  transition:
+    color var(--Duration) var(--Ease),
+    transform var(--Duration) var(--Ease);
+}
+
 .Block {
   display: grid;
   gap: var(--Space3);
@@ -370,54 +396,6 @@
   svg {
     flex: none;
     color: var(--Accent);
-  }
-}
-
-@keyframes BaseIn {
-  from {
-    opacity: 0;
-    transform: translate(-10px, 16px);
-  }
-}
-
-@keyframes PieceIn {
-  from {
-    opacity: 0;
-    transform: translate(14px, -22px) rotate(10deg);
-  }
-}
-
-@keyframes WordIn {
-  from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-    filter: blur(4px);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes Glow {
-  50% {
-    filter: drop-shadow(0 0 8px rgb(27 180 227 / 70%));
-  }
-}
-
-@keyframes Breathe {
-  50% {
-    opacity: 0.75;
-    transform: translate(-50%, -50%) scale(1.2);
-  }
-}
-
-@keyframes Sheen {
-  0% {
-    background-position: 100% 0;
-  }
-  45%,
-  100% {
-    background-position: 0 0;
   }
 }
 

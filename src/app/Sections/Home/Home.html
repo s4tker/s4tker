@@ -4,40 +4,34 @@
       @if (Current) {
         <a class="Now" routerLink="/experience">
           <span class="Dot" aria-hidden="true"></span>
-          {{ Current.Role }} at {{ Current.Company }}
+          {{ Current.Role | T }} {{ Ui.At | T }} {{ Current.Company }}
         </a>
       }
 
       <h1 id="home-title" class="Name">{{ Site.User }}</h1>
-      <p class="Role">{{ RoleText }}</p>
-      <p class="Lede">{{ Site.Description }}</p>
+      <p class="Role">{{ RoleText() }}</p>
+      <p class="Lede">{{ Site.Description | T }}</p>
 
       <div class="Actions">
         @if (GitHub) {
           <a class="Button IsPrimary" [href]="GitHub.Url" target="_blank" rel="noopener">
             <app-brand-icon Network="GitHub" [Size]="16" />
-            View GitHub
+            {{ Ui.ViewGitHub | T }}
           </a>
         }
-        <a class="Button" routerLink="/projects">See projects</a>
+        <a class="Button" routerLink="/projects">{{ Ui.SeeProjects | T }}</a>
       </div>
 
-      <ul class="Socials" aria-label="Social profiles">
+      <ul class="Socials" [attr.aria-label]="Ui.SocialProfiles | T">
         @for (Link of Social; track Link.Network) {
           <li>
-            <a
-              [href]="Link.Url"
-              target="_blank"
-              rel="noopener"
-              [attr.aria-label]="Link.Network"
-              [title]="Link.Network"
-            >
+            <a [href]="Link.Url" target="_blank" rel="noopener" [attr.aria-label]="Link.Network">
               <app-brand-icon [Network]="Link.Network" [Size]="18" />
             </a>
           </li>
         }
         <li>
-          <a class="SocialsMore" routerLink="/social">All socials</a>
+          <a class="SocialsMore" routerLink="/social">{{ Ui.AllSocials | T }}</a>
         </li>
       </ul>
     </div>
@@ -45,7 +39,7 @@
     <figure class="Portrait">
       <img
         src="Images/Profile.webp"
-        [alt]="'Illustrated portrait of ' + Site.User"
+        [alt]="(Ui.PortraitOf | T) + ' ' + Site.User"
         width="800"
         height="800"
         fetchpriority="high"
@@ -56,13 +50,13 @@
   <!-- lo que antes era la seccion about -->
   <div class="About" aria-labelledby="about-title">
     <div class="Text">
-      <h2 id="about-title" class="AboutTitle">About</h2>
+      <h2 id="about-title" class="AboutTitle">{{ Ui.About | T }}</h2>
       @for (Paragraph of Text; track $index) {
-        <p>{{ Paragraph }}</p>
+        <p>{{ Paragraph | T }}</p>
       }
-      <ul class="TagList" aria-label="Focus areas">
-        @for (Item of Site.Focus; track Item) {
-          <li class="Tag">{{ Item }}</li>
+      <ul class="TagList" [attr.aria-label]="Ui.FocusAreas | T">
+        @for (Item of Site.Focus; track Item.En) {
+          <li class="Tag">{{ Item | T }}</li>
         }
       </ul>
     </div>
@@ -70,19 +64,20 @@
     <app-terminal class="Visual" />
   </div>
 
-  <ul class="Focus" aria-label="What I work on">
-    @for (Item of Focus; track Item.Title) {
-      <li class="FocusCard">
-        <span class="Icon"
-          ><svg
+  <ul class="Focus" [attr.aria-label]="Ui.WhatIWorkOn | T">
+    @for (Item of Focus; track Item.Title.En) {
+      <li appLive class="FocusCard">
+        <h3>
+          <svg
+            class="Icon"
             [lucideIcon]="Icons[Item.Icon]"
             [size]="20"
             [strokeWidth]="1.75"
             aria-hidden="true"
-          ></svg
-        ></span>
-        <h3>{{ Item.Title }}</h3>
-        <p>{{ Item.Text }}</p>
+          ></svg>
+          {{ Item.Title | T }}
+        </h3>
+        <p>{{ Item.Text | T }}</p>
       </li>
     }
   </ul>
@@ -90,9 +85,9 @@
   <!-- ultimos repos publicos, salen solos de la api de github -->
   <div class="Latest" aria-labelledby="latest-title">
     <div class="LatestHead">
-      <h2 id="latest-title" class="AboutTitle">Latest projects</h2>
+      <h2 id="latest-title" class="AboutTitle">{{ Ui.LatestProjects | T }}</h2>
       <a class="LatestLink" routerLink="/projects">
-        All projects
+        {{ Ui.AllProjects | T }}
         <svg lucideArrowRight [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
       </a>
     </div>
@@ -111,7 +106,7 @@
       </ul>
     } @else {
       <p class="LatestEmpty">
-        Projects are on
+        {{ Ui.ProjectsAreOn | T }}
         <a [href]="'https://github.com/' + GitHubRepos.User" target="_blank" rel="noopener"
           >GitHub</a
         >.

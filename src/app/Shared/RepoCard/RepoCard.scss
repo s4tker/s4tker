@@ -1,3 +1,5 @@
+@use 'Mixins' as *;
+
 :host {
   display: block;
   height: 100%;
@@ -16,7 +18,7 @@
   padding: var(--Space6);
   border: 1px solid var(--Rule);
   border-radius: var(--RadiusLarge);
-  background: var(--Surface);
+  @include LiveSurface;
   box-shadow: var(--Shadow);
   color: inherit;
   text-align: left;
@@ -54,6 +56,28 @@
   text-overflow: ellipsis;
   text-transform: capitalize;
   white-space: nowrap;
+}
+
+.Live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+  margin-left: auto;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--LiveSoft);
+  color: var(--Live);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.LiveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .Arrow {
@@ -156,6 +180,20 @@
   font-family: var(--FontMono);
   font-size: var(--StepMinus1);
   overflow-wrap: anywhere;
+}
+
+.PanelSite {
+  display: inline-block;
+  margin-top: 0.15rem;
+  color: var(--Accent);
+  font-size: var(--StepMinus1);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .PanelText {

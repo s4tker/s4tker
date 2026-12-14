@@ -1,10 +1,10 @@
 <div class="Counter" [class.IsStopped]="!IsActive()">
-  <p class="VisuallyHidden">Time at this position: {{ Spoken() }}</p>
+  <p class="VisuallyHidden">{{ Ui.TimeAtPosition | T }}: {{ Spoken() }}</p>
   <ol class="Units" aria-hidden="true">
-    @for (Unit of Units(); track Unit.Label) {
+    @for (Unit of Units(); track $index) {
       <li class="Unit">
         <span class="Value">{{ Pad(Unit.Value) }}</span>
-        <span class="Label">{{ Unit.Label }}</span>
+        <span class="Label">{{ Unit.Label | T }}</span>
       </li>
     }
   </ol>

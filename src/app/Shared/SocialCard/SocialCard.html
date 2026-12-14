@@ -1,17 +1,59 @@
-<button #Trigger type="button" class="Card" (click)="Open()" aria-haspopup="dialog">
-  <span class="Badge"><app-brand-icon [Network]="Link().Network" [Size]="22" /></span>
-  <span class="Body">
-    <span class="Network">{{ Link().Network }}</span>
-    <span class="Handle">{{ Link().Handle }}</span>
-    <span class="Blurb">{{ Blurb() }}</span>
+<button
+  appLive="Swing"
+  type="button"
+  class="Tile"
+  [attr.data-size]="Size()"
+  (click)="Open()"
+  aria-haspopup="dialog"
+>
+  <span class="Top">
+    <span class="Logo"
+      ><app-brand-icon [Network]="Link().Network" [Size]="Size() === 'Small' ? 28 : 36"
+    /></span>
+    <svg class="Go" lucideArrowUpRight [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
   </span>
+
+  @if (Size() === 'Large') {
+    <span class="Owner">
+      <img src="Images/Profile.webp" alt="" width="64" height="64" />
+      <span class="OwnerText">
+        <span class="OwnerName">{{ Site.User }}</span>
+        <span class="OwnerBio">{{ (IsGitHub() && Profile()?.Bio) || Blurb() }}</span>
+      </span>
+    </span>
+  }
+
+  <span class="Body">
+    <span class="Name">{{ Link().Network }}</span>
+    <span class="Handle">{{ Link().Handle }}</span>
+    @if (Size() === 'Wide') {
+      <span class="Blurb">{{ Blurb() }}</span>
+    }
+  </span>
+
+  @if (Size() === 'Large' && IsGitHub() && Profile(); as Data) {
+    <span class="Stats">
+      <span
+        ><strong>{{ Data.Followers | number: undefined : Locale() }}</strong>
+        {{ Ui.FollowersLower | T }}</span
+      >
+      <span
+        ><strong>{{ Data.Following | number: undefined : Locale() }}</strong>
+        {{ Ui.FollowingLower | T }}</span
+      >
+      <span
+        ><strong>{{ Data.Repos | number: undefined : Locale() }}</strong>
+        {{ Ui.ReposLower | T }}</span
+      >
+    </span>
+  }
 </button>
 
-<app-preview-panel [Label]="Link().Network + ' profile'">
-  <!-- vista previa tipo tarjeta de perfil: portada con el color de la app y la foto encima -->
+<app-preview-panel [Label]="Link().Network + ' ' + (Ui.Profile | T)">
+  <!-- tarjeta de perfil: portada con el degradado del sitio y la foto encima -->
   <div PanelHead class="ProfileHead">
     <div class="Cover">
-      <span class="CoverIcon"><app-brand-icon [Network]="Link().Network" [Size]="64" /></span>
+      <span class="CoverIcon"><app-brand-icon [Network]="Link().Network" [Size]="72" /></span>
     </div>
     <span class="Avatar">
       <img src="Images/Profile.webp" alt="" width="80" height="80" />
@@ -21,45 +63,55 @@
 
   <div class="ProfileInfo">
     <p class="ProfileName">{{ Site.User }}</p>
-    <p class="Handle">{{ Link().Handle }}</p>
+    <p class="ProfileHandle">{{ Link().Handle }}</p>
     <p class="ProfileBio">
       {{ IsGitHub() && Profile()?.Bio ? Profile()?.Bio : Blurb() }}
     </p>
-    <p class="ProfileUrl">{{ CleanUrl() }}</p>
+    <p class="ProfileUrl">
+      <svg lucideLink [size]="14" [strokeWidth]="2" aria-hidden="true"></svg>
+      {{ CleanUrl() }}
+    </p>
   </div>
 
   @if (IsGitHub() && Profile(); as Data) {
     <dl class="ProfileStats">
       <div>
-        <dd>{{ Data.Repos }}</dd>
-        <dt>Repos</dt>
+        <dd>{{ Data.Followers | number: undefined : Locale() }}</dd>
+        <dt>{{ Ui.Followers | T }}</dt>
       </div>
       <div>
-        <dd>{{ Data.Followers }}</dd>
-        <dt>Followers</dt>
+        <dd>{{ Data.Following | number: undefined : Locale() }}</dd>
+        <dt>{{ Ui.Following | T }}</dt>
       </div>
       <div>
-        <dd>{{ Data.Following }}</dd>
-        <dt>Following</dt>
+        <dd>{{ Data.Repos | number: undefined : Locale() }}</dd>
+        <dt>{{ Ui.Repos | T }}</dt>
+      </div>
+    </dl>
+  } @else if (Followers() !== undefined) {
+    <dl class="ProfileStats">
+      <div>
+        <dd>{{ Followers() | number: undefined : Locale() }}</dd>
+        <dt>{{ Ui.Followers | T }}</dt>
       </div>
     </dl>
   }
 
   <a
     PanelActions
-    class="Button Visit"
+    class="Button IsPrimary Visit"
     [href]="Link().Url"
     [attr.target]="Link().Network === 'Email' ? null : '_blank'"
     rel="noopener"
   >
-    {{ Link().Network === 'Email' ? 'Send email' : 'Visit profile' }}
+    {{ (Link().Network === 'Email' ? Ui.SendEmail : Ui.VisitProfile) | T }}
     <svg lucideArrowUpRight [size]="16" [strokeWidth]="2" aria-hidden="true"></svg>
   </a>
   <button PanelActions type="button" class="Button CopyButton" (click)="Copy()">
     @if (Copied()) {
-      <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg> Copied
+      <svg lucideCheck [size]="16" [strokeWidth]="2" aria-hidden="true"></svg> {{ Ui.Copied | T }}
     } @else {
-      <svg lucideCopy [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg> Copy
+      <svg lucideCopy [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg> {{ Ui.Copy | T }}
     }
   </button>
 </app-preview-panel>

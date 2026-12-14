@@ -1,0 +1,28 @@
+<nav class="Arrows" [attr.aria-label]="Ui.PagesNav | T">
+  @if (Prev(); as Item) {
+    <a class="Arrow" [routerLink]="['/', Item.Path]" [attr.aria-label]="(Ui.PrevPage | T) + ': ' + (Item.Label | T)">
+      <svg lucideArrowLeft [size]="18" [strokeWidth]="2" aria-hidden="true"></svg>
+    </a>
+  } @else {
+    <span class="Arrow IsOff" aria-hidden="true">
+      <svg lucideArrowLeft [size]="18" [strokeWidth]="2"></svg>
+    </span>
+  }
+
+  <!-- puntos con la vista actual, el activo se estira -->
+  <span class="Dots" aria-hidden="true">
+    @for (Item of Items; track Item.Path) {
+      <span class="DotMark" [class.IsCurrent]="$index === Index()"></span>
+    }
+  </span>
+
+  @if (Next(); as Item) {
+    <a class="Arrow IsNext" [routerLink]="['/', Item.Path]" [attr.aria-label]="(Ui.NextPage | T) + ': ' + (Item.Label | T)">
+      <svg lucideArrowRight [size]="18" [strokeWidth]="2" aria-hidden="true"></svg>
+    </a>
+  } @else {
+    <span class="Arrow IsOff" aria-hidden="true">
+      <svg lucideArrowRight [size]="18" [strokeWidth]="2"></svg>
+    </span>
+  }
+</nav>

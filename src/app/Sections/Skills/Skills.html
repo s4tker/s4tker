@@ -1,26 +1,25 @@
-<app-section-frame
-  SectionId="skills"
-  Title="Skills"
-  Lede="Technologies and practices I work with, grouped by area."
->
-  <div class="Groups">
-    @for (Group of Groups; track Group.Name) {
-      <div class="Group">
-        <h3 class="GroupName">
-          <svg
-            [lucideIcon]="Icons[Group.Icon]"
-            [size]="18"
-            [strokeWidth]="1.75"
-            aria-hidden="true"
-          ></svg>
-          {{ Group.Name }}
-        </h3>
-        <ul class="TagList">
-          @for (Item of Group.Items; track Item) {
-            <li class="Tag">{{ Item }}</li>
+<app-section-frame SectionId="skills" [Title]="Ui.SkillsTitle | T" [Lede]="Ui.SkillsLede | T">
+  <ul class="Bento">
+    @for (Group of Groups; track Group.Icon) {
+      <li appLive="Zoom" class="Block" [attr.data-area]="Group.Icon">
+        <header class="Head">
+          <h3 class="Name">{{ Group.Name | T }}</h3>
+          <span class="Count">{{ Group.Items.length }}</span>
+        </header>
+
+        <ul class="Techs">
+          @for (Item of Group.Items; track $index) {
+            <li class="Tech" [style.--I]="$index">
+              @if (HasLogo(Item)) {
+                <app-tech-icon [Name]="$any(Item)" [Size]="Group.Icon === 'Server' ? 30 : 20" />
+              } @else {
+                <span class="Mark" aria-hidden="true">#</span>
+              }
+              <span>{{ Item | T }}</span>
+            </li>
           }
         </ul>
-      </div>
+      </li>
     }
-  </div>
+  </ul>
 </app-section-frame>

@@ -1,9 +1,8 @@
 <button
   type="button"
   class="ThemeToggle"
-  [attr.aria-label]="IsDark() ? 'Switch to light theme' : 'Switch to dark theme'"
-  [title]="IsDark() ? 'Light theme' : 'Dark theme'"
-  (click)="Theme.Toggle()"
+  [attr.aria-label]="(IsDark() ? Ui.ToLightTheme : Ui.ToDarkTheme) | T"
+  (click)="OnToggle($event)"
 >
   @if (IsDark()) {
     <svg lucideSun [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>

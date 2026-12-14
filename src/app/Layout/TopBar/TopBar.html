@@ -1,6 +1,7 @@
 <header class="TopBar">
   <app-prompt />
   <div class="TopActions">
+    <app-language-toggle />
     <app-theme-toggle />
     <button
       type="button"
@@ -10,7 +11,7 @@
       (click)="Open()"
     >
       <span class="BurgerLines" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="VisuallyHidden">Open menu</span>
+      <span class="VisuallyHidden">{{ Ui.OpenMenu | T }}</span>
     </button>
   </div>
 </header>
@@ -20,7 +21,7 @@
   id="MobileNav"
   class="Drawer"
   [class.IsClosing]="IsClosing()"
-  aria-label="Sections"
+  [attr.aria-label]="Ui.Sections | T"
   (cancel)="OnCancel($event)"
   (close)="OnClosed()"
   (click)="OnDrawerClick($event)"
@@ -33,20 +34,20 @@
       <app-prompt />
       <button type="button" class="CloseButton" (click)="Close()">
         <svg lucideX [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
-        <span class="VisuallyHidden">Close menu</span>
+        <span class="VisuallyHidden">{{ Ui.CloseMenu | T }}</span>
       </button>
     </div>
 
-    <a class="Profile" routerLink="/" (click)="Close()" aria-label="Back to home">
+    <a class="Profile" routerLink="/" (click)="Close()" [attr.aria-label]="Ui.BackToHome | T">
       <img src="Images/Profile.webp" alt="" width="52" height="52" />
       <span class="ProfileText">
         <span class="ProfileName">{{ Site.User }}</span>
-        <span class="ProfileRole">{{ Site.Role }}</span>
+        <span class="ProfileRole">{{ Site.Role | T }}</span>
       </span>
     </a>
 
-    <nav class="DrawerNav" aria-label="Sections">
-      <p class="NavLabel">Menu</p>
+    <nav class="DrawerNav" [attr.aria-label]="Ui.Sections | T">
+      <p class="NavLabel">{{ Ui.Menu | T }}</p>
       <app-nav-list [Items]="Items" [Numbered]="true" (Navigate)="Close()" />
     </nav>
 
@@ -54,10 +55,10 @@
       @if (Current) {
         <p class="Status">
           <span class="Dot" aria-hidden="true"></span>
-          {{ Current.Role }} at {{ Current.Company }}
+          {{ Current.Role | T }} {{ Ui.At | T }} {{ Current.Company }}
         </p>
       }
-      <ul class="Socials" aria-label="Social profiles">
+      <ul class="Socials" [attr.aria-label]="Ui.SocialProfiles | T">
         @for (Link of Social; track Link.Network) {
           <li>
             <a
@@ -65,7 +66,6 @@
               [attr.target]="Link.Network === 'Email' ? null : '_blank'"
               rel="noopener"
               [attr.aria-label]="Link.Network"
-              [title]="Link.Network"
             >
               <app-brand-icon [Network]="Link.Network" [Size]="18" />
             </a>

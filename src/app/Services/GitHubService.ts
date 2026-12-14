@@ -5,7 +5,7 @@ import { Social } from '../Config';
 type LoadState = 'Idle' | 'Loading' | 'Ready' | 'Error';
 
 // si cambia la forma de Repository se sube la version para no leer cache viejo
-const CachePrefix = 's4tker.gh-v3:';
+const CachePrefix = 's4tker.gh-v4:';
 // la api sin token deja 60 pedidos por hora, con esto se guarda 30 min
 const CacheTime = 30 * 60 * 1000;
 
@@ -93,6 +93,7 @@ export class GitHubService {
             Description: Repo.description ?? '',
             Url: Repo.html_url,
             Homepage: Repo.homepage ?? '',
+            SiteUrl: Repo.homepage || (Repo.has_pages ? this.PagesUrl(Repo.name) : ''),
             Language: Repo.language ?? '',
             Stars: Repo.stargazers_count,
             Forks: Repo.forks_count,
@@ -106,6 +107,12 @@ export class GitHubService {
         this.WriteCache('repos', List);
       })
       .catch(() => this.Status.set('Error'));
+  }
+
+  // user.github.io es la raiz, el resto va en /nombre/
+  private PagesUrl(Name: string): string {
+    const Root = `${this.User.toLowerCase()}.github.io`;
+    return Name.toLowerCase() === Root ? `https://${Root}/` : `https://${Root}/${Name}/`;
   }
 
   private Get<T>(Path: string): Promise<T> {
@@ -156,6 +163,7 @@ interface RawRepo {
   pushed_at: string;
   created_at: string;
   fork: boolean;
+  has_pages: boolean;
   archived: boolean;
   private: boolean;
 }

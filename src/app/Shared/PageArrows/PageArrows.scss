@@ -1,0 +1,119 @@
+@use 'Mixins' as *;
+
+// abajo a la derecha; en pantallas anchas va al centro del borde derecho, fuera del contenido
+$Side: 88rem;
+:host {
+  view-transition-name: Arrows;
+  position: fixed;
+  right: var(--Space4);
+  bottom: var(--Space4);
+  z-index: 9;
+
+  @include Above($Side) {
+    top: 50%;
+    right: var(--Space6);
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+}
+
+.Arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--Space1);
+  padding: var(--Space1);
+  border: 1px solid var(--Rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--Ground) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--Shadow);
+
+  @include Above($Side) {
+    flex-direction: column;
+  }
+}
+
+.Arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--InkBody);
+  transition:
+    color var(--Duration) var(--Ease),
+    background-color var(--Duration) var(--Ease),
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover {
+    background: var(--SurfaceAlt);
+    color: var(--Accent);
+  }
+
+  &:hover svg {
+    transform: translateX(-2px);
+  }
+
+  // la de seguir lleva el degradado, es la accion principal
+  &.IsNext {
+    background: var(--Gradient);
+    color: #ffffff;
+
+    &:hover {
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    &:hover svg {
+      transform: translateX(2px);
+    }
+  }
+
+  &.IsOff {
+    color: var(--InkMuted);
+    opacity: 0.35;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--Accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    transition: transform var(--Duration) var(--Ease);
+  }
+}
+
+.Dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: var(--Space2);
+
+  @include Above($Side) {
+    flex-direction: column;
+    padding-block: var(--Space2);
+  }
+}
+
+.DotMark {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--InkMuted) 45%, transparent);
+  transition:
+    width 400ms var(--Ease),
+    height 400ms var(--Ease),
+    background-color 400ms var(--Ease);
+
+  &.IsCurrent {
+    width: 14px;
+    background: var(--Accent);
+
+    @include Above($Side) {
+      width: 5px;
+      height: 14px;
+    }
+  }
+}

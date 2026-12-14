@@ -1,18 +1,30 @@
 @use 'Mixins' as *;
 
-.Grid {
+// bento: github ocupa 2x2, linkedin 2x1 y el resto 1x1
+.Bento {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--Space4);
   margin: 0;
   padding: 0;
   list-style: none;
-  grid-auto-rows: 1fr;
 
   @include Above($Tablet) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  @include Above($Wide) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  li {
+    min-width: 0;
+  }
+
+  [data-size='Large'],
+  [data-size='Wide'] {
+    grid-column: span 2;
+  }
+
+  [data-size='Large'] {
+    @include Above($Tablet) {
+      grid-row: span 2;
+    }
   }
 }

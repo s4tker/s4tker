@@ -1,43 +1,60 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   computed,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
-import { LucideArrowUpRight, LucideCheck, LucideCopy } from '@lucide/angular';
-import { Site } from '../../Config';
+import { DecimalPipe } from '@angular/common';
+import { LucideArrowUpRight, LucideCheck, LucideCopy, LucideLink } from '@lucide/angular';
+import { Site, Ui } from '../../Config';
 import { SocialLink } from '../../Models';
-import { GitHubService } from '../../Services';
+import { GitHubService, LanguageService } from '../../Services';
 import { BrandIcon } from '../BrandIcon/BrandIcon';
 import { PreviewPanel } from '../PreviewPanel/PreviewPanel';
+import { Translate } from '../Translate/Translate';
+
+import { Live } from '../Live/Live';
 
 @Component({
   selector: 'app-social-card',
-  imports: [BrandIcon, PreviewPanel, LucideArrowUpRight, LucideCopy, LucideCheck],
+  imports: [
+    Live,
+    DecimalPipe,
+    BrandIcon,
+    PreviewPanel,
+    Translate,
+    LucideArrowUpRight,
+    LucideCopy,
+    LucideCheck,
+    LucideLink,
+  ],
   templateUrl: './SocialCard.html',
   styleUrl: './SocialCard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // el color de la marca sale de este atributo en el scss
-  host: {
-    '[attr.data-network]': 'Link().Network',
-    '(mouseenter)': 'HoverIn()',
-    '(mouseleave)': 'Panel().HoverOut()',
-  },
+  // el color de cada red sale de este atributo en el scss
+  host: { '[attr.data-brand]': 'Link().Network' },
 })
 export class SocialCard {
   readonly Link = input.required<SocialLink>();
   readonly Blurb = input('');
+  // tamaño del bloque en el bento de redes
+  readonly Size = input<'Large' | 'Wide' | 'Small'>('Small');
 
   protected readonly Site = Site;
+  protected readonly Ui = Ui;
+  protected readonly Locale = inject(LanguageService).Locale;
   protected readonly Copied = signal(false);
   private readonly GitHub = inject(GitHubService);
   protected readonly IsGitHub = computed(() => this.Link().Network === 'GitHub');
   // solo github tiene api publica, el resto es una vista previa armada con los datos propios
   protected readonly Profile = this.GitHub.Profile;
+  // github en vivo desde la api, las demas lo que diga la config
+  protected readonly Followers = computed(() =>
+    this.IsGitHub() ? this.Profile()?.Followers : this.Link().Followers,
+  );
   protected readonly CleanUrl = computed(() =>
     this.Link()
       .Url.replace(/^mailto:|^https?:\/\/(www\.)?/g, '')
@@ -45,12 +62,6 @@ export class SocialCard {
   );
 
   protected readonly Panel = viewChild.required(PreviewPanel);
-  private readonly Trigger = viewChild.required<ElementRef<HTMLElement>>('Trigger');
-
-  protected HoverIn(): void {
-    this.Prepare();
-    this.Panel().HoverIn(this.Trigger().nativeElement);
-  }
 
   protected Open(): void {
     this.Prepare();

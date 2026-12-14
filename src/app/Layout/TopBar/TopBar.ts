@@ -1,15 +1,26 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideX } from '@lucide/angular';
-import { Experience, Navigation, Site, Social } from '../../Config';
+import { Experience, Navigation, Site, Social, Ui } from '../../Config';
 import { BrandIcon } from '../../Shared/BrandIcon/BrandIcon';
 import { NavList } from '../../Shared/NavList/NavList';
 import { Prompt } from '../../Shared/Prompt/Prompt';
+import { LanguageToggle } from '../../Shared/LanguageToggle/LanguageToggle';
 import { ThemeToggle } from '../../Shared/ThemeToggle/ThemeToggle';
+import { Translate } from '../../Shared/Translate/Translate';
 
 @Component({
   selector: 'app-top-bar',
-  imports: [RouterLink, NavList, Prompt, ThemeToggle, BrandIcon, LucideX],
+  imports: [
+    RouterLink,
+    NavList,
+    Prompt,
+    ThemeToggle,
+    LanguageToggle,
+    BrandIcon,
+    Translate,
+    LucideX,
+  ],
   templateUrl: './TopBar.html',
   styleUrl: './TopBar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,6 +28,7 @@ import { ThemeToggle } from '../../Shared/ThemeToggle/ThemeToggle';
 export class TopBar {
   protected readonly Items = Navigation;
   protected readonly Site = Site;
+  protected readonly Ui = Ui;
   protected readonly Social = Social;
   protected readonly Current = Experience.find((Entry) => Entry.Status === 'active');
   protected readonly IsOpen = signal(false);

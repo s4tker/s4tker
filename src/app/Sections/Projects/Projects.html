@@ -1,21 +1,17 @@
-<app-section-frame
-  SectionId="projects"
-  Title="Projects"
-  Lede="Public repositories from my GitHub, pulled in automatically and sorted by latest activity."
->
+<app-section-frame SectionId="projects" [Title]="Ui.ProjectsTitle | T" [Lede]="Ui.ProjectsLede | T">
   @if (GitHub.IsLoading()) {
-    <ul class="Grid" aria-busy="true" aria-label="Loading projects">
+    <ul class="Grid" aria-busy="true" [attr.aria-label]="Ui.LoadingProjects | T">
       @for (Item of Skeletons; track Item) {
         <li class="Skeleton"></li>
       }
     </ul>
   } @else if (GitHub.State() === 'Error') {
     <div class="Notice" role="status">
-      <p>Couldn't reach GitHub right now. You can try again or browse the repositories directly.</p>
+      <p>{{ Ui.GitHubError | T }}</p>
       <div class="NoticeActions">
         <button type="button" class="Button" (click)="GitHub.Load(true)">
           <svg lucideRefreshCw [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
-          Try again
+          {{ Ui.TryAgain | T }}
         </button>
         <a
           class="Button IsPrimary"
@@ -24,12 +20,12 @@
           rel="noopener"
         >
           <app-brand-icon Network="GitHub" [Size]="16" />
-          Open GitHub
+          {{ Ui.OpenGitHub | T }}
         </a>
       </div>
     </div>
   } @else if (GitHub.Repos().length === 0) {
-    <p class="Notice">No public repositories yet.</p>
+    <p class="Notice">{{ Ui.NoRepos | T }}</p>
   } @else {
     <ul class="Grid">
       @for (Repo of GitHub.Repos(); track Repo.Name) {
@@ -43,7 +39,7 @@
       rel="noopener"
     >
       <app-brand-icon Network="GitHub" [Size]="16" />
-      All repositories on GitHub
+      {{ Ui.AllRepos | T }}
     </a>
   }
 </app-section-frame>

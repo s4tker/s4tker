@@ -15,9 +15,9 @@
   box-shadow: var(--ShadowLarge);
   overflow: hidden;
 
+  // sin difuminado, solo un oscurecido suave cuando es modal
   &::backdrop {
-    background: rgb(11 17 32 / 55%);
-    backdrop-filter: blur(4px);
+    background: var(--Backdrop, rgb(0 0 0 / 50%));
   }
 
   &[open] {
@@ -35,17 +35,6 @@
       animation-name: SlideUp;
     }
   }
-}
-
-// version flotante al pasar el cursor, sin fondo oscuro y sin bloquear la pagina
-.Panel.IsHover {
-  position: fixed;
-  inset: auto;
-  width: min(100vw - var(--Space8), 24rem);
-  max-height: min(80dvh, 36rem);
-  margin: 0;
-  animation: PopIn 160ms var(--Ease);
-  overflow: auto;
 }
 
 .Sheet {

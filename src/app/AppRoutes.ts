@@ -4,28 +4,30 @@ import { Routes } from '@angular/router';
 export const AppRoutes: Routes = [
   {
     path: '',
-    title: 's4tker · Software Developer',
+    data: {
+      Title: { En: 's4tker · Software Developer', Es: 's4tker · Desarrollador de Software' },
+    },
     loadComponent: () => import('./Sections/Home/Home').then((M) => M.HomeSection),
   },
   {
     path: 'experience',
-    title: 'Experience · s4tker',
+    data: { Title: { En: 'Experience · s4tker', Es: 'Experiencia · s4tker' } },
     loadComponent: () =>
       import('./Sections/Experience/Experience').then((M) => M.ExperienceSection),
   },
   {
     path: 'skills',
-    title: 'Skills · s4tker',
+    data: { Title: { En: 'Skills · s4tker', Es: 'Habilidades · s4tker' } },
     loadComponent: () => import('./Sections/Skills/Skills').then((M) => M.SkillsSection),
   },
   {
     path: 'projects',
-    title: 'Projects · s4tker',
+    data: { Title: { En: 'Projects · s4tker', Es: 'Proyectos · s4tker' } },
     loadComponent: () => import('./Sections/Projects/Projects').then((M) => M.ProjectsSection),
   },
   {
     path: 'social',
-    title: 'Social · s4tker',
+    data: { Title: { En: 'Social · s4tker', Es: 'Redes · s4tker' } },
     loadComponent: () => import('./Sections/Social/Social').then((M) => M.SocialSection),
   },
   // cualquier ruta desconocida vuelve al inicio (gh pages sirve 404.html = index.html)

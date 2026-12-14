@@ -1,4 +1,4 @@
-<ul class="NavList" [class.IsNumbered]="Numbered()">
+<ul class="NavList" [class.IsNumbered]="Numbered()" [class.IsHorizontal]="Horizontal()">
   @for (Item of Items(); track Item.Path; let I = $index) {
     <li [style.--I]="I">
       <a
@@ -16,7 +16,7 @@
           [strokeWidth]="1.75"
           aria-hidden="true"
         ></svg>
-        <span class="NavText">{{ Item.Label }}</span>
+        <span class="NavText">{{ Item.Label | T }}</span>
         @if (Numbered()) {
           <span class="NavIndex" aria-hidden="true">{{ (I + 1).toString().padStart(2, '0') }}</span>
           <svg
@@ -31,3 +31,8 @@
     </li>
   }
 </ul>
+
+@if (Horizontal()) {
+  <span class="Pill" aria-hidden="true"></span>
+  <span class="Line" aria-hidden="true"></span>
+}

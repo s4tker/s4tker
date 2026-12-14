@@ -1,6 +1,9 @@
-<button #Trigger type="button" class="RepoCard" (click)="Open()" aria-haspopup="dialog">
+<button appLive="Flip" type="button" class="RepoCard" (click)="Open()" aria-haspopup="dialog">
   <span class="Head">
-    <span class="Title" [title]="Repo().Name">{{ Title() }}</span>
+    <span class="Title">{{ Title() }}</span>
+    @if (Repo().SiteUrl) {
+      <span class="Live"><span class="LiveDot" aria-hidden="true"></span>{{ Ui.Live | T }}</span>
+    }
     <svg class="Arrow" lucideArrowUpRight [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
   </span>
 
@@ -21,27 +24,34 @@
       >
     }
     @if (Repo().Stars) {
-      <span class="Stat" [attr.aria-label]="Repo().Stars + ' stars'">
+      <span class="Stat" [attr.aria-label]="Repo().Stars + ' ' + (Ui.StarsLower | T)">
         <svg lucideStar [size]="14" [strokeWidth]="1.75" aria-hidden="true"></svg>{{ Repo().Stars }}
       </span>
     }
-    <span class="Date">Updated {{ Repo().UpdatedAt | date: 'MMM y' }}</span>
+    <span class="Date"
+      >{{ Ui.Updated | T }} {{ Repo().UpdatedAt | date: 'MMM y' : undefined : Locale() }}</span
+    >
   </span>
 </button>
 
-<app-preview-panel [Label]="Repo().Name + ' project'">
+<app-preview-panel [Label]="Repo().Name + ' ' + (Ui.Project | T)">
   <div PanelHead class="PanelHead">
     <span class="PanelIcon"><app-brand-icon Network="GitHub" [Size]="24" /></span>
     <div class="PanelTitles">
       <p class="PanelName">{{ Title() }}</p>
       <p class="PanelRepo">{{ Repo().Url.replace('https://github.com/', '') }}</p>
+      @if (Repo().SiteUrl) {
+        <a class="PanelSite" [href]="Repo().SiteUrl" target="_blank" rel="noopener">{{
+          Repo().SiteUrl.replace('https://', '')
+        }}</a>
+      }
     </div>
   </div>
 
   <p class="PanelText" [class.IsEmpty]="!Repo().Description">{{ Text() }}</p>
 
   @if (Repo().Topics.length) {
-    <ul class="TagList" aria-label="Topics">
+    <ul class="TagList" [attr.aria-label]="Ui.Topics | T">
       @for (Topic of Repo().Topics; track Topic) {
         <li class="Tag">{{ Topic }}</li>
       }
@@ -50,28 +60,37 @@
 
   <dl class="Stats">
     <div>
-      <dt><svg lucideCalendar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Created</dt>
-      <dd>{{ Repo().CreatedAt | date: 'MMM d, y' }}</dd>
+      <dt>
+        <svg lucideCalendar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg
+        >{{ Ui.Created | T }}
+      </dt>
+      <dd>{{ Repo().CreatedAt | date: 'mediumDate' : undefined : Locale() }}</dd>
     </div>
     <div>
-      <dt><svg lucideStar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Stars</dt>
+      <dt>
+        <svg lucideStar [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>{{ Ui.Stars | T }}
+      </dt>
       <dd>{{ Repo().Stars }}</dd>
     </div>
     <div>
-      <dt><svg lucideGitFork [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Forks</dt>
+      <dt>
+        <svg lucideGitFork [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg
+        >{{ Ui.Forks | T }}
+      </dt>
       <dd>{{ Repo().Forks }}</dd>
     </div>
     <div>
       <dt>
-        <svg lucideCalendarClock [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg>Updated
+        <svg lucideCalendarClock [size]="15" [strokeWidth]="1.75" aria-hidden="true"></svg
+        >{{ Ui.Updated | T }}
       </dt>
-      <dd>{{ Repo().UpdatedAt | date: 'MMM d, y' }}</dd>
+      <dd>{{ Repo().UpdatedAt | date: 'mediumDate' : undefined : Locale() }}</dd>
     </div>
   </dl>
 
   <!-- todos los lenguajes del repo con su porcentaje, como en github -->
   <div class="Languages">
-    <p class="LangTitle">Languages</p>
+    <p class="LangTitle">{{ Ui.Languages | T }}</p>
     @if (Languages(); as List) {
       @if (List.length) {
         <div class="LangBar" aria-hidden="true">
@@ -93,21 +112,34 @@
           }
         </ul>
       } @else {
-        <p class="LangEmpty">{{ Repo().Language || 'No languages detected' }}</p>
+        <p class="LangEmpty">{{ Repo().Language || (Ui.NoLanguages | T) }}</p>
       }
     } @else {
-      <div class="LangBar IsLoading" aria-label="Loading languages"></div>
+      <div class="LangBar IsLoading" [attr.aria-label]="Ui.LoadingLanguages | T"></div>
     }
   </div>
 
-  <a PanelActions class="Button IsPrimary Visit" [href]="Repo().Url" target="_blank" rel="noopener">
+  <a
+    PanelActions
+    class="Button Visit"
+    [class.IsPrimary]="!Repo().SiteUrl"
+    [href]="Repo().Url"
+    target="_blank"
+    rel="noopener"
+  >
     <app-brand-icon Network="GitHub" [Size]="16" />
-    View on GitHub
+    {{ Ui.ViewOnGitHub | T }}
   </a>
-  @if (Repo().Homepage) {
-    <a PanelActions class="Button Visit" [href]="Repo().Homepage" target="_blank" rel="noopener">
+  @if (Repo().SiteUrl) {
+    <a
+      PanelActions
+      class="Button IsPrimary Visit"
+      [href]="Repo().SiteUrl"
+      target="_blank"
+      rel="noopener"
+    >
       <svg lucideGlobe [size]="16" [strokeWidth]="1.75" aria-hidden="true"></svg>
-      Live demo
+      {{ Ui.VisitSite | T }}
     </a>
   }
 </app-preview-panel>

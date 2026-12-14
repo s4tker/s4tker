@@ -23,9 +23,38 @@ export class ThemeService {
     });
   }
 
-  Toggle(): void {
+  // Origin: centro del boton, desde ahi crece el circulo del tema nuevo
+  Toggle(Origin?: { X: number; Y: number }): void {
     const Next: Theme = this.Current() === 'Dark' ? 'Light' : 'Dark';
-    this.Current.set(Next);
+    const Root = this.Document.documentElement;
+    const Apply = () => {
+      // se aplica en el acto para que la transicion capture el tema nuevo
+      Root.dataset['theme'] = Next;
+      this.Current.set(Next);
+    };
+
+    const Doc = this.Document as Document & {
+      startViewTransition?: (Update: () => void) => { finished: Promise<void> };
+    };
+    const Calm = this.Document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!Doc.startViewTransition || Calm) {
+      Apply();
+    } else {
+      const View = this.Document.defaultView;
+      const X = Origin?.X ?? View?.innerWidth ?? 0;
+      const Y = Origin?.Y ?? 0;
+      // radio hasta la esquina mas lejana, asi el circulo tapa toda la pantalla
+      const Radius = Math.hypot(
+        Math.max(X, (View?.innerWidth ?? 0) - X),
+        Math.max(Y, (View?.innerHeight ?? 0) - Y),
+      );
+      Root.style.setProperty('--RevealX', `${X}px`);
+      Root.style.setProperty('--RevealY', `${Y}px`);
+      Root.style.setProperty('--RevealR', `${Radius}px`);
+      Root.classList.add('IsThemeSwitch');
+      Doc.startViewTransition(Apply).finished.finally(() => Root.classList.remove('IsThemeSwitch'));
+    }
+
     try {
       // si vuelve a coincidir con el sistema se borra, asi sigue detectando solo
       if (Next === this.SystemTheme()) localStorage.removeItem(StorageKey);

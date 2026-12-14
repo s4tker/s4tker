@@ -7,24 +7,40 @@ import {
   LucideServer,
   LucideShieldCheck,
 } from '@lucide/angular';
-import { AboutFocus, AboutText, Experience, Site, Social } from '../../Config';
-import { GitHubService } from '../../Services';
+import { AboutFocus, AboutText, Experience, Site, Social, Ui } from '../../Config';
+import { GitHubService, LanguageService } from '../../Services';
 import { BrandIcon } from '../../Shared/BrandIcon/BrandIcon';
 import { RepoCard } from '../../Shared/RepoCard/RepoCard';
+import { Translate } from '../../Shared/Translate/Translate';
 import { Terminal } from './Terminal/Terminal';
+
+import { Live } from '../../Shared/Live/Live';
 
 @Component({
   selector: 'app-home-section',
-  imports: [RouterLink, BrandIcon, Terminal, RepoCard, LucideDynamicIcon, LucideArrowRight],
+  imports: [
+    Live,
+    RouterLink,
+    BrandIcon,
+    Terminal,
+    RepoCard,
+    Translate,
+    LucideDynamicIcon,
+    LucideArrowRight,
+  ],
   templateUrl: './Home.html',
   styleUrl: './Home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeSection {
   protected readonly Site = Site;
+  protected readonly Ui = Ui;
   protected readonly Social = Social;
+  private readonly Language = inject(LanguageService);
   // guion que no corta, asi full-stack no se parte en dos lineas
-  protected readonly RoleText = Site.Role.replaceAll('-', '\u2011');
+  protected readonly RoleText = computed(() =>
+    this.Language.T(Site.Role).replaceAll('-', '\u2011'),
+  );
   protected readonly Text = AboutText;
   protected readonly Focus = AboutFocus;
   protected readonly Icons = {

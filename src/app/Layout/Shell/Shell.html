@@ -1,28 +1,32 @@
-<a class="SkipLink" href="#main">Skip to content</a>
+<a class="SkipLink" href="#main">{{ Ui.SkipToContent | T }}</a>
 
-<div class="Shell">
-  <div class="MobileOnly">
-    <app-top-bar />
-  </div>
+<app-neural-background />
 
-  <aside class="Rail">
-    <app-side-nav />
-  </aside>
+<div class="MobileOnly">
+  <app-top-bar />
+</div>
 
-  <div class="Page">
-    <app-neural-background />
-
-    <!-- la barra ocupa todo el ancho para que el toggle quede pegado a la derecha -->
-    <header class="DeskBar">
+<!-- barra superior de escritorio: firma, secciones y ajustes -->
+<header class="DeskBar">
+  <div class="DeskInner">
+    <app-prompt />
+    <nav class="DeskNav" [attr.aria-label]="Ui.Sections | T">
+      <app-nav-list [Items]="Items" [Horizontal]="true" />
+    </nav>
+    <div class="DeskActions">
+      <app-language-toggle />
       <app-theme-toggle />
-    </header>
-
-    <div class="Content">
-      <main id="main" tabindex="-1">
-        <router-outlet />
-      </main>
-
-      <app-footer />
     </div>
   </div>
+</header>
+
+<div class="Content">
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <app-footer />
 </div>
+
+<!-- flechas para ir a la vista anterior o siguiente -->
+<app-page-arrows />

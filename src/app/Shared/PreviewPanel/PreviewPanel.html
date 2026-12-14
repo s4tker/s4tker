@@ -1,8 +1,6 @@
 <dialog
   #Panel
-  popover="manual"
   class="Panel"
-  [class.IsHover]="IsHover()"
   [attr.aria-labelledby]="TitleId"
   (close)="OnClosed()"
   (click)="OnClick($event)"
@@ -12,7 +10,7 @@
     <div class="Sheet">
       <span class="VisuallyHidden" [id]="TitleId">{{ Label() }}</span>
       <ng-content select="[PanelHead]" />
-      <button type="button" class="Close" (click)="Close()" aria-label="Close preview">
+      <button type="button" class="Close" (click)="Close()" [attr.aria-label]="Ui.ClosePreview | T">
         <svg lucideX [size]="18" [strokeWidth]="1.75" aria-hidden="true"></svg>
       </button>
 

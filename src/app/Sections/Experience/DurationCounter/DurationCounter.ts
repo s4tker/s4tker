@@ -9,9 +9,13 @@ import {
 } from '@angular/core';
 import { ExperienceEntry } from '../../../Models';
 import { CalcDuration } from '../../../Utils/Duration';
+import { Ui } from '../../../Config';
+import { LanguageService } from '../../../Services';
+import { Translate } from '../../../Shared/Translate/Translate';
 
 @Component({
   selector: 'app-duration-counter',
+  imports: [Translate],
   templateUrl: './DurationCounter.html',
   styleUrl: './DurationCounter.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +23,8 @@ import { CalcDuration } from '../../../Utils/Duration';
 export class DurationCounter {
   readonly Entry = input.required<ExperienceEntry>();
 
+  protected readonly Ui = Ui;
+  private readonly Language = inject(LanguageService);
   private readonly Now = signal(new Date());
 
   protected readonly IsActive = computed(() => this.Entry().Status === 'active');
@@ -30,16 +36,16 @@ export class DurationCounter {
     const End = this.IsActive() ? this.Now() : new Date(Entry.End ?? Entry.Start);
     const D = CalcDuration(Start, End);
     return [
-      { Label: 'years', Value: D.Years },
-      { Label: 'months', Value: D.Months },
-      { Label: 'days', Value: D.Days },
+      { Label: Ui.Years, Value: D.Years },
+      { Label: Ui.Months, Value: D.Months },
+      { Label: Ui.Days, Value: D.Days },
     ];
   });
 
   // texto para lectores de pantalla
   protected readonly Spoken = computed(() =>
     this.Units()
-      .map((U) => `${U.Value} ${U.Label}`)
+      .map((U) => `${U.Value} ${this.Language.T(U.Label)}`)
       .join(', '),
   );
 

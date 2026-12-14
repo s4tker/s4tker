@@ -1,4 +1,4 @@
-<a class="Prompt" routerLink="/" [attr.aria-label]="Site.User + ', back to top'">
+<a class="Prompt" routerLink="/" [attr.aria-label]="Site.User + ', ' + (Ui.BackToTop | T)">
   <span class="User">{{ Site.User }}</span><span class="Host">&#64;{{ Site.Host }}</span
   ><span class="Cursor" aria-hidden="true">:~$</span>
 </a>

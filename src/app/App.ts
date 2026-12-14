@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, isDevMode } from '@angular/
 import { IsUpdating } from './Config/Updating';
 import { Shell } from './Layout/Shell/Shell';
 import { Updating } from './Layout/Updating/Updating';
-import { ThemeService } from './Services';
+import { LanguageService, ThemeService } from './Services';
 
 @Component({
   selector: 'app-root',
@@ -21,4 +21,5 @@ export class App {
 
   // se instancia aqui para que el tema quede sincronizado desde el arranque
   private readonly Theme = inject(ThemeService);
+  private readonly Language = inject(LanguageService);
 }

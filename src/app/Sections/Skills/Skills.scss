@@ -1,32 +1,168 @@
 @use 'Mixins' as *;
 
-.Groups {
+// bento asimetrico: backend grande, el resto en bloques de distinto ancho
+.Bento {
   display: grid;
+  // dense rellena los huecos que deja el bloque grande
+  grid-auto-flow: dense;
   gap: var(--Space4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   @include Above($Tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  @include Above($Wide) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
-.Group {
+.Block {
   display: grid;
-  gap: var(--Space4);
   align-content: start;
+  gap: var(--Space6);
   padding: var(--Space6);
   border: 1px solid var(--Rule);
-  border-radius: var(--RadiusLarge);
-  background: var(--Surface);
-  box-shadow: var(--Shadow);
+  border-radius: calc(var(--RadiusLarge) * 1.3);
+  @include LiveSurface;
+  transition:
+    border-color var(--Duration) var(--Ease),
+    transform 300ms var(--Ease);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--Accent) 35%, transparent);
+    transform: translateY(-3px);
+  }
+
+  @include Above($Tablet) {
+    padding: var(--Space8);
+  }
+
+  &[data-area='Server'] {
+    @include Above($Tablet) {
+      grid-column: span 2;
+    }
+
+    @include Above($Wide) {
+      grid-column: span 4;
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &[data-area='Database'],
+  &[data-area='Shield'] {
+    @include Above($Wide) {
+      grid-column: span 2;
+    }
+  }
+
+  &[data-area='Layout'],
+  &[data-area='Wrench'] {
+    @include Above($Wide) {
+      grid-column: span 3;
+    }
+  }
 }
 
-.GroupName {
+.Head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--Space4);
+  padding-bottom: var(--Space4);
+  border-bottom: 1px solid var(--Rule);
+}
+
+// el nombre del area en grande, es lo que manda en cada bloque
+.Name {
+  font-size: var(--Step2);
+  letter-spacing: -0.02em;
+  line-height: var(--LeadingTight);
+
+  [data-area='Server'] & {
+    font-size: clamp(var(--Step2), 1.4rem + 1.6vw, var(--Step4));
+  }
+}
+
+.Count {
+  color: var(--InkMuted);
+  font-family: var(--FontMono);
+  font-size: 0.85rem;
+}
+
+.Techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--Space3) var(--Space6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // en el bloque grande van en columnas, con logos mas grandes
+  [data-area='Server'] & {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--Space6);
+
+    // en escritorio el bloque es alto: dos columnas amplias que lo llenan
+    @include Above($Wide) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex: 1;
+      align-content: space-evenly;
+      gap: var(--Space8);
+    }
+  }
+}
+
+.Tech {
+  display: inline-flex;
   align-items: center;
   gap: var(--Space2);
-  font-size: var(--Step0);
+  color: var(--InkBody);
+  font-weight: 500;
+  transition: color var(--Duration) var(--Ease);
 
-  svg {
-    color: var(--Accent);
+  [data-area='Server'] & {
+    gap: var(--Space4);
+    font-size: 1.15rem;
+
+    @include Above($Wide) {
+      font-size: var(--Step1);
+    }
+  }
+
+  app-tech-icon {
+    transition: transform 300ms var(--Ease);
+  }
+
+  &:hover {
+    color: var(--Ink);
+
+    app-tech-icon {
+      transform: translateY(-2px) scale(1.1);
+    }
+  }
+}
+
+.Mark {
+  color: var(--Accent);
+  font-family: var(--FontMono);
+  font-weight: 600;
+}
+
+// cuando el bloque se abre, sus tecnologias aparecen una tras otra
+.Block.IsShown .Tech {
+  animation: TechPop 700ms cubic-bezier(0.34, 1.45, 0.64, 1)
+    calc(var(--LiveDelay, 0ms) + 380ms + var(--I, 0) * 70ms) backwards;
+}
+
+@keyframes TechPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
   }
 }

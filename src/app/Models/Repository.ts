@@ -4,6 +4,8 @@ export interface Repository {
   readonly Description: string;
   readonly Url: string;
   readonly Homepage: string;
+  // sitio publicado: homepage del repo o github pages si esta activo
+  readonly SiteUrl: string;
   readonly Language: string;
   readonly Stars: number;
   readonly Forks: number;

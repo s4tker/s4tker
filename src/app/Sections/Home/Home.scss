@@ -221,7 +221,7 @@
 
 .Focus {
   display: grid;
-  gap: var(--Space4);
+  gap: var(--Space8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -231,22 +231,36 @@
   }
 }
 
+// tres columnas sin caja: una linea arriba que se llena con el degradado al pasar
 .FocusCard {
+  position: relative;
   display: grid;
   align-content: start;
   gap: var(--Space2);
-  padding: var(--Space6);
-  border: 1px solid var(--Rule);
-  border-radius: var(--RadiusLarge);
-  background: var(--Surface);
-  box-shadow: var(--Shadow);
-  transition:
-    border-color var(--Duration) var(--Ease),
-    transform var(--Duration) var(--Ease);
+  padding-top: var(--Space6);
+  border-top: 1px solid var(--Rule);
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--Accent) 40%, transparent);
-    transform: translateY(-2px);
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--Gradient);
+    transform: scaleX(0.15);
+    transform-origin: left;
+    transition: transform 600ms var(--Ease);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--Space2);
   }
 
   p {
@@ -255,14 +269,8 @@
 }
 
 .Icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: var(--Space2);
-  border-radius: var(--Radius);
-  background: var(--Gradient);
-  color: #ffffff;
+  display: inline-flex;
+  color: var(--Accent);
 }
 
 // ultimos proyectos de github
