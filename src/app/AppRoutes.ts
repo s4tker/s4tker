@@ -27,7 +27,7 @@ export const AppRoutes: Routes = [
   },
   {
     path: 'social',
-    data: { Title: { En: 'Social · s4tker', Es: 'Redes · s4tker' } },
+    data: { Title: { En: 'Contact · s4tker', Es: 'Contacto · s4tker' } },
     loadComponent: () => import('./Sections/Social/Social').then((M) => M.SocialSection),
   },
   // cualquier ruta desconocida vuelve al inicio (gh pages sirve 404.html = index.html)

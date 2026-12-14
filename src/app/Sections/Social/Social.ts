@@ -27,39 +27,9 @@ export class SocialSection {
     inject(GitHubService).LoadProfile();
   }
 
-  // una linea corta de que hay en cada red
-  protected readonly Blurbs: Record<SocialNetwork, Localized> = {
-    GitHub: {
-      En: 'Code, side projects and open source.',
-      Es: 'Código, proyectos personales y open source.',
-    },
-    LinkedIn: {
-      En: 'Professional profile and experience.',
-      Es: 'Perfil profesional y experiencia.',
-    },
-    Telegram: {
-      En: 'Fastest way to reach me directly.',
-      Es: 'La forma más rápida de hablarme directo.',
-    },
-    X: {
-      En: 'Short thoughts on dev and security.',
-      Es: 'Ideas cortas sobre desarrollo y seguridad.',
-    },
-    Instagram: {
-      En: 'Behind the scenes and everyday stuff.',
-      Es: 'Detrás de cámaras y el día a día.',
-    },
-    TikTok: {
-      En: 'Short videos about code and setup.',
-      Es: 'Videos cortos sobre código y mi setup.',
-    },
-    Reddit: {
-      En: 'Threads and questions about dev and linux.',
-      Es: 'Hilos y preguntas sobre desarrollo y linux.',
-    },
-    Email: {
-      En: 'For work, collaborations or questions.',
-      Es: 'Para trabajo, colaboraciones o preguntas.',
-    },
+  // una linea corta donde hace falta explicar para que es
+  protected readonly Blurbs: Partial<Record<SocialNetwork, Localized>> = {
+    GitHub: { En: 'You can find my projects here.', Es: 'Aquí puedes encontrar mis proyectos.' },
+    LinkedIn: { En: 'My professional profile.', Es: 'Mi perfil profesional.' },
   };
 }

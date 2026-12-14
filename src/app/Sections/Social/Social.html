@@ -4,7 +4,7 @@
       <li [attr.data-size]="Sizes[Link.Network] ?? 'Small'">
         <app-social-card
           [Link]="Link"
-          [Blurb]="Blurbs[Link.Network] | T"
+          [Blurb]="Blurbs[Link.Network] ?? '' | T"
           [Size]="Sizes[Link.Network] ?? 'Small'"
         />
       </li>

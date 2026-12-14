@@ -60,8 +60,8 @@ export const Ui = {
   // proyectos
   ProjectsTitle: { En: 'Projects', Es: 'Proyectos' },
   ProjectsLede: {
-    En: 'Public repositories from my GitHub, pulled in automatically and sorted by latest activity.',
-    Es: 'Repositorios públicos de mi GitHub, cargados automáticamente y ordenados por actividad reciente.',
+    En: 'My public GitHub repositories, sorted by latest activity.',
+    Es: 'Mis repositorios públicos de GitHub, ordenados por actividad reciente.',
   },
   LoadingProjects: { En: 'Loading projects', Es: 'Cargando proyectos' },
   GitHubError: {
@@ -99,10 +99,10 @@ export const Ui = {
   },
 
   // redes
-  SocialTitle: { En: 'Social', Es: 'Redes' },
+  SocialTitle: { En: 'Contact', Es: 'Contacto' },
   SocialLede: {
-    En: 'Where you can find me. Pick any network to preview the profile.',
-    Es: 'Dónde encontrarme. Elige una red para ver el perfil.',
+    En: 'You can find my projects on GitHub or write to me directly on any of my networks.',
+    Es: 'Puedes encontrar mis proyectos en GitHub o escribirme directamente por cualquiera de mis redes.',
   },
   Profile: { En: 'profile', Es: 'perfil' },
   Followers: { En: 'Followers', Es: 'Seguidores' },

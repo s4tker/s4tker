@@ -64,9 +64,9 @@
   <div class="ProfileInfo">
     <p class="ProfileName">{{ Site.User }}</p>
     <p class="ProfileHandle">{{ Link().Handle }}</p>
-    <p class="ProfileBio">
-      {{ IsGitHub() && Profile()?.Bio ? Profile()?.Bio : Blurb() }}
-    </p>
+    @if ((IsGitHub() && Profile()?.Bio) || Blurb(); as Bio) {
+      <p class="ProfileBio">{{ Bio }}</p>
+    }
     <p class="ProfileUrl">
       <svg lucideLink [size]="14" [strokeWidth]="2" aria-hidden="true"></svg>
       {{ CleanUrl() }}
