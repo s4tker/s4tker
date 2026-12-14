@@ -13,6 +13,15 @@
   />
 </p>
 
+<p align="center">
+  <a href="https://s4tker.github.io/s4tker/">
+    <img
+      src="https://img.shields.io/badge/Portfolio-s4tker.github.io-6366f1?style=for-the-badge"
+      alt="Visit my portfolio"
+    />
+  </a>
+</p>
+
 ---
 
 ## 👨‍💻 About Me
@@ -30,8 +39,6 @@ My main development environment is **Arch Linux**, using **bspwm** and **Neovim*
 > Improving by solving real problems.
 > Growing one project at a time.
 ```
-
-> 🌐 **[Explore my portfolio →](https://s4tker.github.io/s4tker/)**
 
 ---
 
