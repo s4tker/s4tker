@@ -1,0 +1,43 @@
+.LanguageToggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 2.25rem;
+  padding: 3px;
+  border: 1px solid var(--Rule);
+  border-radius: 999px;
+  background: var(--Surface);
+  box-shadow: var(--Shadow);
+  cursor: pointer;
+}
+
+.Thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--Gradient);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  .IsEs & {
+    transform: translateX(100%);
+  }
+}
+
+.Option {
+  position: relative;
+  min-width: 2.25rem;
+  color: var(--InkMuted);
+  font-family: var(--FontMono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color var(--Duration) var(--Ease);
+
+  &.IsOn {
+    color: #ffffff;
+  }
+}
