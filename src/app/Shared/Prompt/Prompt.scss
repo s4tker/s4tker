@@ -20,3 +20,10 @@
   margin-left: 0.15em;
   color: var(--PromptMark, var(--Accent));
 }
+
+// en celulares angostos se acorta para no chocar con los botones de la barra
+@media (width < 26rem) {
+  .Cursor {
+    display: none;
+  }
+}

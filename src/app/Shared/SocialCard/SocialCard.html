@@ -24,7 +24,7 @@
   }
 
   <span class="Body">
-    <span class="Name">{{ Link().Network }}</span>
+    <span class="Name">{{ Link().Network === 'Email' ? (Ui.Email | T) : Link().Network }}</span>
     <span class="Handle">{{ Link().Handle }}</span>
     @if (Size() === 'Wide') {
       <span class="Blurb">{{ Blurb() }}</span>

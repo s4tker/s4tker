@@ -112,6 +112,7 @@ export const Ui = {
   FollowingLower: { En: 'following', Es: 'siguiendo' },
   ReposLower: { En: 'repos', Es: 'repos' },
   VisitProfile: { En: 'Visit profile', Es: 'Ver perfil' },
+  Email: { En: 'Email', Es: 'Correo' },
   SendEmail: { En: 'Send email', Es: 'Enviar correo' },
   Copy: { En: 'Copy', Es: 'Copiar' },
   Copied: { En: 'Copied', Es: 'Copiado' },

@@ -409,3 +409,20 @@
     transform: scale(2.2);
   }
 }
+
+// en celulares angostos la placa se achica para que el estado quepa al lado
+@media (width < 30rem) {
+  .Plate {
+    gap: var(--Space2);
+    height: 4rem;
+    padding-inline: var(--Space3);
+  }
+
+  .Mark {
+    height: 2.6rem;
+  }
+
+  .Word {
+    height: 1.1rem;
+  }
+}
