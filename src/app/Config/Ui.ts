@@ -92,11 +92,10 @@ export const Ui = {
   ClosePreview: { En: 'Close preview', Es: 'Cerrar vista previa' },
 
   // skills
-  SkillsTitle: { En: 'Skills', Es: 'Habilidades' },
-  SkillsCount: { En: 'skills', Es: 'habilidades' },
+  SkillsTitle: { En: 'Technologies', Es: 'Tecnologías' },
   SkillsLede: {
-    En: 'Technologies and practices I work with, grouped by area.',
-    Es: 'Tecnologías y prácticas con las que trabajo, agrupadas por área.',
+    En: "Technologies and tools I've used, grouped by area.",
+    Es: 'Tecnologías y herramientas que he usado, agrupadas por área.',
   },
 
   // redes

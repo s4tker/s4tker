@@ -53,6 +53,13 @@
     }
   }
 
+  // ocupa toda la fila de abajo
+  &[data-area='Bot'] {
+    @include Above($Tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
   &[data-area='Database'],
   &[data-area='Shield'] {
     @include Above($Wide) {

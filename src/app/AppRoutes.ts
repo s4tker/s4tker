@@ -17,7 +17,7 @@ export const AppRoutes: Routes = [
   },
   {
     path: 'skills',
-    data: { Title: { En: 'Skills · s4tker', Es: 'Habilidades · s4tker' } },
+    data: { Title: { En: 'Technologies · s4tker', Es: 'Tecnologías · s4tker' } },
     loadComponent: () => import('./Sections/Skills/Skills').then((M) => M.SkillsSection),
   },
   {
