@@ -1,0 +1,32 @@
+<app-neural-background />
+
+<header class="Actions">
+  <img class="Mark" src="Images/Favicon.svg" alt="" width="40" height="40" />
+  <button
+    type="button"
+    class="Language"
+    [attr.aria-label]="Text().Switch"
+    (click)="SwitchLanguage()"
+  >
+    {{ Text().Other }}
+  </button>
+  <app-theme-toggle />
+</header>
+
+<main class="Message">
+  <app-particle-word class="Word" [Word]="User" />
+
+  <h1>{{ Text().Title }}</h1>
+  <p>{{ Text().Body }}</p>
+
+  <ul class="Links">
+    @for (Link of Links; track Link.Network) {
+      <li>
+        <a class="Button" [href]="Link.Url" rel="me">
+          <app-brand-icon [Network]="Link.Network" />
+          {{ Link.Network === 'Email' ? Text().Email : Link.Network }}
+        </a>
+      </li>
+    }
+  </ul>
+</main>
