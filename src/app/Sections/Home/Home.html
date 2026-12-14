@@ -13,13 +13,8 @@
       <p class="Lede">{{ Site.Description | T }}</p>
 
       <div class="Actions">
-        @if (GitHub) {
-          <a class="Button IsPrimary" [href]="GitHub.Url" target="_blank" rel="noopener">
-            <app-brand-icon Network="GitHub" [Size]="16" />
-            {{ Ui.ViewGitHub | T }}
-          </a>
-        }
-        <a class="Button" routerLink="/projects">{{ Ui.SeeProjects | T }}</a>
+        <a class="Button IsPrimary" routerLink="/projects">{{ Ui.SeeProjects | T }}</a>
+        <a class="Button" routerLink="/social">{{ Ui.ContactMe | T }}</a>
       </div>
 
       <ul class="Socials" [attr.aria-label]="Ui.SocialProfiles | T">

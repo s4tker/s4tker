@@ -5,7 +5,7 @@ export const AppRoutes: Routes = [
   {
     path: '',
     data: {
-      Title: { En: 's4tker · Software Developer', Es: 's4tker · Desarrollador de Software' },
+      Title: { En: 's4tker · Software Developer', Es: 's4tker · Desarrollador de software' },
     },
     loadComponent: () => import('./Sections/Home/Home').then((M) => M.HomeSection),
   },

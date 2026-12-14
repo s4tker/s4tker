@@ -49,7 +49,6 @@ export class HomeSection {
     ShieldCheck: LucideShieldCheck,
   };
   protected readonly Current = Experience.find((Entry) => Entry.Status === 'active');
-  protected readonly GitHub = Social.find((Link) => Link.Network === 'GitHub');
   protected readonly GitHubRepos = inject(GitHubService);
   protected readonly Latest = computed(() => this.GitHubRepos.Repos().slice(0, 3));
 

@@ -4,15 +4,18 @@ import { SiteIdentity } from '../Models';
 export const Site: SiteIdentity = {
   User: 's4tker',
   Host: 'v0rt3x',
-  Role: { En: 'Backend & Full-Stack Developer', Es: 'Desarrollador Backend & Full-Stack' },
+  Role: {
+    En: 'Software Developer | Backend & Full-Stack',
+    Es: 'Desarrollador de software | Backend & Full-Stack',
+  },
   Focus: [
-    { En: 'Backend Development', Es: 'Desarrollo Backend' },
-    { En: 'Full-Stack Development', Es: 'Desarrollo Full-Stack' },
-    { En: 'Cybersecurity', Es: 'Ciberseguridad' },
+    { En: 'Backend', Es: 'Backend' },
+    { En: 'Web applications', Es: 'Aplicaciones web' },
+    { En: 'System security', Es: 'Seguridad de sistemas' },
   ],
   Description: {
-    En: 'Software developer focused on backend and full-stack development, with a growing interest in application security.',
-    Es: 'Desarrollador de software enfocado en backend y full-stack, con un interés creciente en la seguridad de aplicaciones.',
+    En: "I'm part of EYTLYR, where I work in software development. I'm most interested in backend, building web applications and system security.",
+    Es: 'Formo parte de EYTLYR, donde trabajo en desarrollo de software. Me interesan sobre todo el backend, la construcción de aplicaciones web y la seguridad de los sistemas.',
   },
   SiteUrl: 'https://s4tker.github.io/s4tker/',
 };

@@ -23,8 +23,8 @@ export const Ui = {
   SocialProfiles: { En: 'Social profiles', Es: 'Redes sociales' },
 
   // home
-  ViewGitHub: { En: 'View GitHub', Es: 'Ver GitHub' },
   SeeProjects: { En: 'See projects', Es: 'Ver proyectos' },
+  ContactMe: { En: 'Contact me', Es: 'Contactarme' },
   AllSocials: { En: 'All socials', Es: 'Todas las redes' },
   PortraitOf: { En: 'Illustrated portrait of', Es: 'Retrato ilustrado de' },
   About: { En: 'About', Es: 'Sobre mí' },

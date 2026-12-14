@@ -3,16 +3,20 @@ import { Localized } from '../Models';
 // texto del bloque about dentro de home, cada item es un parrafo
 export const AboutText: readonly Localized[] = [
   {
-    En: "I'm a software developer focused on backend and full-stack development. I like working on the parts of an application that keep it reliable: business rules, data, authentication and the APIs that connect everything.",
-    Es: 'Soy desarrollador de software enfocado en backend y full-stack. Me gusta trabajar en las partes que hacen confiable a una aplicación: reglas de negocio, datos, autenticación y las APIs que conectan todo.',
+    En: "I'm a software developer and I like working on web applications, especially the part that makes them work: the logic, the data handling and the rules they follow.",
+    Es: 'Soy desarrollador de software y me gusta trabajar en aplicaciones web, sobre todo en la parte que las hace funcionar: la lógica, el manejo de datos y las reglas que siguen.',
   },
   {
-    En: "I'm studying Software Engineering with Artificial Intelligence, and I'm currently a software development intern at EYTLYR.",
-    Es: 'Estudio Ingeniería de Software con Inteligencia Artificial y actualmente soy practicante de desarrollo de software en EYTLYR.',
+    En: "I've worked on authentication, role and permission management, validation and other parts of application development. I'm also interested in security and in understanding how to prevent problems in the systems I build.",
+    Es: 'He trabajado en autenticación, gestión de roles y permisos, validaciones y otras partes del desarrollo de aplicaciones. También me interesa la seguridad y entender cómo prevenir problemas en los sistemas que construyo.',
   },
   {
-    En: "Security is the area I'm growing into. I've worked with login protection, role and permission management, rate limiting and validation, and I want to go deeper into application security.",
-    Es: 'La seguridad es el área en la que estoy creciendo. He trabajado con protección de login, gestión de roles y permisos, rate limiting y validaciones, y quiero profundizar en la seguridad de aplicaciones.',
+    En: 'AI tools are part of how I work, from writing prompts to creating custom instructions and skills for coding assistants.',
+    Es: 'Las herramientas de inteligencia artificial son parte de mi forma de trabajar, desde escribir prompts hasta crear instrucciones y skills personalizadas para asistentes de programación.',
+  },
+  {
+    En: 'My training is in Software Engineering with Artificial Intelligence at SENATI.',
+    Es: 'Mi formación es en Ingeniería de Software con Inteligencia Artificial en SENATI.',
   },
 ];
 
@@ -24,24 +28,24 @@ export const AboutFocus: readonly {
   {
     Title: { En: 'Backend', Es: 'Backend' },
     Text: {
-      En: 'APIs, business logic, controllers, migrations and data design.',
-      Es: 'APIs, lógica de negocio, controladores, migraciones y diseño de datos.',
+      En: 'Application logic, business rules and data handling.',
+      Es: 'La lógica de la aplicación, las reglas de negocio y el manejo de datos.',
     },
     Icon: 'Server',
   },
   {
     Title: { En: 'Frontend', Es: 'Frontend' },
     Text: {
-      En: 'Angular interfaces, reusable components and API integration.',
-      Es: 'Interfaces en Angular, componentes reutilizables e integración con APIs.',
+      En: 'Web interfaces with Angular and TypeScript.',
+      Es: 'Interfaces web con Angular y TypeScript.',
     },
     Icon: 'Window',
   },
   {
     Title: { En: 'Security', Es: 'Seguridad' },
     Text: {
-      En: 'Authentication, RBAC, rate limiting and input validation.',
-      Es: 'Autenticación, RBAC, rate limiting y validación de entradas.',
+      En: 'Authentication, permissions, validation and rate limiting.',
+      Es: 'Autenticación, permisos, validaciones y rate limiting.',
     },
     Icon: 'ShieldCheck',
   },
